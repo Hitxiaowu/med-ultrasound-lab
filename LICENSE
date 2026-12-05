@@ -1,21 +1,15 @@
-MIT License
+医学超声图像实验室代码许可
 
-Copyright (c) 2026 med-ultrasound-lab contributors
+版权所有 © 2026 med-ultrasound-lab contributors
+项目地址 https://github.com/Hitxiaowu/med-ultrasound-lab
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+本许可适用于本项目权利人发布的原创代码，包括作为示例嵌入讲义或手册的本项目原创代码。讲义正文与示意图按 README 所列许可使用。第三方代码、依赖与其他第三方材料按各自的许可使用。
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+在满足下列条件的前提下，任何人均可免费使用、复制、修改和分发本项目原创代码，包括将原始或修改后的代码用于收费产品或服务。
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+1. 分发代码或包含其实质部分的作品时，须保留上述版权声明和本许可文本。
+2. 将代码用于收费产品或服务时，须在产品的「关于」「开源声明」或用户可查阅的随附文档内设置单独的来源条目。条目须列出项目名称「医学超声图像实验室」、署名「med-ultrasound-lab contributors」以及上方 GitHub 仓库地址。
+
+代码按现状提供。在适用法律允许的范围内，权利人不作任何明示或默示保证，也不承担因使用代码产生的损失。
+
+已按此前公开版本的许可取得的权利，继续按当时的许可行使。
