@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8f6f1">
+<title>医学超声图像实验室 · 使用手册</title>
+<style>
+:root {
+  color-scheme: light;
+  --paper: #f8f6f1;
+  --rail: #f0ede4;
+  --sheet: #fffdfa;
+  --ink: #24241f;
+  --muted: #5d5a51;
+  --accent: #8d3527;
+  --accent-dark: #6e271d;
+  --accent-wash: #f1e2d9;
+  --line: #d9d3c7;
+  --code: #292722;
+  --code-ink: #fbf5e9;
+  --sans: "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", "PingFang SC", sans-serif;
+  --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  --mono: "Cascadia Mono", "SFMono-Regular", Consolas, monospace;
+  --gutter: clamp(18px, 4.6vw, 72px);
+  --rail-width: clamp(208px, 18vw, 258px);
+  --reading-width: 870px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-padding-top: 22px; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1.85 var(--sans);
+}
+::selection { color: var(--ink); background: var(--accent-wash); }
+[hidden] { display: none; }
+a { color: var(--accent); text-underline-offset: .23em; }
+a:hover { color: var(--accent-dark); }
+a, button, summary { touch-action: manipulation; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.skip {
+  position: fixed;
+  z-index: 4;
+  top: 10px;
+  left: 14px;
+  transform: translateY(-150%);
+  background: var(--sheet);
+  padding: 8px 12px;
+}
+.skip:focus { transform: none; }
+
+.layout {
+  width: min(100%, 1440px);
+  min-height: 100vh;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: var(--rail-width) minmax(0, 1fr);
+}
+aside {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  align-self: start;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 52px 23px 28px;
+  background: var(--rail);
+  border-inline-end: 1px solid var(--line);
+  border-block-start: 4px solid var(--accent);
+}
+.sidebar-heading {
+  padding: 0 10px 21px;
+  border-bottom: 1px solid var(--line);
+}
+.sidebar-heading strong {
+  font: 750 1.2rem/1.4 var(--serif);
+  letter-spacing: .045em;
+}
+.menu-toggle { display: none; }
+nav {
+  max-height: calc(100vh - 154px);
+  max-height: calc(100dvh - 154px);
+  overflow-y: auto;
+  scrollbar-color: var(--line) var(--rail);
+  padding: 5px;
+  margin: 17px -5px 0;
+}
+nav a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 46px;
+  padding: 8px 10px;
+  border-radius: 5px;
+  color: var(--muted);
+  font-size: .9375rem;
+  text-decoration: none;
+}
+nav a:first-child { margin-bottom: 6px; }
+nav a span {
+  flex: none;
+  font: .8125rem/1 var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+nav a:hover { background: var(--paper); }
+nav a[aria-current="location"] {
+  background: var(--accent-wash);
+  color: var(--accent-dark);
+  font-weight: 700;
+}
+
+main {
+  min-width: 0;
+  padding: 56px var(--gutter) 100px;
+}
+h1, h2 {
+  font-family: var(--serif);
+  font-weight: 750;
+  line-height: 1.33;
+  letter-spacing: -.03em;
+  text-wrap: balance;
+}
+h1 {
+  margin: 0;
+  font-size: clamp(2.35rem, 4.35vw, 4.25rem);
+}
+h2 { font-size: clamp(1.65rem, 2.65vw, 2.375rem); margin: 0 0 24px; }
+h3 { margin: 38px 0 10px; font-size: 1.1875rem; line-height: 1.45; text-wrap: balance; }
+p { margin: 0 0 16px; }
+p, li, td, th, summary { overflow-wrap: anywhere; }
+
+.intro {
+  max-width: 1050px;
+  border-block-start: 2px solid var(--accent);
+  padding-block-start: 24px;
+}
+.intro > p {
+  max-width: 43em;
+  margin: 18px 0 30px;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.35vw, 1.125rem);
+}
+figure {
+  margin: 0;
+  padding: clamp(8px, 1.1vw, 14px);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--sheet);
+}
+figure img, .chapter img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+figcaption {
+  margin: 10px 0 0;
+  padding: 10px 3px 0;
+  border-block-start: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .875rem;
+  line-height: 1.65;
+}
+.routes {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr 1fr;
+  align-items: stretch;
+  margin-top: 24px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--sheet);
+}
+.routes a {
+  display: block;
+  padding: 15px clamp(12px, 1.4vw, 20px);
+  color: var(--ink);
+  text-decoration: none;
+}
+.routes a + a { border-inline-start: 1px solid var(--line); }
+.routes a:first-child { border-radius: 5px 0 0 5px; background: var(--accent); color: var(--sheet); }
+.routes a:last-child { border-radius: 0 5px 5px 0; }
+.routes b { display: block; width: fit-content; color: var(--accent); }
+.routes small { display: block; margin-top: 3px; color: var(--muted); font-size: .8125rem; line-height: 1.55; }
+.routes a:first-child :is(b, small) { color: inherit; }
+.routes a:hover { background: var(--accent-wash); }
+.routes a:first-child:hover { background: var(--accent-dark); }
+.routes a:hover b { text-decoration: underline; text-underline-offset: .22em; }
+
+.chapter, .guide {
+  max-width: var(--reading-width);
+  margin-top: clamp(52px, 6.2vw, 94px);
+  padding-top: 25px;
+  border-top: 1px solid var(--line);
+}
+:is(.chapter, .guide) > :is(p, ul, ol, h3) { max-width: 43em; }
+:is(.chapter, .guide) :is(ul, ol) { padding-inline-start: 1.6em; }
+:is(.chapter, .guide) li + li { margin-top: 6px; }
+.chapter h2 { text-wrap: pretty; }
+.chapter img {
+  margin-block: 24px;
+  outline: 1px solid var(--line);
+  outline-offset: -1px;
+  border-radius: 5px;
+}
+pre {
+  margin: 18px 0 22px;
+  padding: 16px 18px;
+  border-radius: 5px;
+  background: var(--code);
+  color: var(--code-ink);
+  overflow: auto;
+  scrollbar-color: #948a79 var(--code);
+  font: .875rem/1.65 var(--mono);
+  tab-size: 4;
+}
+code { font-family: var(--mono); }
+:is(p, li, td) code {
+  padding: .12em .25em;
+  border-radius: 3px;
+  background: var(--rail);
+  color: var(--accent-dark);
+  font-size: .91em;
+}
+.table-scroll {
+  margin: 20px 0 24px;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  scrollbar-color: var(--muted) var(--rail);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--sheet);
+  font-size: .9375rem;
+  line-height: 1.6;
+  font-variant-numeric: tabular-nums;
+}
+td, th { padding: 12px 14px; text-align: start; vertical-align: top; }
+th { background: var(--rail); }
+tbody tr { border-top: 1px solid var(--line); }
+tbody td:first-child { font-weight: 600; }
+#tasks td:last-child { font-family: var(--mono); font-size: .86rem; }
+details {
+  margin-block: 24px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--sheet);
+}
+summary {
+  min-height: 44px;
+  padding: 8px 14px;
+  cursor: pointer;
+  color: var(--accent);
+  font-weight: 650;
+}
+summary:hover { background: var(--accent-wash); }
+details pre { margin: 0; border-radius: 0 0 4px 4px; }
+.back { font-size: .875rem; margin-top: 24px; }
+.back a { display: inline-block; padding: 9px 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  nav a, .routes a, summary, .menu-toggle { transition: background-color 150ms ease-out, color 150ms ease-out; }
+}
+@media (max-width: 880px) {
+  html { scroll-padding-top: 84px; }
+  .layout { display: block; }
+  aside { position: relative; min-height: auto; padding: 0; border-inline-end: 0; }
+  .has-menu aside { position: sticky; }
+  .sidebar-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 14px;
+    min-height: 62px;
+    padding: 6px var(--gutter);
+  }
+  .sidebar-heading strong { font-size: 1.0625rem; }
+  .has-menu .menu-toggle {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 5px 10px;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    background: var(--sheet);
+    color: var(--accent);
+    font: 650 .875rem/1.2 var(--sans);
+    cursor: pointer;
+  }
+  .menu-toggle::after {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-right: 1.5px solid;
+    border-bottom: 1.5px solid;
+    transform: translateY(-2px) rotate(45deg);
+  }
+  .menu-toggle[aria-expanded="true"]::after { transform: translateY(2px) rotate(225deg); }
+  .menu-toggle:hover, .menu-toggle[aria-expanded="true"] { background: var(--accent-wash); }
+  nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 8px;
+    max-height: calc(100dvh - 70px);
+    overscroll-behavior: contain;
+    margin: 0;
+    padding: 12px var(--gutter);
+    background: var(--rail);
+    border-bottom: 1px solid var(--line);
+  }
+  .has-menu nav {
+    position: absolute;
+    inset: 100% 0 auto;
+    box-shadow: 0 14px 24px rgb(36 36 31 / .10);
+  }
+  nav a:first-child { margin-bottom: 0; }
+  main { padding-top: 34px; padding-bottom: 60px; }
+}
+@media (max-width: 560px) {
+  .intro { padding-top: 17px; }
+  .intro > p { margin: 14px 0 22px; }
+  .routes { grid-template-columns: minmax(0, 1fr); margin-top: 17px; }
+  .routes a { padding: 12px 14px; }
+  .routes a + a { border-inline-start: 0; border-block-start: 1px solid var(--line); }
+  .routes a:first-child { border-radius: 5px 5px 0 0; }
+  .routes a:last-child { border-radius: 0 0 5px 5px; }
+  td, th { padding: 9px 8px; }
+  table { font-size: .875rem; }
+}
+@media print {
+  html { scroll-padding-top: 0; }
+  body { color: #000; background: #fff; }
+  aside, .back, .skip { display: none; }
+  .layout { display: block; width: auto; }
+  main { padding: 0; }
+  .chapter { break-before: page; }
+  .chapter, .guide, .intro { max-width: none; }
+  h1, h2, h3 { break-after: avoid; }
+  figure, tr { break-inside: avoid; }
+  .table-scroll { overflow: visible; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; color: #000; background: #fff; }
+  .routes a:first-child { color: #000; background: none; }
+}
+/* Each chapter has three direct links, also available without JavaScript. */
+.chapter p:has(> a[href$="-零基础实验"]){display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.chapter p:has(> a[href$="-零基础实验"]) a{display:inline-block;padding:4px 10px;border:1px solid currentColor;border-radius:6px;text-decoration:none;font-size:.9em}
+.chapter h3[id]{scroll-margin-top:calc(var(--topbar-h, 0px) + 18px)}
+</style>
+</head>
+<body>
+<a class="skip" href="#top">跳到手册正文</a>
+<div class="layout">
+<aside>
+  <div class="sidebar-heading">
+    <strong>课程使用手册</strong>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="chapters-nav">章节目录</button>
+  </div>
+  <nav id="chapters-nav" aria-label="章节导航"><a href="#top" aria-current="location">使用指南</a>{{NAV}}</nav>
+</aside>
+<main id="top" tabindex="-1">
+<header class="intro"><h1>医学超声图像实验室</h1><p>第一次接触医学影像，可以从两张小图开始。学完 <a href="#ch00">00</a>、<a href="#ch01">01</a> 和 <a href="#ch02">02</a>，就能跟着 <a href="#ch07">第 07 章</a> 做出自己的模型对照报告。想继续练习分割、检测和视频分析，可以从第 03 章接着读。</p>
+<figure><img src="{{PREVIEW}}" width="{{PREVIEW_WIDTH}}" height="{{PREVIEW_HEIGHT}}" fetchpriority="high" alt="合成测试图的原图、参考掩膜、U-Net预测和像素误差叠图"><figcaption>第 04 章的合成测试样本。绿色是分割重合处，蓝色是模型漏掉的区域，橙色是多画的区域。</figcaption></figure>
+<div class="routes"><a href="#ch00"><b>第一次运行 →</b><small>准备 Windows 环境，检查第一张结果图。</small></a><a href="#tasks"><b>按任务学习 →</b><small>直接进入分类、分割、检测或视频实验。</small></a><a href="#own"><b>使用随包影像 →</b><small>查看真实 ROI、切面、标注框和视频实验。</small></a></div></header>
+<section class="guide" id="tasks"><h2>打开项目后，从哪里开始</h2><p><b>零基础实验</b>　只用 CPU，按 00 → 01 → 02 → 07 做出第一份报告。所有章节的首个实验都能自动生成样本。</p>
+<p><b>真实影像练习</b>　有完整包时，从<a href="#own">真实影像目录</a>进入，核对原图、标注与结果。</p>
+<p><b>科研进阶</b>　先跑本章默认实验，再做<a href="#ch00-科研进阶">环境记录</a>、<a href="#ch01-科研进阶">掩膜错位推演</a>、<a href="#ch02-科研进阶">纹理手算</a>、<a href="#ch03-科研进阶">分组检查</a>、<a href="#ch04-科研进阶">指标复算</a>、<a href="#ch05-科研进阶">阈值对照</a>、<a href="#ch06-科研进阶">计时重复</a>、<a href="#ch07-科研进阶">换折追踪</a>。合成样本即可完成。</p>
+<p><b>只看课程</b>　双击本文件，使用左侧或顶部目录。文字与结果图均内嵌，可在离线状态阅读。</p><p><b>运行代码</b>　完整解压 ZIP，进入同时包含 README.md、requirements.txt 和 lessons 的文件夹。在资源管理器地址栏输入 <code>powershell</code> 后按回车，即可在正确目录打开终端。按<a href="#ch00">第 00 章</a>创建环境并安装基础依赖；首次下载依赖需要联网。当前课程命令按 Windows PowerShell 和 Python 3.11 编写。</p>
+<div class="table-scroll"><table><thead><tr><th>你想看什么</th><th>先读</th><th>打开哪份结果</th></tr></thead><tbody>
+<tr><td>认识图像和标注</td><td><a href="#ch01">01 · ROI 检查</a></td><td>outputs/roi.png</td></tr>
+<tr><td>比较灰度与纹理</td><td><a href="#ch02">02 · SVM 分类</a></td><td>outputs/texture_svm.png</td></tr>
+<tr><td>回看 CNN 的误判</td><td><a href="#ch03">03 · 切面分类</a></td><td>outputs/view_cnn/review.png</td></tr>
+<tr><td>分清漏画与多画</td><td><a href="#ch04">04 · U-Net 分割</a></td><td>outputs/unet/review.png</td></tr>
+<tr><td>查一张图的误检与漏检</td><td><a href="#ch05">05 · 目标检测</a></td><td>outputs/boxes/review.png</td></tr>
+<tr><td>判断视频处理哪里最慢</td><td><a href="#ch06">06 · 视频计时</a></td><td>outputs/video/comparison.png</td></tr>
+<tr><td>完成一份可复算的对照报告</td><td><a href="#ch07">07 · 结课项目</a></td><td>outputs/project/ 下的 report.html</td></tr></tbody></table></div>
+<p>以上文件会在你运行实验后产生。现在想看效果，可以直接看各章插图。第 00 章和第 02 章共用纹理实验：第一次核对运行结果，第二次理解算法。第 03、04 章共用 CPU 版 PyTorch，第 06 章另需 OpenCV。</p></section>
+<section class="guide" id="own"><h2>真实影像练习</h2><p>完整教学包内的 <code>data</code> 目录提供原始影像与标注。先按各章说明装好依赖，再选择对应练习。没有 data 文件夹时，请直接做各章的「零基础实验」。</p><p><a href="#ch00-真实影像练习">打开图集</a> · <a href="#ch01-真实影像练习">核对原图</a> · <a href="#ch02-真实影像练习">提取纹理</a> · <a href="#ch03-真实影像练习">比较切面</a> · <a href="#ch04-真实影像练习">检查轮廓</a> · <a href="#ch05-真实影像练习">核对框</a> · <a href="#ch06-真实影像练习">测视频</a> · <a href="#ch07-真实影像练习">做报告</a></p><p>已有自己的数据？根据手里的标注格式选一项。</p><ul><li>一张灰度图和一张二值掩膜：先<a href="#ch01">叠图检查</a>。</li><li>标了横切或纵切的一批图片：查看<a href="#ch03">分类清单和患者分组规则</a>。</li><li>图像搭配二值掩膜或 Labelme 多边形：查看<a href="#ch04">分割清单与标签设置</a>。</li><li>图片与逐图的框坐标 TXT：查看<a href="#ch05">坐标约定和预览命令</a>。</li><li>一段能解码的视频：查看<a href="#ch06">自有视频入口</a>，先处理前几十帧。</li></ul>
+<p>代码采用 MIT，原创讲义和示意图采用 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。项目包根目录提供代码许可和署名说明。</p></section>{{CHAPTERS}}</main>
+</div>
+<script>
+const sidebar = document.querySelector("aside");
+const menu = sidebar.querySelector(".menu-toggle");
+const nav = sidebar.querySelector("nav");
+const mobile = matchMedia("(max-width: 880px)");
+
+function setMenu(open) {
+  menu.setAttribute("aria-expanded", String(open));
+  nav.hidden = mobile.matches && !open;
+}
+
+document.documentElement.classList.add("has-menu");
+setMenu(false);
+mobile.addEventListener("change", () => setMenu(false));
+
+menu.addEventListener("click", () => setMenu(nav.hidden));
+nav.addEventListener("click", (event) => {
+  if (mobile.matches && event.target.closest("a") &&
+      !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+    setMenu(false);
+  }
+});
+sidebar.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
+    setMenu(false);
+    menu.focus();
+  }
+});
+sidebar.addEventListener("focusout", (event) => {
+  if (event.relatedTarget && !sidebar.contains(event.relatedTarget)) setMenu(false);
+});
+document.addEventListener("click", (event) => {
+  if (!sidebar.contains(event.target) && menu.getAttribute("aria-expanded") === "true") setMenu(false);
+});
+
+const sections = [...document.querySelectorAll("main > header, main > section")];
+const navLinks = new Map([...nav.querySelectorAll("a")].map(link => [link.hash.slice(1), link]));
+let currentLink = navLinks.get("top");
+let observer;
+
+function markCurrent(id) {
+  const link = navLinks.get(id) || navLinks.get("top");
+  if (link === currentLink) return;
+  currentLink.removeAttribute("aria-current");
+  link.setAttribute("aria-current", "location");
+  currentLink = link;
+}
+
+function trackSections() {
+  observer?.disconnect();
+  const readingLine = Math.min(160, Math.floor(innerHeight * 0.3));
+  const atReadingLine = new Set();
+  observer = new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting } of entries) {
+      if (isIntersecting) atReadingLine.add(target);
+      else atReadingLine.delete(target);
+    }
+    const section = sections.find(item => atReadingLine.has(item));
+    if (section) markCurrent(section.id);
+  }, { rootMargin: `-${readingLine}px 0px -${innerHeight - readingLine - 1}px 0px` });
+  for (const section of sections) observer.observe(section);
+}
+
+if ("IntersectionObserver" in window) {
+  trackSections();
+  window.addEventListener("resize", trackSections);
+}
+</script>
+</body>
+</html>

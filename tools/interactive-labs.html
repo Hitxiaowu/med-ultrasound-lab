@@ -1,0 +1,130 @@
+<section class="guide labs" id="interactive-labs" aria-labelledby="labs-title">
+  <h2 id="labs-title">交互实验室</h2>
+  <p>用合成数据练习。先预测会发生什么，再操作控件，最后用结果旁的数字检查自己的判断。</p>
+  <nav class="lab-nav" aria-label="实验目录">
+    <a href="#lab-gray">灰度与直方图</a>
+    <a href="#lab-convolution">卷积核滑动</a>
+    <a href="#lab-overlap">Dice 与 IoU</a>
+    <a href="#lab-unet">U-Net 的尺寸变化</a>
+    <a href="#lab-split">数据泄漏</a>
+  </nav>
+  <noscript><p>启用浏览器 JavaScript 后即可操作。每个实验末尾都有思考题和对应章节。</p></noscript>
+
+  <article class="lab" id="lab-gray">
+    <h3>灰度与直方图</h3>
+    <p>把暗区看成一个待观察的区域。提高亮度时，看看暗区细节和接近白色的像素分别发生什么变化。</p>
+    <div class="lab-controls">
+      <label>亮度偏移 <output id="gray-bright-value" for="gray-bright">0</output><input id="gray-bright" type="range" min="-90" max="90" value="0"></label>
+      <label>对比度倍率 <output id="gray-contrast-value" for="gray-contrast">1.00×</output><input id="gray-contrast" type="range" min="50" max="300" step="5" value="100"></label>
+      <button type="button" id="gray-reset">恢复原图</button>
+    </div>
+    <div class="lab-grid lab-gray-images">
+      <figure><canvas id="gray-source" data-pixels="{{LAB_GRAY}}" width="200" height="160" role="img" aria-label="第 01 章的合成灰度原图">合成原图</canvas><figcaption>原图</figcaption></figure>
+      <figure><canvas id="gray-result" width="200" height="160" role="img" aria-label="调整后的合成灰度图">调整结果</canvas><figcaption>调整结果</figcaption></figure>
+    </div>
+    <figure class="lab-chart"><canvas id="gray-hist" width="640" height="104" role="img" aria-label="原图和调整结果的灰度直方图。文字统计列在图下">灰度直方图</canvas>
+      <div class="lab-axis"><span>0 · 黑</span><span>128</span><span>255 · 白</span></div>
+      <figcaption><span class="lab-key gray-before">原图</span><span class="lab-key gray-after">调整后</span> · 16 个灰度区间，柱越高代表该区间像素越多</figcaption>
+    </figure>
+    <p class="lab-readout" id="gray-stats" role="status"></p>
+    <p class="lab-note">以 128 为中心乘对比度倍率，再加亮度偏移。结果四舍五入后，限制在 0–255。</p>
+    <details><summary>试试把亮度调到 +90、对比度调到 3.00×</summary><p>图中哪些像素丢失了强弱差异？到达 0 或 255 的像素会挤在两端。超过同一端点的不同原值，在结果图上显示为相同亮度。</p></details>
+    <a class="lab-lesson" href="#ch01">回到第 01 章检查图像与标注 →</a>
+  </article>
+
+  <article class="lab" id="lab-convolution">
+    <h3>卷积核滑动</h3>
+    <p>把一个 3×3 核放到 7×7 图像上。每次取九个像素，与对应权重相乘，再把九项加起来填入结果图。</p>
+    <div class="lab-controls">
+      <label>卷积核 <select id="conv-kernel"><option value="edge">竖边 · Sobel</option><option value="mean">均值平滑</option><option value="identity">保留中心像素</option></select></label>
+      <label>窗口位置 <output id="conv-step-value" for="conv-step">1 / 25</output><input id="conv-step" type="range" min="0" max="24" value="0"></label>
+      <div class="lab-buttons">
+        <button type="button" id="conv-prev">上一步</button>
+        <button type="button" id="conv-next">下一步</button>
+        <button type="button" id="conv-play" aria-pressed="false">播放</button>
+      </div>
+    </div>
+    <div class="lab-grid lab-convolution-grids">
+      <figure><div id="conv-image"></div><figcaption>输入图 · 高亮为当前窗口</figcaption></figure>
+      <figure><div id="conv-weights"></div><figcaption>3×3 权重</figcaption></figure>
+      <figure><div id="conv-map"></div><figcaption>5×5 特征图 · 当前格有边框</figcaption></figure>
+    </div>
+    <p id="conv-equation" class="lab-readout" role="status"></p>
+    <p class="lab-note">每步移动 1 格，边缘不补像素。这里按深度学习常用的互相关约定计算，权重照原方向相乘。特征图保留正负数。</p>
+    <details><summary>把窗口移到一块亮度完全相同的区域</summary><p>为什么 Sobel 得 0，均值核却能保留原亮度？Sobel 权重之和为 0。均值核的九个权重相加为 1，所以乘上相同像素值后，和仍是该值。</p></details>
+    <a class="lab-lesson" href="#ch03">回到第 03 章看 CNN 怎样学习特征 →</a>
+  </article>
+
+  <article class="lab" id="lab-overlap">
+    <h3>Dice 与 IoU</h3>
+    <p>拖动滑块移动预测掩膜，或直接拖右图中的预测区域。参考掩膜固定，右图颜色对应三种像素计数。</p>
+    <div class="lab-controls">
+      <label>预测横向位置 <output id="mask-x-value" for="mask-x">+2</output><input id="mask-x" type="range" min="-6" max="6" value="2"></label>
+      <label>预测纵向位置 <output id="mask-y-value" for="mask-y">+1</output><input id="mask-y" type="range" min="-3" max="3" value="1"></label>
+      <label>掩膜情形 <select id="mask-mode"><option value="same">同样大小</option><option value="large">预测面积更大</option><option value="missing">没有预测前景</option><option value="empty">两边都没有前景</option></select></label>
+      <button type="button" id="mask-align">让中心对齐</button>
+    </div>
+    <div class="lab-grid lab-mask-images">
+      <figure><canvas id="mask-reference" width="280" height="200" role="img" aria-label="参考掩膜，同一张网格上固定的前景区域">参考掩膜</canvas><figcaption>参考掩膜</figcaption></figure>
+      <figure><canvas id="mask-map" width="280" height="200" role="img" aria-label="预测与参考叠加图。也可用滑块移动预测掩膜">预测与参考叠加图</canvas><figcaption>预测与参考叠加</figcaption></figure>
+    </div>
+    <div id="mask-counts" class="lab-legend" aria-label="像素计数">
+      <span class="lab-key mask-hit">重合 <output id="mask-hit"></output></span>
+      <span class="lab-key mask-missed">漏画 <output id="mask-missed"></output></span>
+      <span class="lab-key mask-extra">多画 <output id="mask-extra"></output></span>
+    </div>
+    <p id="mask-stats" class="lab-readout" role="status"></p>
+    <p class="lab-note">指标只统计网格内的像素，移出画布的部分会被裁掉。</p>
+    <details><summary>把中心对齐，再选「预测面积更大」</summary><p>参考前景全部盖住时，两个指标会等于 1 吗？还要数参考外的多画像素。它们会增大两个分母。两边都没有前景时，课程脚本约定 Dice 和 IoU 都记为 1。</p></details>
+    <a class="lab-lesson" href="#ch04-3--用四个格子理解两个指标">回到第 04 章复算指标 →</a>
+  </article>
+
+  <article class="lab" id="lab-unet">
+    <h3>U-Net 的尺寸变化</h3>
+    <p>逐层检查第 04 章 SmallUNet 的尺寸。开启跳跃连接时，观察拼接发生在哪一层、改变了哪个数字。</p>
+    <div class="lab-controls">
+      <label>网络阶段 <output id="unet-step-value" for="unet-step">1 / 6</output><input id="unet-step" type="range" min="0" max="5" value="0"></label>
+      <div class="lab-buttons">
+        <button type="button" id="unet-prev">上一步</button>
+        <button type="button" id="unet-next">下一步</button>
+      </div>
+      <label class="lab-check"><input type="checkbox" id="unet-skip" checked> 显示跳跃连接</label>
+    </div>
+    <ol id="unet-graph" class="lab-network" aria-label="U-Net 各阶段，点击查看尺寸"></ol>
+    <div class="lab-readout" id="unet-story" role="status">
+      <strong id="unet-shape"></strong><p id="unet-detail"></p><p id="unet-branch"></p>
+    </div>
+    <p class="lab-note">方块边长对应空间尺寸。尺寸按通道数 × 高 × 宽显示。关掉开关可检查拼接前的尺寸。若要在代码里移除跳跃连接，还需要修改解码卷积块的输入通道。</p>
+    <details><summary>进入解码 1，看 16 个通道是怎么得到的</summary><p>从瓶颈逐级恢复到 64×64 时，上采样分支有 8 个通道，编码 1 保留的同分辨率特征也有 8 个通道。沿通道维拼接得到 16 个通道，接下来的卷积块再输出 8 个。</p></details>
+    <a class="lab-lesson" href="#ch04-2--为什么-u-net-能输出一张掩膜">回到第 04 章看 SmallUNet 的实现 →</a>
+  </article>
+
+  <article class="lab" id="lab-split">
+    <h3>数据泄漏怎样抬高准确率</h3>
+    <p>12 位虚拟患者，每人 4 帧，类别预先分配且各占一半。模型用随患者固定的人工纹理编号找最接近的训练帧，直接沿用那一帧的标签。切换划分方式，看看有多少测试帧能在训练集中找到同一患者。</p>
+    <div class="lab-controls">
+      <label>划分方式 <select id="split-method"><option value="frame">按帧分层随机</option><option value="patient">按患者分层随机</option></select></label>
+      <label>划分种子 <output id="split-seed-value" for="split-seed">1</output><input id="split-seed" type="range" min="1" max="20" value="1"></label>
+      <label>追踪一张测试帧 <select id="split-frame"></select></label>
+    </div>
+    <div class="lab-grid lab-split-grids">
+      <div>
+        <div id="split-grid" class="lab-patients" aria-label="各患者训练与测试帧分布"></div>
+        <p class="lab-note">训 = 训练，测 = 测试。同一行代表同一位患者。</p>
+      </div>
+      <div>
+        <table class="lab-results"><caption>同一种子下的两种划分</caption>
+          <thead><tr><th scope="col">方式</th><th scope="col">答对</th><th scope="col">见过患者</th></tr></thead>
+          <tbody>
+            <tr id="split-frame-row"><th scope="row">按帧</th><td id="split-frame-accuracy"></td><td id="split-frame-seen"></td></tr>
+            <tr id="split-patient-row"><th scope="row">按患者</th><td id="split-patient-accuracy"></td><td id="split-patient-seen"></td></tr>
+          </tbody>
+        </table>
+        <p class="lab-note">两种划分均为训练 32 帧、测试 16 帧。「见过患者」统计训练集中曾出现同一患者的测试帧。</p>
+        <p id="split-story" class="lab-readout" role="status"></p>
+      </div>
+    </div>
+    <details><summary>换几个种子，两个准确率每次都相差一样多吗？</summary><p>留出的患者和可匹配的训练帧都会变，差距也会变。先检查测试帧所属患者是否出现过，再解释分数。这个模拟中的特征专门用于识别患者。真实实验里，近邻帧、设备信息和图上文字也可能提供类似的捷径。</p></details>
+    <a class="lab-lesson" href="#ch03-科研进阶">回到第 03 章核对患者分组 →</a>
+  </article>
+</section>

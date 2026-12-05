@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>加入纹理后，哪些图改判了？ · 医学超声图像实验室</title>
+<style>
+body{{background:#f3f6f9;color:#18354b;font:16px/1.75 system-ui,"Microsoft YaHei",sans-serif;margin:0}}
+main{{max-width:880px;margin:auto;padding:clamp(16px,5vw,56px)}}
+h1{{font-size:clamp(27px,5vw,43px);line-height:1.3;margin:12px 0}}
+h2{{margin:32px 0 12px;font-size:22px}}
+small,b{{color:#00675f;font-weight:650}}
+section{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:14px}}
+section div{{background:white;border:1px solid #dce5eb;padding:20px;border-radius:12px;overflow-wrap:anywhere}}
+strong{{display:block;font-size:34px;font-variant-numeric:tabular-nums}}
+progress{{display:block;width:100%;height:12px;accent-color:#00746a}}
+img{{width:96px;float:right;image-rendering:pixelated;margin:6px 0 8px 10px}}
+p{{margin:10px 0}}aside{{border-left:4px solid #b87423;padding:8px 16px;background:#fff8ec}}
+@media print{{body{{font-size:12px;background:white}}main{{padding:0}}section{{grid-template-columns:1fr 1fr}}section div{{break-inside:avoid;padding:10px}}img{{width:64px}}}}
+</style>
+<main>
+<small>医学超声图像实验室　/　{source}　/　划分种子 {seed}</small>
+<h1>加入纹理后，哪些图改判了？</h1>
+<p>读入 {count} 张图，参与评估 {total} 张。{audit}</p>
+<p>两组支持向量机使用相同的五折划分。每轮用四折拟合标准化参数和模型，在留出的一折上预测。每张图只贡献一次留出预测。</p>
+<section>{summary}</section>
+<p>加入四个灰度共生矩阵特征后，总体准确率变化了 <b>{delta:+.2f} 个百分点</b>。两组都使用平均灰度和灰度标准差。</p>
+<h2>同一张图，两次判断</h2>
+<section>{cases}</section>
+<p>每类展示第一张符合条件的样本。打开同目录的 predictions.csv，按样本名查看全部留出预测。</p>
+<aside>{boundary}</aside>
+<h2>轮到你解释</h2>
+<p>找出一张由对变错的图，与一张由错变对的图比较。记下可见差异，再换一个划分种子复查。哪些观察能重复出现？</p>
+</main>
+</html>

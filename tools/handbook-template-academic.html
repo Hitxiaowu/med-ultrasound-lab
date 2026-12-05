@@ -1,0 +1,682 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>医学超声图像实验室 · 交互式使用手册</title>
+<meta name="description" content="医学超声图像实验室离线使用手册学术版：从灰度图到分类、分割、检测与视频推理的八章实验指南。">
+<meta name="theme-color" id="metaThemeColor" content="#1e3a5f">
+<style>
+/* ============ Design tokens ============ */
+:root{
+  --primary:#1e3a5f;
+  --primary-2:#2c5282;
+  --secondary:#2563eb;
+  --accent:#a16207;
+  --accent-soft:#fdf3e3;
+  --bg:#f6f8fb;
+  --surface:#ffffff;
+  --surface-2:#f1f5f9;
+  --ink:#0f172a;
+  --ink-2:#334155;
+  --muted:#64748b;
+  --border:#e2e8f0;
+  --border-strong:#cbd5e1;
+  --code-bg:#0f1e33;
+  --code-ink:#e6edf7;
+  --code-soft:#1b314d;
+  --focus:#bf690b;
+  --shadow-sm:0 1px 2px rgba(15,23,42,.06);
+  --shadow:0 8px 26px -10px rgba(15,23,42,.14);
+  --shadow-lg:0 26px 64px -20px rgba(15,23,42,.28);
+  --radius:10px;
+  --radius-sm:6px;
+  --topbar-h:62px;
+  --sidebar-w:272px;
+}
+[data-theme="dark"]{
+  --primary:#7aa7dd;
+  --primary-2:#93bce8;
+  --secondary:#6f9df5;
+  --accent:#d9a441;
+  --accent-soft:#2a2110;
+  --bg:#0b1220;
+  --surface:#121d30;
+  --surface-2:#18263d;
+  --ink:#e7eef8;
+  --ink-2:#c4d2e4;
+  --muted:#8da2bb;
+  --border:#1f2d44;
+  --border-strong:#2f425f;
+  --code-bg:#0a1626;
+  --code-ink:#dde7f4;
+  --code-soft:#142740;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.4);
+  --shadow:0 10px 30px -10px rgba(0,0,0,.55);
+  --shadow-lg:0 26px 64px -20px rgba(0,0,0,.7);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.85 "Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  padding-top:var(--topbar-h);
+}
+h1,h2,h3{
+  font-family:Georgia,"Times New Roman","Songti SC","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  line-height:1.35;letter-spacing:-.02em;color:var(--ink);text-wrap:balance;
+}
+p{margin:13px 0}
+a{color:var(--primary-2);text-underline-offset:.25em;transition:color .18s ease}
+a:hover{color:var(--secondary)}
+img{max-width:100%}
+::selection{background:rgba(37,99,235,.18)}
+
+/* ============ Accessibility helpers ============ */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:absolute;left:-999px;top:8px;z-index:60;background:var(--primary);color:#fff;padding:10px 16px;border-radius:var(--radius-sm);text-decoration:none}
+.skip:focus{left:14px;color:#fff}
+a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+
+/* ============ Reading progress ============ */
+.progress{position:fixed;left:0;top:0;height:3px;width:100%;z-index:55;background:transparent;pointer-events:none}
+.progress > span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--primary),var(--secondary));transition:width .12s linear}
+
+/* ============ Top bar ============ */
+.topbar{
+  position:fixed;top:0;left:0;right:0;z-index:50;height:var(--topbar-h);
+  background:color-mix(in srgb,var(--surface) 88%,transparent);
+  backdrop-filter:saturate(160%) blur(12px);
+  border-bottom:1px solid var(--border);
+}
+.topbar-inner{max-width:1320px;margin:0 auto;height:100%;padding:0 clamp(14px,3vw,30px);display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink)}
+.brand:hover{color:var(--ink)}
+.brand-mark{flex:0 0 auto;width:36px;height:36px;border-radius:9px;background:linear-gradient(135deg,var(--primary),var(--secondary));display:grid;place-items:center;box-shadow:var(--shadow-sm)}
+.brand-mark svg{width:21px;height:21px}
+.brand b{font-size:15.5px;letter-spacing:-.01em;display:block;line-height:1.25}
+.brand small{font-size:11.5px;color:var(--muted);display:block;line-height:1.3}
+.topbar-actions{margin-left:auto;display:flex;align-items:center;gap:8px}
+.icon-btn{
+  width:40px;height:40px;border-radius:var(--radius-sm);border:1px solid var(--border);
+  background:var(--surface);color:var(--ink-2);cursor:pointer;display:grid;place-items:center;
+  transition:background .18s ease,border-color .18s ease,transform .18s ease;
+}
+.icon-btn:hover{background:var(--surface-2);border-color:var(--border-strong)}
+.icon-btn:active{transform:scale(.94)}
+.icon-btn svg{width:19px;height:19px}
+[data-theme="light"] .icon-moon{display:block}[data-theme="light"] .icon-sun{display:none}
+[data-theme="dark"] .icon-moon{display:none}[data-theme="dark"] .icon-sun{display:block}
+.menu-toggle{display:none}
+
+/* ============ Layout ============ */
+.layout{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:var(--sidebar-w) minmax(0,1fr);gap:clamp(26px,4vw,56px);padding:34px clamp(16px,3.5vw,40px) 90px}
+.sidebar{align-self:start;position:sticky;top:calc(var(--topbar-h) + 18px);max-height:calc(100vh - var(--topbar-h) - 36px);overflow:auto;padding-right:4px}
+.sidebar-head strong{display:block;font-size:14px;letter-spacing:.04em;color:var(--muted);text-transform:uppercase;padding-bottom:12px;border-bottom:2px solid var(--primary)}
+.sidebar-close{display:none}
+.sidebar nav{margin-top:10px;display:flex;flex-direction:column;gap:2px}
+.sidebar nav a{
+  position:relative;display:flex;align-items:flex-start;gap:11px;padding:9px 10px 9px 12px;
+  border-radius:var(--radius-sm);text-decoration:none;color:var(--ink-2);
+  transition:background .18s ease,color .18s ease;
+}
+.sidebar nav a::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:3px;border-radius:2px;background:transparent;transition:background .18s ease}
+.nav-num{font-family:Georgia,serif;font-size:13px;color:var(--muted);padding-top:2px;min-width:22px;transition:color .18s ease}
+.nav-text{display:flex;flex-direction:column;min-width:0}
+.nav-text b{font-size:14.5px;font-weight:600;line-height:1.4}
+.nav-text small{font-size:11.5px;color:var(--muted);line-height:1.35}
+.sidebar nav a:hover{background:var(--surface-2);color:var(--ink)}
+.sidebar nav a.active{background:var(--accent-soft)}
+.sidebar nav a.active::before{background:var(--accent)}
+.sidebar nav a.active .nav-num{color:var(--accent)}
+.sidebar nav a.active b{color:var(--ink)}
+.sidebar-foot{margin-top:16px;padding:12px 10px;border-top:1px solid var(--border);font-size:11.5px;color:var(--muted);line-height:1.5}
+.backdrop{display:none}
+
+/* ============ Main reading column ============ */
+main{min-width:0}
+.intro,.guide,.chapter{max-width:810px}
+.intro{padding-top:6px}
+h1{font-size:clamp(32px,4.6vw,52px);margin:8px 0 14px}
+.intro > p{font-size:17px;color:var(--ink-2)}
+figure{
+  margin:26px 0;padding:0;background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);
+}
+figure img{display:block;width:100%;height:auto;cursor:zoom-in;transition:transform .25s ease}
+figure:hover img{transform:scale(1.015)}
+figcaption{font-size:13.5px;color:var(--muted);padding:11px 16px;background:var(--surface-2);border-top:1px solid var(--border)}
+
+/* route cards */
+.routes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}
+.routes a{
+  display:block;padding:15px 16px;background:var(--surface);border:1px solid var(--border);
+  border-top:3px solid var(--primary);border-radius:var(--radius-sm);text-decoration:none;
+  color:var(--ink);box-shadow:var(--shadow-sm);
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.routes a:hover{transform:translateY(-3px);box-shadow:var(--shadow);color:var(--ink)}
+.routes b{display:block;font-size:14.5px;margin-bottom:4px}
+.routes small{display:block;font-size:12px;color:var(--muted);line-height:1.5}
+.routes a:hover b{color:var(--primary-2)}
+
+.roi-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:540px}
+.roi-pair[hidden],#roi-next[hidden]{display:none}
+.roi-pair button,#roi-next{
+  font:inherit;cursor:pointer;border-radius:var(--radius);border:1px solid var(--border-strong);
+  color:var(--ink);background:var(--surface);padding:14px 8px;
+}
+.roi-pair button:hover,.roi-pair button:focus-visible,#roi-next:hover{border-color:var(--accent)}
+.roi-pair img{display:block;margin:0 auto 8px;width:min(100%,160px);height:auto;image-rendering:pixelated}
+.roi-pair small{display:block;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.roi-pair button[data-answer]{border:2px solid var(--accent);background:var(--accent-soft)}
+#roi-result{max-width:64ch;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#roi-next{padding:8px 18px;font-weight:600}
+
+/* guide + chapters */
+.guide,.chapter{margin-top:52px;border-top:1px solid var(--border);padding-top:30px;scroll-margin-top:calc(var(--topbar-h) + 14px)}
+.guide h2,.chapter h2{font-size:clamp(24px,3vw,32px);margin:0 0 18px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+h3{
+  font-size:20.5px;margin:34px 0 10px;padding-left:12px;
+  border-left:4px solid var(--accent);scroll-margin-top:calc(var(--topbar-h) + 14px);
+}
+ul,ol{padding-left:24px}
+li{margin:7px 0}
+li::marker{color:var(--muted)}
+
+/* inline code */
+p code,li code,td code{
+  font-family:"Cascadia Code","JetBrains Mono",Consolas,monospace;
+  font-size:.88em;background:var(--surface-2);color:var(--accent);
+  padding:.14em .4em;border-radius:4px;border:1px solid var(--border);
+}
+
+/* code blocks (enhanced by JS) */
+.code-wrap{margin:18px 0;border-radius:var(--radius-sm);overflow:hidden;background:var(--code-bg);box-shadow:var(--shadow)}
+.code-head{
+  display:flex;align-items:center;gap:10px;padding:7px 12px;
+  background:var(--code-soft);border-bottom:1px solid rgba(255,255,255,.08);
+}
+.code-lang{font-family:Consolas,monospace;font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:#9fb8d8}
+.copy-btn{
+  margin-left:auto;display:inline-flex;align-items:center;gap:6px;
+  background:transparent;border:1px solid rgba(255,255,255,.18);color:#cfe0f5;
+  font-size:12px;padding:4px 10px;border-radius:5px;cursor:pointer;
+  transition:background .18s ease,border-color .18s ease;
+}
+.copy-btn:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.32)}
+.copy-btn:active{transform:scale(.96)}
+.copy-btn svg{width:13px;height:13px}
+.copy-btn.copied{color:#86e0b0;border-color:rgba(134,224,176,.5)}
+pre{margin:0;padding:15px 16px;background:var(--code-bg);color:var(--code-ink);overflow:auto;font:13.5px/1.7 "Cascadia Code","JetBrains Mono",Consolas,monospace}
+pre code{font-family:inherit;background:none;border:none;padding:0;color:inherit}
+
+/* tables */
+.table-scroll{overflow:auto;margin:20px 0;border:1px solid var(--border);border-radius:var(--radius-sm);box-shadow:var(--shadow-sm)}
+table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--surface)}
+th,td{padding:10px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--border)}
+th{background:var(--primary);color:#fff;font-weight:600;font-size:13.5px;white-space:nowrap}
+tbody tr:nth-child(even){background:var(--surface-2)}
+tbody tr{transition:background .15s ease}
+tbody tr:hover{background:rgba(37,99,235,.08)}
+td{font-variant-numeric:tabular-nums}
+
+/* details */
+details{
+  margin:18px 0;border:1px solid var(--border);border-radius:var(--radius-sm);
+  background:var(--surface);overflow:hidden;
+}
+summary{
+  cursor:pointer;list-style:none;padding:12px 16px;color:var(--primary-2);
+  font-weight:600;font-size:14.5px;display:flex;align-items:center;
+  transition:background .18s ease;
+}
+summary::-webkit-details-marker{display:none}
+summary:hover{background:var(--surface-2)}
+summary::after{content:"+";margin-left:auto;font-family:Georgia,serif;font-size:20px;font-weight:400;color:var(--accent);transition:transform .2s ease}
+details[open] summary{border-bottom:1px solid var(--border)}
+details[open] summary::after{content:"\2212"}
+details[open] > pre{animation:fadeSlide .25s ease}
+@keyframes fadeSlide{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.back{margin-top:26px}
+.back a{
+  display:inline-block;padding:8px 16px;background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius-sm);text-decoration:none;font-size:13.5px;color:var(--ink-2);
+  box-shadow:var(--shadow-sm);transition:background .18s ease,transform .18s ease;
+}
+.back a:hover{background:var(--surface-2);transform:translateY(-2px);color:var(--primary-2)}
+
+/* chapter images (no figure wrapper) */
+.chapter img{display:block;margin:20px 0;border-radius:var(--radius-sm);border:1px solid var(--border);cursor:zoom-in;box-shadow:var(--shadow-sm)}
+
+/* ============ Back to top ============ */
+.to-top{
+  position:fixed;right:22px;bottom:24px;z-index:45;width:46px;height:46px;border-radius:50%;
+  border:none;background:var(--primary);color:#fff;cursor:pointer;display:grid;place-items:center;
+  box-shadow:var(--shadow-lg);opacity:0;transform:translateY(14px);pointer-events:none;
+  transition:opacity .22s ease,transform .22s ease,background .18s ease;
+}
+.to-top.show{opacity:1;transform:none;pointer-events:auto}
+.to-top:hover{background:var(--secondary)}
+.to-top:active{transform:scale(.92)}
+.to-top svg{width:20px;height:20px}
+
+/* ============ Lightbox ============ */
+.lightbox{
+  position:fixed;inset:0;z-index:70;background:rgba(8,15,28,.86);backdrop-filter:blur(6px);
+  display:grid;place-items:center;padding:30px;animation:lbFade .2s ease;
+}
+.lightbox[hidden]{display:none}
+.lightbox img{max-width:92vw;max-height:88vh;border-radius:var(--radius-sm);box-shadow:var(--shadow-lg);animation:lbZoom .22s ease}
+.lightbox-close{
+  position:absolute;top:18px;right:22px;width:44px;height:44px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;
+  font-size:24px;line-height:1;cursor:pointer;transition:background .18s ease;
+}
+.lightbox-close:hover{background:rgba(255,255,255,.2)}
+@keyframes lbFade{from{opacity:0}to{opacity:1}}
+@keyframes lbZoom{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+body.lb-lock{overflow:hidden}
+
+/* ============ Responsive ============ */
+@media (max-width:960px){
+  .menu-toggle{display:grid}
+  .layout{display:block;padding:26px 18px 70px}
+  .sidebar{
+    position:fixed;top:0;left:0;bottom:0;z-index:65;width:min(82vw,320px);max-height:none;
+    background:var(--surface);padding:16px 18px;overflow:auto;
+    transform:translateX(-105%);transition:transform .28s cubic-bezier(.4,0,.2,1);
+    box-shadow:var(--shadow-lg);
+  }
+  body.nav-open .sidebar{transform:none}
+  .sidebar-close{display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--border);background:var(--surface);border-radius:var(--radius-sm);color:var(--muted);cursor:pointer}
+  .sidebar-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .sidebar-head strong{border:none;padding:0}
+  .backdrop{display:block;position:fixed;inset:0;z-index:60;background:rgba(8,15,28,.5);opacity:0;pointer-events:none;transition:opacity .25s ease}
+  body.nav-open .backdrop{opacity:1;pointer-events:auto}
+  .intro,.guide,.chapter{max-width:none}
+}
+@media (max-width:620px){
+  .brand small{display:none}
+  .routes{grid-template-columns:1fr}
+  h3{font-size:18.5px}
+  .to-top{right:16px;bottom:18px;width:42px;height:42px}
+}
+
+/* ============ Print ============ */
+@media print{
+  body{padding:0;background:#fff;color:#000}
+  .topbar,.progress,.to-top,.backdrop,.sidebar-close,.lightbox,.back,.skip{display:none !important}
+  .layout{display:block;padding:0;max-width:none}
+  .sidebar{position:static;display:block;transform:none;box-shadow:none}
+  .sidebar nav{flex-direction:row;flex-wrap:wrap;gap:4px}
+  .sidebar nav a{padding:4px 8px}
+  .sidebar-foot,.code-head,.sidebar-head strong{display:none}
+  .chapter,.guide{break-before:page;border:none;margin-top:24px;max-width:none}
+  figure,.code-wrap,.table-scroll{box-shadow:none;border-color:#999}
+  details{border:1px solid #999}
+  details > *:not(summary){display:block}
+  details summary::after{content:""}
+  pre,.code-wrap{background:#fff;color:#000}
+  pre{white-space:pre-wrap}
+  th{background:#eee;color:#000;border:1px solid #999}
+  td{border:1px solid #999}
+  a{color:#000;text-decoration:none}
+}
+
+/* ============ Reduced motion ============ */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+}
+/* Each chapter has three direct links, also available without JavaScript. */
+.chapter p:has(> a[href$="-零基础实验"]){display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.chapter p:has(> a[href$="-零基础实验"]) a{display:inline-block;padding:4px 10px;border:1px solid currentColor;border-radius:6px;text-decoration:none;font-size:.9em}
+.chapter h3[id]{scroll-margin-top:calc(var(--topbar-h, 0px) + 18px)}
+{{LAB_CSS}}
+</style>
+</head>
+<body>
+<a class="skip" href="#top">跳到手册正文</a>
+<div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="icon-btn menu-toggle" id="menuToggle" aria-label="打开章节目录" aria-expanded="false" aria-controls="sidebar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M4 12h2l2-6 3 12 3-9 2 3h4"/></svg>
+      </span>
+      <span><b>医学超声图像实验室</b><small>课程使用手册 · 学术版</small></span>
+    </a>
+    <div class="topbar-actions">
+      <button class="icon-btn" id="themeToggle" aria-label="切换到深色模式">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4 1.4-1.4"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="章节导航">
+    <div class="sidebar-head">
+      <strong>课程使用手册</strong>
+      <button class="sidebar-close" id="sidebarClose" aria-label="关闭章节目录">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <nav>
+      <a href="#top" class="active"><span class="nav-num">·</span><span class="nav-text"><b>使用指南</b></span></a>
+      <a href="#interactive-labs"><span class="nav-num">◇</span><span class="nav-text"><b>交互实验室</b><small>灰度、卷积、分割与数据划分</small></span></a>
+      <a href="#roi-quiz"><span class="nav-num">·</span><span class="nav-text"><b>读图挑战</b><small>三组纹理，选出变化更大的一张</small></span></a>
+      {{NAV}}
+    </nav>
+    <div class="sidebar-foot">离线单文件手册 · 图片已内嵌<br>原创代码 MIT · 讲义 CC BY 4.0</div>
+  </aside>
+  <div class="backdrop" id="backdrop"></div>
+
+  <main id="top">
+    <header class="intro">
+      <h1>医学超声图像实验室</h1>
+      <p>第一次接触医学影像，可以从两张小图开始。学完 <a href="#ch00">00</a>、<a href="#ch01">01</a> 和 <a href="#ch02">02</a>，就能跟着 <a href="#ch07">第 07 章</a> 做出自己的模型对照报告。想继续练习分割、检测和视频分析，可以从第 03 章接着读。</p>
+      <figure>
+        <img src="{{PREVIEW}}" alt="合成测试图的原图、参考掩膜、U-Net预测和像素误差叠图">
+        <figcaption>第 04 章的合成测试样本。绿色是分割重合处，蓝色是模型漏掉的区域，橙色是多画的区域。</figcaption>
+      </figure>
+      <div class="routes">
+        <a href="#ch00"><b>第一次运行 →</b><small>准备 Windows 环境，检查第一张结果图。</small></a>
+        <a href="#interactive-labs"><b>打开交互实验室 →</b><small>调灰度、滑动卷积核、移动掩膜、走一遍 U-Net。</small></a>
+        <a href="#own"><b>使用随包影像 →</b><small>查看真实 ROI、切面、标注框和视频实验。</small></a>
+      </div>
+    </header>
+
+    <section class="guide" id="roi-quiz" aria-labelledby="roi-title">
+      <h2 id="roi-title">两张图亮度相近，哪一张的纹理变化更大？</h2>
+      <p><strong id="roi-step">第 1 / 3 题</strong>　{{SOURCE}}</p>
+      <p>从左向右看一行像素。相邻像素之间，哪张图的明暗跳变整体更大？点击图片作答。两张图都放大自 64 × 64 像素。</p>
+      {{QUIZ}}
+      <p id="roi-result" role="status" aria-live="polite"></p>
+      <button type="button" id="roi-next" hidden>下一题 →</button>
+      <p>平均灰度表示整幅图有多亮。水平对比度先把灰度分为 16 级，再计算左右相邻像素的级别差的平方，最后对 4,032 对像素取平均。<a href="#ch02-{{QUIZ_TARGET}}">去第 02 章复算 →</a></p>
+      <noscript>启用浏览器 JavaScript 即可交互答题。也可直接进入第 02 章查看计算过程。</noscript>
+    </section>
+
+    {{LABS}}
+
+    <section class="guide" id="tasks"><h2>打开项目后，从哪里开始</h2><p><b>零基础实验</b>　只用 CPU，按 00 → 01 → 02 → 07 做出第一份报告。所有章节的首个实验都能自动生成样本。</p>
+<p><b>真实影像练习</b>　有完整包时，从<a href="#own">真实影像目录</a>进入，核对原图、标注与结果。</p>
+<p><b>科研进阶</b>　先跑本章默认实验，再做<a href="#ch00-科研进阶">环境记录</a>、<a href="#ch01-科研进阶">掩膜错位推演</a>、<a href="#ch02-科研进阶">纹理手算</a>、<a href="#ch03-科研进阶">分组检查</a>、<a href="#ch04-科研进阶">指标复算</a>、<a href="#ch05-科研进阶">阈值对照</a>、<a href="#ch06-科研进阶">计时重复</a>、<a href="#ch07-科研进阶">换折追踪</a>。合成样本即可完成。</p>
+    <p><b>只看课程</b>　双击本文件，使用左侧或顶部目录。文字与结果图均内嵌，可在离线状态阅读。</p>
+    <p><b>运行代码</b>　完整解压 ZIP，进入同时包含 README.md、requirements.txt 和 lessons 的文件夹。在资源管理器地址栏输入 <code>powershell</code> 后按回车，即可在正确目录打开终端。按<a href="#ch00">第 00 章</a>创建环境并安装基础依赖；首次下载依赖需要联网。当前课程命令按 Windows PowerShell 和 Python 3.11 编写。</p>
+    <div class="table-scroll"><table><thead><tr><th>你想看什么</th><th>先读</th><th>打开哪份结果</th></tr></thead><tbody>
+    <tr><td>认识图像和标注</td><td><a href="#ch01">01 · ROI 检查</a></td><td>outputs/roi.png</td></tr>
+    <tr><td>比较灰度与纹理</td><td><a href="#ch02">02 · SVM 分类</a></td><td>outputs/texture_svm.png</td></tr>
+    <tr><td>回看 CNN 的误判</td><td><a href="#ch03">03 · 切面分类</a></td><td>outputs/view_cnn/review.png</td></tr>
+    <tr><td>分清漏画与多画</td><td><a href="#ch04">04 · U-Net 分割</a></td><td>outputs/unet/review.png</td></tr>
+    <tr><td>查一张图的误检与漏检</td><td><a href="#ch05">05 · 目标检测</a></td><td>outputs/boxes/review.png</td></tr>
+    <tr><td>判断视频处理哪里最慢</td><td><a href="#ch06">06 · 视频计时</a></td><td>outputs/video/comparison.png</td></tr>
+<tr><td>完成一份可复算的对照报告</td><td><a href="#ch07">07 · 结课项目</a></td><td>outputs/project/ 下的 report.html</td></tr>
+    </tbody></table></div>
+    <p>以上文件会在你运行实验后产生。现在想看效果，可以直接看各章插图。第 00 章和第 02 章共用纹理实验：第一次核对运行结果，第二次理解算法。第 03、04 章共用 CPU 版 PyTorch，第 06 章另需 OpenCV。</p></section>
+
+    <section class="guide" id="own"><h2>真实影像练习</h2><p>完整教学包内的 <code>data</code> 目录提供原始影像与标注。先按各章说明装好依赖，再选择对应练习。没有 data 文件夹时，请直接做各章的「零基础实验」。</p><p><a href="#ch00-真实影像练习">打开图集</a> · <a href="#ch01-真实影像练习">核对原图</a> · <a href="#ch02-真实影像练习">提取纹理</a> · <a href="#ch03-真实影像练习">比较切面</a> · <a href="#ch04-真实影像练习">检查轮廓</a> · <a href="#ch05-真实影像练习">核对框</a> · <a href="#ch06-真实影像练习">测视频</a> · <a href="#ch07-真实影像练习">做报告</a></p><p>已有自己的数据？根据手里的标注格式选一项。</p><ul>
+    <li>一张灰度图和一张二值掩膜：先<a href="#ch01">叠图检查</a>。</li>
+    <li>标了横切或纵切的一批图片：查看<a href="#ch03">分类清单和患者分组规则</a>。</li>
+    <li>图像搭配二值掩膜或 Labelme 多边形：查看<a href="#ch04">分割清单与标签设置</a>。</li>
+    <li>图片与逐图的框坐标 TXT：查看<a href="#ch05">坐标约定和预览命令</a>。</li>
+    <li>一段能解码的视频：查看<a href="#ch06">自有视频入口</a>，先处理前几十帧。</li></ul>
+    <p>代码采用 MIT，原创讲义和示意图采用 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。项目包根目录提供代码许可和署名说明。</p></section>
+
+    {{CHAPTERS}}
+  </main>
+</div>
+
+<button class="to-top" id="toTop" aria-label="返回顶部" hidden>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-7 7 7-7 7 7"/></svg>
+</button>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="图片放大预览" hidden>
+  <button class="lightbox-close" id="lightboxClose" aria-label="关闭预览">&times;</button>
+  <img id="lightboxImg" src="" alt="">
+</div>
+<div class="sr-only" aria-live="polite" id="liveRegion"></div>
+
+<script id="interactive-labs-code">
+{{LAB_JS}}
+</script>
+<script id="roi-interaction">
+(function(){
+  const pairs = document.querySelectorAll(".roi-pair");
+  const next = document.getElementById("roi-next");
+  const result = document.getElementById("roi-result");
+  const step = document.getElementById("roi-step");
+  let index = 0;
+  let correct = 0;
+  pairs.forEach(function(pair){
+    const choices = pair.querySelectorAll("button");
+    const values = Array.from(choices, button => Number(button.dataset.contrast));
+    const answer = values[0] > values[1] ? 0 : 1;
+    choices.forEach(function(button, selected){
+      button.addEventListener("click", function(){
+        if (!next.hidden || pair.hidden) return;
+        const hit = selected === answer;
+        if (hit) correct++;
+        choices[answer].dataset.answer = "true";
+        choices.forEach(item => item.setAttribute("aria-disabled", "true"));
+        const detail = Array.from(choices, (item, i) =>
+          "AB"[i] + "（" + item.dataset.sample + "）为 " + values[i].toFixed(4)).join("，");
+        const last = index === pairs.length - 1;
+        result.textContent = (hit ? "答对了。" : "再看一眼高亮的图。") +
+          "图 " + "AB"[answer] + " 的水平对比度更大。" + detail + "。" +
+          (last ? "本轮答对 " + correct + " / " + pairs.length + " 题。" : "");
+        next.textContent = last ? "再练一轮" : "下一题 →";
+        next.hidden = false;
+      });
+    });
+  });
+  next.addEventListener("click", function(){
+    if (next.hidden) return;
+    pairs[index].hidden = true;
+    index = (index + 1) % pairs.length;
+    if (index === 0) correct = 0;
+    const pair = pairs[index];
+    pair.hidden = false;
+    pair.querySelectorAll("button").forEach(function(button){
+      delete button.dataset.answer;
+      button.removeAttribute("aria-disabled");
+    });
+    step.textContent = "第 " + (index + 1) + " / " + pairs.length + " 题";
+    result.textContent = "";
+    next.hidden = true;
+    pair.querySelector("button").focus();
+  });
+})();
+</script>
+<script>
+(function(){
+  "use strict";
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var root = document.documentElement;
+  var live = document.getElementById("liveRegion");
+
+  /* ---------- Theme ---------- */
+  var themeToggle = document.getElementById("themeToggle");
+  var metaColor = document.getElementById("metaThemeColor");
+  function storage(){ try{ return window.localStorage; }catch(e){ return null; } }
+  function applyTheme(theme){
+    root.setAttribute("data-theme", theme);
+    if(metaColor) metaColor.setAttribute("content", theme === "dark" ? "#0b1220" : "#1e3a5f");
+    themeToggle.setAttribute("aria-label", theme === "dark" ? "切换到浅色模式" : "切换到深色模式");
+  }
+  var saved = null;
+  var ls = storage();
+  if(ls){ try{ saved = ls.getItem("handbook-theme"); }catch(e){} }
+  applyTheme(saved === "dark" ? "dark" : "light");
+  themeToggle.addEventListener("click", function(){
+    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    applyTheme(next);
+    if(ls){ try{ ls.setItem("handbook-theme", next); }catch(e){} }
+  });
+
+  /* ---------- Progress bar + back-to-top ---------- */
+  var bar = document.getElementById("progressBar");
+  var toTop = document.getElementById("toTop");
+  var ticking = false;
+  function onScroll(){
+    if(ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(function(){
+      var doc = document.documentElement;
+      var max = doc.scrollHeight - doc.clientHeight;
+      var ratio = max > 0 ? doc.scrollTop / max : 0;
+      bar.style.width = (ratio * 100).toFixed(2) + "%";
+      var show = doc.scrollTop > 420;
+      if(show){ toTop.hidden = false; toTop.classList.add("show"); }
+      else { toTop.classList.remove("show"); if(!toTop.classList.contains("show")) toTop.hidden = true; }
+      ticking = false;
+    });
+  }
+  window.addEventListener("scroll", onScroll, {passive:true});
+  onScroll();
+  toTop.addEventListener("click", function(){
+    window.scrollTo({top:0, behavior: reduceMotion ? "auto" : "smooth"});
+  });
+
+  /* ---------- Mobile sidebar ---------- */
+  var menuToggle = document.getElementById("menuToggle");
+  var sidebarClose = document.getElementById("sidebarClose");
+  var backdrop = document.getElementById("backdrop");
+  function openNav(open){
+    document.body.classList.toggle("nav-open", open);
+    menuToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    menuToggle.setAttribute("aria-label", open ? "关闭章节目录" : "打开章节目录");
+  }
+  menuToggle.addEventListener("click", function(){ openNav(!document.body.classList.contains("nav-open")); });
+  backdrop.addEventListener("click", function(){ openNav(false); });
+  sidebarClose.addEventListener("click", function(){ openNav(false); });
+  document.querySelectorAll(".sidebar nav a").forEach(function(a){
+    a.addEventListener("click", function(){ openNav(false); });
+  });
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape" && document.body.classList.contains("nav-open")) openNav(false);
+  });
+
+  /* ---------- Scrollspy ---------- */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll(".sidebar nav a"));
+  var spyTargets = navLinks.map(function(a){
+    var id = a.getAttribute("href").slice(1);
+    return document.getElementById(id);
+  }).filter(Boolean);
+  function setActive(id){
+    navLinks.forEach(function(a){
+      var match = a.getAttribute("href") === "#" + id;
+      a.classList.toggle("active", match);
+      if(match) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+    });
+  }
+  if("IntersectionObserver" in window){
+    var visible = {};
+    var spy = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ visible[en.target.id] = en.isIntersecting ? en.intersectionRatio : 0; });
+      var best = null, bestRatio = 0;
+      Object.keys(visible).forEach(function(id){ if(visible[id] > bestRatio){ bestRatio = visible[id]; best = id; } });
+      if(best) setActive(best);
+    }, {rootMargin:"-30% 0px -60% 0px", threshold:[0, .1, .25, .5, 1]});
+    spyTargets.forEach(function(t){ spy.observe(t); });
+  }
+
+  /* ---------- Code blocks: header + copy ---------- */
+  var copyIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
+  function fallbackCopy(text, done){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.setAttribute("readonly","");
+    ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try{ ok = document.execCommand("copy"); }catch(e){}
+    document.body.removeChild(ta); done(ok);
+  }
+  document.querySelectorAll("main pre").forEach(function(pre){
+    if(pre.parentElement && pre.parentElement.classList.contains("code-wrap")) return;
+    var code = pre.querySelector("code");
+    var lang = "代码";
+    if(code){
+      var m = code.className.match(/language-([\w-]+)/);
+      if(m) lang = m[1];
+    }
+    var wrap = document.createElement("div");
+    wrap.className = "code-wrap";
+    var head = document.createElement("div");
+    head.className = "code-head";
+    var langTag = document.createElement("span");
+    langTag.className = "code-lang"; langTag.textContent = lang;
+    var btn = document.createElement("button");
+    btn.className = "copy-btn"; btn.setAttribute("type","button");
+    btn.innerHTML = copyIcon + '<span>复制</span>';
+    head.appendChild(langTag); head.appendChild(btn);
+    pre.parentNode.insertBefore(wrap, pre);
+    wrap.appendChild(head); wrap.appendChild(pre);
+
+    btn.addEventListener("click", function(){
+      function finish(ok){
+        if(ok){
+          btn.classList.add("copied");
+          btn.querySelector("span").textContent = "已复制";
+          live.textContent = "代码已复制到剪贴板";
+          window.setTimeout(function(){
+            btn.classList.remove("copied");
+            btn.querySelector("span").textContent = "复制";
+          }, 1800);
+        } else { live.textContent = "复制失败，请手动选择代码"; }
+      }
+      var text = pre.innerText;
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){ finish(true); }, function(){ fallbackCopy(text, finish); });
+      } else { fallbackCopy(text, finish); }
+    });
+  });
+
+  /* ---------- Lightbox ---------- */
+  var lightbox = document.getElementById("lightbox");
+  var lightboxImg = document.getElementById("lightboxImg");
+  var lightboxClose = document.getElementById("lightboxClose");
+  var lastTrigger = null;
+
+  function makeZoomable(img){
+    img.setAttribute("tabindex","0");
+    img.setAttribute("role","button");
+    img.setAttribute("aria-label","放大查看图片：" + (img.alt || "手册插图"));
+    function open(){ lastTrigger = img; openLightbox(img); }
+    img.addEventListener("click", open);
+    img.addEventListener("keydown", function(e){
+      if(e.key === "Enter" || e.key === " "){ e.preventDefault(); open(); }
+    });
+  }
+  document.querySelectorAll("main figure img, main .chapter img").forEach(makeZoomable);
+
+  function openLightbox(img){
+    lightboxImg.src = img.src;
+    lightboxImg.alt = img.alt || "";
+    lightbox.hidden = false;
+    document.body.classList.add("lb-lock");
+    lightboxClose.focus();
+  }
+  function closeLightbox(){
+    lightbox.hidden = true;
+    document.body.classList.remove("lb-lock");
+    lightboxImg.src = "";
+    if(lastTrigger) lastTrigger.focus();
+  }
+  lightboxClose.addEventListener("click", closeLightbox);
+  lightbox.addEventListener("click", function(e){ if(e.target === lightbox) closeLightbox(); });
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape" && !lightbox.hidden) closeLightbox();
+  });
+})();
+</script>
+</body>
+</html>

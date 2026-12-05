@@ -1,0 +1,74 @@
+# 医学超声图像实验室
+
+> 因为淋过雨，所以我想给后人撑伞。
+
+第一次接触 AI 医学影像，你可能还没有一张自己的超声图，也不知道程序跑完后该看哪里。这里从两张小图开始。你会学着读图、检查标注、训练模型，最后拿着一份能复算的报告，解释模型在哪些图上犯了错。
+
+## 交互式手册｜下载后双击即可开始
+
+**[下载并打开交互手册](handbook/README.md)** · 单个 HTML 文件 · 无需安装 Python · 可离线操作
+
+在 GitHub 点开 [HTML 文件页](handbook/med-ultrasound-handbook.html)，点击右上角的 **Download raw file**（下载图标）。下载后用 Edge、Chrome 等浏览器打开 `med-ultrasound-handbook.html`。如果已经解压了教学包，直接双击 `handbook` 里的同名文件。
+
+第一次打开，先点「读图挑战」。两张图的平均亮度几乎相同，试着找出相邻像素变化更大的一张。每题都能看到数值和样本编号。课程总览见 [使用手册-简介.html](使用手册-简介.html)。
+
+| 手里有什么 | 从哪一步开始 |
+| --- | --- |
+| 源码包，根目录有 `lessons` | 手册使用合成纹理。按 [第 00 章](lessons/00_start/README.md) 配置环境，七个默认实验都能自己生成样本 |
+| 完整教学包，另有 `data/图像处理` 和 `data/Cross-section` | 手册使用随包真实 ROI。答题后先按 [第 00 章](lessons/00_start/README.md) 安装，再到 [第 02 章](lessons/01_texture_svm/README.md#真实影像练习) 复算，再从 [影像指南](docs/source-data.md) 选其他任务 |
+| 在 GitHub 上直接阅读 | 从下面的表格进入章节，先看输出示例和核对方法 |
+
+![合成纹理与两组模型的混淆矩阵](docs/texture-svm-preview.png)
+
+| 从这里开始 | 你会得到什么 |
+| --- | --- |
+| [第一次运行 · CPU 快速开始](lessons/00_start/README.md) | 建立环境，生成第一张实验图，核对样本数量 |
+| [想学图像和标注 · ROI 检查](lessons/01_roi/README.md) | 查看二值掩膜、区域灰度和轮廓叠加图 |
+| [已了解机器学习 · SVM 对照实验](lessons/01_texture_svm/README.md) | 在同一测试集上比较两组特征，读懂两类误判 |
+| [第一次训练 CNN · 切面分类流程](lessons/03_view_cnn/README.md) | 用 CPU 训练小型卷积网络，按组划分样本，查看预测错的图像 |
+| [逐像素预测 · U-Net 分割](lessons/04_unet/README.md) | 训练分割模型，读取二值掩膜或 Labelme 多边形，结合误差叠图解释 Dice 和 IoU |
+| [目标检测 · 读框与查错](lessons/05_detection/README.md) | 将参考框画回原图，运行暗区检测，逐框解释误检、漏检和定位偏差 |
+| [视频推理 · 测量整段耗时](lessons/06_video/README.md) | 在同一视频上对比两种检测分辨率，找到最耗时的步骤，并检查速度变化对检测结果的影响 |
+| [结课项目 · 加入纹理后，哪些图改判了？](lessons/07_project/README.md) | 处理重复图、完成五折对照实验，输出带错例的网页报告与逐图预测表 |
+| [想换自己的数据 · 单图与掩膜](lessons/01_roi/README.md#接入自己的图像) | 验证输入格式、尺寸与坐标是否匹配 |
+| [使用随包的原始影像](docs/source-data.md) | 直接运行真实数据练习，了解原图、类别、分割多边形与检测框的对应关系 |
+
+## v0.11 交互实验室
+
+打开下载后的手册，点「交互实验室」进入五个合成数据实验。
+
+| 实验 | 可以验证的现象 |
+| --- | --- |
+| 灰度与直方图 | 调亮度和对比度，观察像素何时挤到黑端或白端 |
+| 卷积核滑动 | 逐格算出特征值，比较平滑与找边缘 |
+| Dice 与 IoU | 拖动预测掩膜，复算重合、多画与漏画怎样进入公式 |
+| U-Net 的尺寸变化 | 沿着第 04 章模型逐层查看尺寸，核对拼接增加了多少通道 |
+| 数据泄漏 | 用同一批模拟患者比较按帧和按人划分，再追踪一张测试帧 |
+
+## 三条自学路线
+
+**零基础实验**　没有图像或显卡也能完成。按 [00 准备环境](lessons/00_start/README.md) → [01 检查掩膜](lessons/01_roi/README.md) → [02 比较特征](lessons/01_texture_svm/README.md) → [07 做报告](lessons/07_project/README.md) 学习。首次安装需要联网。运行每章前先看「先准备」，看到「仅完整包选做」就可以跳过。想继续深入，按 03 → 04 → 05 → 06 练习分类、分割、检测和视频。
+
+**真实影像练习**　仅完整包。先[生成图集](lessons/00_start/README.md#真实影像练习)，从 [ROI 特征表](lessons/01_texture_svm/README.md#真实影像练习) 找到自己答过的样本，再到[结课项目](lessons/07_project/README.md#真实影像练习)追踪改判。也可以直接核对[切面](lessons/03_view_cnn/README.md#真实影像练习)、[分割轮廓](lessons/04_unet/README.md#真实影像练习)、[检测框](lessons/05_detection/README.md#真实影像练习)与[视频](lessons/06_video/README.md#真实影像练习)。先按各章说明安装对应依赖。
+
+**科研进阶**　从每章的「科研进阶」进入。用合成图也能做[分组检查](lessons/03_view_cnn/README.md#科研进阶)、[指标复算](lessons/04_unet/README.md#科研进阶)、[阈值对照](lessons/05_detection/README.md#科研进阶)和[换折实验](lessons/07_project/README.md#科研进阶)。提交一张结果图、一行可核对的数据、一条有范围限制的结论。
+
+### 安装后先自检
+
+在项目根目录打开 PowerShell，完成第 00 章的基础安装后运行下面一行。它会列出当前 Python、基础依赖、选装模块和随包目录。只有基础依赖导入失败会让自检返回失败。
+
+~~~powershell
+& .\.venv\Scripts\python.exe tools/check_setup.py
+~~~
+
+遇到路径过长或打开文件失败，先将 ZIP 重新解压到较短目录，例如 `C:\course`，在新位置重新创建虚拟环境。更多问题见[第 00 章排错](lessons/00_start/README.md#卡住时先对照现象)。
+
+## 使用与改写
+
+本项目原创代码采用 [MIT 许可](LICENSE)。原创中文讲义及本项目生成的示意图采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。可以免费学习、修改、分享和商用。复用代码请保留版权与许可声明。复用讲义和图时请注明项目与作者、链接到原作和许可，并标明修改。
+
+作品署名可写为「医学超声图像实验室，med-ultrasound-lab contributors」，再附项目地址、许可链接及改编说明。各章默认脚本现场生成合成样本，首页预览展示这些实验的输出。完整包中的超声影像、标注、旧课件及模型来自原始资料，复用范围请查阅各自的来源与授权说明。合成实验的准确率仅对应文中指定的任务和划分。
+
+## 反馈与订阅
+
+卡在哪一步，或想贡献新的练习？[贡献指南](CONTRIBUTING.md) 给出了报错反馈和提交改进的方法。项目发布后，可在 GitHub 仓库的 **Watch → Custom** 中选择 **Releases**，收到新教学包的发布通知。
