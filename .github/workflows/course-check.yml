@@ -13,6 +13,30 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.11'
+      - name: 匿名下载公开版手册并核对内容
+        if: github.event_name == 'push' && github.event.repository.private == false && github.ref == 'refs/heads/main'
+        shell: python
+        run: |
+          import os
+          import time
+          import urllib.request
+          from pathlib import Path
+
+          path = "handbook/med-ultrasound-handbook.html"
+          expected = Path(path).read_bytes().replace(b"\r\n", b"\n")
+          url = f"https://raw.githubusercontent.com/{os.environ['GITHUB_REPOSITORY']}/{os.environ['GITHUB_SHA']}/{path}"
+          for attempt in range(4):
+              try:
+                  with urllib.request.urlopen(url, timeout=20) as response:
+                      actual = response.read().replace(b"\r\n", b"\n")
+                  if actual != expected:
+                      raise ValueError("Anonymous download differs from the committed handbook")
+                  print(f"Verified anonymous download of {len(actual)} bytes at {url}")
+                  break
+              except OSError:
+                  if attempt == 3:
+                      raise
+                  time.sleep(5 * (attempt + 1))
       - name: 安装基础依赖
         run: python -m pip install -r requirements.txt
       - run: python tools/check_routes.py
