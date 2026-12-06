@@ -36,11 +36,19 @@ jobs:
           python3 tools/check_routes.py
           mkdir _site
           cp handbook/med-ultrasound-handbook.html _site/index.html
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
+          name: handbook-${{ github.run_attempt }}
       - id: deploy
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
+        with:
+          artifact_name: handbook-${{ github.run_attempt }}
+      - name: 部署失败时核对 Pages 发布来源
+        if: failure() && steps.deploy.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api "repos/$GITHUB_REPOSITORY/pages" --jq '{build_type,html_url,status}'
       - name: 验证访客可以直接打开本次发布的网页
         env:
           PAGE_URL: ${{ steps.deploy.outputs.page_url }}
