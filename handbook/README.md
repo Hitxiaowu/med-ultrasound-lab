@@ -1,8 +1,14 @@
-# 医学超声图像实验室｜交互手册下载
+# 医学超声图像实验室｜交互手册
 
-手册把讲义、图片和五个交互实验放在同一个 HTML 文件里。下载后无需联网、安装 Python 或准备医学数据。
+**[直接打开在线手册](https://hitxiaowu.github.io/med-ultrasound-lab/)**　·　[读图挑战](https://hitxiaowu.github.io/med-ultrasound-lab/#roi-quiz)　·　[交互实验室](https://hitxiaowu.github.io/med-ultrasound-lab/#interactive-labs)
+
+用手机或电脑浏览器打开就能练习，无需登录、下载、安装 Python 或准备影像。
+
+**离线使用**　打开[手册首页](https://hitxiaowu.github.io/med-ultrasound-lab/)，点「下载离线手册」，用浏览器打开保存的 `med-ultrasound-handbook.html`。讲义、图片和五个实验都在这一个文件里。
 
 ## 从 GitHub 下载并打开
+
+如果在线页面加载失败，按下面三步保存同一份手册。
 
 1. [进入交互手册的 HTML 文件页](med-ultrasound-handbook.html)。
 2. 点击文件页右上角的 **Download raw file**（下载图标），保存 `med-ultrasound-handbook.html`。

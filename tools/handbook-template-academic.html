@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>医学超声图像实验室 · 交互式使用手册</title>
-<meta name="description" content="医学超声图像实验室离线使用手册学术版：从灰度图到分类、分割、检测与视频推理的八章实验指南。">
+<meta name="description" content="在浏览器里完成三道读图挑战和五个交互实验，跟随八章讲义学习超声图像分类、分割、检测与视频分析。">
 <meta name="theme-color" id="metaThemeColor" content="#1e3a5f">
 <style>
 /* ============ Design tokens ============ */
@@ -140,6 +140,9 @@ main{min-width:0}
 .intro{padding-top:6px}
 h1{font-size:clamp(32px,4.6vw,52px);margin:8px 0 14px}
 .intro > p{font-size:17px;color:var(--ink-2)}
+.quick-start{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;margin:16px 0}
+.quick-start a{font-size:15px;font-weight:600;padding:10px 0}
+.quick-start a:first-child{background:var(--primary);color:var(--surface);border-radius:8px;padding:10px 16px}
 figure{
   margin:26px 0;padding:0;background:var(--surface);border:1px solid var(--border);
   border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);
@@ -375,22 +378,27 @@ body.lb-lock{overflow:hidden}
       <a href="#roi-quiz"><span class="nav-num">·</span><span class="nav-text"><b>读图挑战</b><small>三组纹理，选出变化更大的一张</small></span></a>
       {{NAV}}
     </nav>
-    <div class="sidebar-foot">离线单文件手册 · 图片已内嵌<br>原创讲义与示意图 CC BY-NC 4.0</div>
+    <div class="sidebar-foot">支持离线阅读 · 图片已内嵌<br>原创讲义与示意图 CC BY-NC 4.0</div>
   </aside>
   <div class="backdrop" id="backdrop"></div>
 
   <main id="top">
     <header class="intro">
       <h1>医学超声图像实验室</h1>
-      <p>第一次接触医学影像，可以从两张小图开始。学完 <a href="#ch00">00</a>、<a href="#ch01">01</a> 和 <a href="#ch02">02</a>，就能跟着 <a href="#ch07">第 07 章</a> 做出自己的模型对照报告。想继续练习分割、检测和视频分析，可以从第 03 章接着读。</p>
+      <p>先看两张亮度相近的图，试着找出纹理变化更大的一张。读图挑战和五个实验都能在浏览器里完成，无需安装软件或准备影像。</p>
+      <nav class="quick-start" aria-label="快速开始">
+        <a href="#roi-quiz">开始读图挑战 →</a>
+        <a href="#interactive-labs">进入五个实验</a>
+        <a id="save-handbook" hidden download="med-ultrasound-handbook.html">下载离线手册</a>
+      </nav>
       <figure>
         <img src="{{PREVIEW}}" alt="合成测试图的原图、参考掩膜、U-Net预测和像素误差叠图">
         <figcaption>第 04 章的合成测试样本。绿色是分割重合处，蓝色是模型漏掉的区域，橙色是多画的区域。</figcaption>
       </figure>
       <div class="routes">
-        <a href="#ch00"><b>第一次运行 →</b><small>准备 Windows 环境，检查第一张结果图。</small></a>
-        <a href="#interactive-labs"><b>打开交互实验室 →</b><small>调灰度、滑动卷积核、移动掩膜、走一遍 U-Net。</small></a>
-        <a href="#own"><b>使用随包影像 →</b><small>查看真实 ROI、切面、标注框和视频实验。</small></a>
+        <a href="#ch00"><b>动手运行代码 →</b><small>从第 00 章开始，准备 Windows 和 Python 环境。</small></a>
+        <a href="#ch07"><b>完成第一个项目 →</b><small>学完 00、01、02 章后，制作模型对照报告。</small></a>
+        <a href="#own"><b>换用自己的影像 →</b><small>按已有数据和标注类型选择练习。</small></a>
       </div>
     </header>
 
@@ -503,6 +511,11 @@ body.lb-lock{overflow:hidden}
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var root = document.documentElement;
   var live = document.getElementById("liveRegion");
+  if (location.protocol === "https:" || location.protocol === "http:") {
+    var saveHandbook = document.getElementById("save-handbook");
+    saveHandbook.href = location.pathname;
+    saveHandbook.hidden = false;
+  }
 
   /* ---------- Theme ---------- */
   var themeToggle = document.getElementById("themeToggle");

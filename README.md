@@ -1,16 +1,20 @@
 # 医学超声图像实验室
 
+**[打开在线手册](https://hitxiaowu.github.io/med-ultrasound-lab/)**　·　[试做 3 道读图题](https://hitxiaowu.github.io/med-ultrasound-lab/#roi-quiz)　·　[进入 5 个交互实验](https://hitxiaowu.github.io/med-ultrasound-lab/#interactive-labs)
+
+手机、电脑打开就能练习。无需登录、下载、安装 Python 或准备自己的影像。
+
 > 因为淋过雨，所以我想给后人撑伞。
 
 第一次接触 AI 医学影像，你可能还没有一张自己的超声图，也不知道程序跑完后该看哪里。这里从两张小图开始。你会学着读图、检查标注、训练模型，最后拿着一份能复算的报告，解释模型在哪些图上犯了错。
 
-## 交互式手册｜下载后双击即可开始
+## 第一次来，从这里开始
 
-**[下载并打开交互手册](handbook/README.md)** · 单个 HTML 文件 · 无需安装 Python · 可离线操作
+1. **先看两张图。** 打开[读图挑战](https://hitxiaowu.github.io/med-ultrasound-lab/#roi-quiz)，选出相邻像素明暗变化更大的一张，看看数值和你的判断是否一致。
+2. **再动手试试。** 进入[分割实验](https://hitxiaowu.github.io/med-ultrasound-lab/#lab-overlap)，拖动预测掩膜，看 Dice 和 IoU 如何变化。
+3. **想自己跑代码？** [下载课程 ZIP](https://github.com/Hitxiaowu/med-ultrasound-lab/archive/refs/heads/main.zip)，解压后按[第 00 章](lessons/00_start/README.md)配置环境。
 
-在 GitHub 点开 [HTML 文件页](handbook/med-ultrasound-handbook.html)，点击右上角的 **Download raw file**（下载图标）。下载后用 Edge、Chrome 等浏览器打开 `med-ultrasound-handbook.html`。如果已经解压了教学包，直接双击 `handbook` 里的同名文件。
-
-第一次打开，先点「读图挑战」。两张图的平均亮度几乎相同，试着找出相邻像素变化更大的一张。每题都能看到数值和样本编号。课程总览见 [使用手册-简介.html](使用手册-简介.html)。
+**想离线学习？** 在[手册首页](https://hitxiaowu.github.io/med-ultrasound-lab/)点「下载离线手册」，双击保存的 HTML 文件即可。网页打不开时，请看 [GitHub 下载步骤](handbook/README.md#从-github-下载并打开)。课程 ZIP 中另附 `使用手册-简介.html`。
 
 | 手里有什么 | 从哪一步开始 |
 | --- | --- |
@@ -35,15 +39,15 @@
 
 ## v0.11 交互实验室
 
-打开下载后的手册，点「交互实验室」进入五个合成数据实验。
+点击下方实验名称即可在线操作。离线手册里也可以通过「交互实验室」进入。
 
 | 实验 | 可以验证的现象 |
 | --- | --- |
-| 灰度与直方图 | 调亮度和对比度，观察像素何时挤到黑端或白端 |
-| 卷积核滑动 | 逐格算出特征值，比较平滑与找边缘 |
-| Dice 与 IoU | 拖动预测掩膜，复算重合、多画与漏画怎样进入公式 |
-| U-Net 的尺寸变化 | 沿着第 04 章模型逐层查看尺寸，核对拼接增加了多少通道 |
-| 数据泄漏 | 用同一批模拟患者比较按帧和按人划分，再追踪一张测试帧 |
+| [灰度与直方图](https://hitxiaowu.github.io/med-ultrasound-lab/#lab-gray) | 调亮度和对比度，观察像素何时挤到黑端或白端 |
+| [卷积核滑动](https://hitxiaowu.github.io/med-ultrasound-lab/#lab-convolution) | 逐格算出特征值，比较平滑与找边缘 |
+| [Dice 与 IoU](https://hitxiaowu.github.io/med-ultrasound-lab/#lab-overlap) | 拖动预测掩膜，复算重合、多画与漏画怎样进入公式 |
+| [U-Net 的尺寸变化](https://hitxiaowu.github.io/med-ultrasound-lab/#lab-unet) | 沿着第 04 章模型逐层查看尺寸，核对拼接增加了多少通道 |
+| [数据泄漏](https://hitxiaowu.github.io/med-ultrasound-lab/#lab-split) | 用同一批模拟患者比较按帧和按人划分，再追踪一张测试帧 |
 
 ## 三条自学路线
 

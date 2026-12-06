@@ -1,0 +1,67 @@
+name: 发布在线交互手册
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - handbook/med-ultrasound-handbook.html
+      - .github/workflows/handbook-pages.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: handbook-pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main' && github.repository == 'Hitxiaowu/med-ultrasound-lab'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: 检查章节链接并只复制单文件手册
+        run: |
+          python3 tools/check_routes.py
+          mkdir _site
+          cp handbook/med-ultrasound-handbook.html _site/index.html
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4
+      - name: 验证访客可以直接打开本次发布的网页
+        env:
+          PAGE_URL: ${{ steps.deploy.outputs.page_url }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import time
+          import urllib.request
+          from pathlib import Path
+
+          expected = Path("_site/index.html").read_bytes()
+          url = os.environ["PAGE_URL"]
+          for attempt in range(12):
+              try:
+                  with urllib.request.urlopen(url, timeout=15) as response:
+                      if response.headers.get_content_type() == "text/html" and response.read() == expected:
+                          print("Verified", url)
+                          break
+              except OSError as error:
+                  print(error)
+              time.sleep(10)
+          else:
+              raise SystemExit("Public URL did not return the deployed HTML")
+          PY
