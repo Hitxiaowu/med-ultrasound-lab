@@ -12,6 +12,7 @@ import markdown
 from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).resolve().parents[1]
+BASICS = ROOT / "docs/imaging-basics.md"
 LESSONS = [
     ("00_start", "快速开始", "在 CPU 上跑出第一张结果图"),
     ("01_roi", "图像与标注", "叠加掩膜，检查坐标和前景"),
@@ -25,6 +26,7 @@ LESSONS = [
 PAGES = [(ROOT / "lessons" / folder / "README.md") for folder, _, _ in LESSONS]
 IDS = {page: f"ch{i:02d}" for i, page in enumerate(PAGES)}
 IDS[ROOT / "README.md"] = "top"
+IDS[BASICS] = "basics"
 
 
 def anchor(text):
@@ -78,13 +80,45 @@ def chapter(page):
     return f'<section class="chapter" id="{ident}">{doc}<p class="back"><a href="#top">返回手册目录 ↑</a></p></section>'
 
 
+def add_basics(template):
+    """将同一份入门讲义和回声演示嵌入两版离线手册。"""
+    doc = BeautifulSoup(chapter(BASICS), "html.parser")
+    doc.select_one("p.back").decompose()
+    # 从例题本身读取像素，保证示意色块与表中数字相同。
+    for row in doc.select_one("table").select("tbody tr"):
+        cell = row.find_all("td")[1]
+        strip = doc.new_tag("span", attrs={"class": "pixel-strip", "aria-hidden": "true"})
+        for value in cell.get_text(strip=True).split("、"):
+            gray = int(value)
+            strip.append(doc.new_tag("span", style=f"background:rgb({gray},{gray},{gray})"))
+        cell.append(strip)
+    # 主线保留声波、像素和纹理，其他主题可按需展开。
+    for heading in doc.find_all("h3"):
+        details = doc.new_tag("details", id=heading["id"])
+        heading.insert_before(details)
+        while heading.next_sibling is not None and heading.next_sibling.name != "h3":
+            details.append(heading.next_sibling.extract())
+        heading.name = "summary"
+        del heading["id"]
+        details.insert(0, heading.extract())
+
+    def asset(suffix):
+        return Path(__file__).with_name("echo-demo." + suffix).read_text(encoding="utf-8")
+
+    introduction = str(doc).replace("<!-- echo-demo -->", asset("html"))
+    return (template.replace("{{BASICS}}", introduction)
+            .replace("{{FEEDBACK}}", Path(__file__).with_name("feedback.html").read_text(encoding="utf-8"))
+            .replace("{{ECHO_CSS}}", asset("css"))
+            .replace("{{ECHO_JS}}", asset("js")))
+
+
 def build():
     nav = "".join(f'<a href="#ch{i:02d}"><span>{i:02d}</span>{name}</a>'
                   for i, (_, name, _) in enumerate(LESSONS))
     chapters = "".join(chapter(page) for page in PAGES)
     template = Path(__file__).with_name("handbook-template.html").read_text(encoding="utf-8")
     preview, width, height = inline_image(ROOT / "docs/unet-preview.png")
-    result = (template.replace("{{NAV}}", nav).replace("{{CHAPTERS}}", chapters)
+    result = (add_basics(template).replace("{{NAV}}", nav).replace("{{CHAPTERS}}", chapters)
               .replace("{{PREVIEW}}", preview)
               .replace("{{PREVIEW_WIDTH}}", str(width)).replace("{{PREVIEW_HEIGHT}}", str(height)))
     (ROOT / "使用手册-简介.html").write_text(result, encoding="utf-8")

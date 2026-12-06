@@ -14,6 +14,8 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from tools.build_handbook import BASICS, add_basics
+
 OUTPUT_NAME = "handbook/med-ultrasound-handbook.html"
 TEMPLATE_NAME = "handbook-template-academic.html"
 LESSONS = [
@@ -29,6 +31,7 @@ LESSONS = [
 PAGES = [(ROOT / "lessons" / folder / "README.md") for folder, _, _ in LESSONS]
 IDS = {page: f"ch{i:02d}" for i, page in enumerate(PAGES)}
 IDS[ROOT / "README.md"] = "top"
+IDS[BASICS] = "basics"
 LAB_LINKS = {
     "ch01": (("lab-gray", "灰度与直方图"),),
     "ch03": (("lab-convolution", "卷积核滑动"), ("lab-split", "数据泄漏")),
@@ -137,14 +140,13 @@ def render(data=None):
     image, _ = roi.example()
     pixels = base64.b64encode(image.tobytes()).decode("ascii")
     labs = Path(__file__).with_name("interactive-labs.html").read_text(encoding="utf-8")
-    return (template.replace("{{NAV}}", nav).replace("{{CHAPTERS}}", chapters)
+    return (add_basics(template).replace("{{NAV}}", nav).replace("{{CHAPTERS}}", chapters)
             .replace("{{LABS}}", labs.replace("{{LAB_GRAY}}", pixels))
             .replace("{{LAB_CSS}}", Path(__file__).with_name("interactive-labs.css").read_text(encoding="utf-8"))
             .replace("{{LAB_JS}}", Path(__file__).with_name("interactive-labs.js").read_text(encoding="utf-8"))
             .replace("{{QUIZ}}", quiz_markup(data))
             .replace("{{QUIZ_TARGET}}", "真实影像练习" if data is not None else "复算源码包的读图题")
-            .replace("{{SOURCE}}", "随包真实 ROI" if data is not None else "合成纹理 · 随机种子 42")
-            .replace("{{PREVIEW}}", inline_image(ROOT / "docs/unet-preview.png")))
+            .replace("{{SOURCE}}", "随包真实 ROI" if data is not None else "合成纹理 · 随机种子 42"))
 
 
 def build():

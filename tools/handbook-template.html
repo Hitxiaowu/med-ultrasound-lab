@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f8f6f1">
-<title>医学超声图像实验室 · 使用手册</title>
+<title>医学超声图像实验室 · 入门手册 v0.12</title>
 <style>
 :root {
   color-scheme: light;
@@ -350,6 +350,7 @@ details pre { margin: 0; border-radius: 0 0 4px 4px; }
 .chapter p:has(> a[href$="-零基础实验"]){display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
 .chapter p:has(> a[href$="-零基础实验"]) a{display:inline-block;padding:4px 10px;border:1px solid currentColor;border-radius:6px;text-decoration:none;font-size:.9em}
 .chapter h3[id]{scroll-margin-top:calc(var(--topbar-h, 0px) + 18px)}
+{{ECHO_CSS}}
 </style>
 </head>
 <body>
@@ -360,12 +361,14 @@ details pre { margin: 0; border-radius: 0 0 4px 4px; }
     <strong>课程使用手册</strong>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="chapters-nav">章节目录</button>
   </div>
-  <nav id="chapters-nav" aria-label="章节导航"><a href="#top" aria-current="location">使用指南</a>{{NAV}}</nav>
+  <nav id="chapters-nav" aria-label="章节导航"><a href="#top" aria-current="location">使用指南</a><a href="#basics">医学影像基础</a>{{NAV}}<a href="#feedback">反馈问题</a></nav>
 </aside>
 <main id="top" tabindex="-1">
-<header class="intro"><h1>医学超声图像实验室</h1><p>第一次接触医学影像，可以从两张小图开始。学完 <a href="#ch00">00</a>、<a href="#ch01">01</a> 和 <a href="#ch02">02</a>，就能跟着 <a href="#ch07">第 07 章</a> 做出自己的模型对照报告。想继续练习分割、检测和视频分析，可以从第 03 章接着读。</p>
+<header class="intro"><h1>医学超声图像实验室</h1><p>第一次接触医学影像？先用下面的回声演示看懂图上的深浅和明暗。学完 <a href="#ch00">00</a>、<a href="#ch01">01</a> 和 <a href="#ch02">02</a>，就能跟着 <a href="#ch07">第 07 章</a> 做出自己的模型对照报告。</p>
+<div class="routes"><a href="#basics"><b>医学影像基础 →</b><small>动手调节回声时间和强弱。</small></a><a href="#ch00"><b>第一次运行 →</b><small>用 Windows 生成第一张实验图。</small></a><a href="#tasks"><b>按任务学习 →</b><small>选择分类、分割或视频实验。</small></a></div></header>
+{{BASICS}}
+<p>有课程包时，打开 <code>handbook/med-ultrasound-handbook.html</code> 做读图题，或直接<a href="#ch00">运行第一个实验</a>。</p>
 <figure><img src="{{PREVIEW}}" width="{{PREVIEW_WIDTH}}" height="{{PREVIEW_HEIGHT}}" fetchpriority="high" alt="合成测试图的原图、参考掩膜、U-Net预测和像素误差叠图"><figcaption>第 04 章的合成测试样本。绿色是分割重合处，蓝色是模型漏掉的区域，橙色是多画的区域。</figcaption></figure>
-<div class="routes"><a href="#ch00"><b>第一次运行 →</b><small>准备 Windows 环境，检查第一张结果图。</small></a><a href="#tasks"><b>按任务学习 →</b><small>直接进入分类、分割、检测或视频实验。</small></a><a href="#own"><b>使用随包影像 →</b><small>查看真实 ROI、切面、标注框和视频实验。</small></a></div></header>
 <section class="guide" id="tasks"><h2>打开项目后，从哪里开始</h2><p><b>零基础实验</b>　只用 CPU，按 00 → 01 → 02 → 07 做出第一份报告。所有章节的首个实验都能自动生成样本。</p>
 <p><b>真实影像练习</b>　有完整包时，从<a href="#own">真实影像目录</a>进入，核对原图、标注与结果。</p>
 <p><b>科研进阶</b>　先跑本章默认实验，再做<a href="#ch00-科研进阶">环境记录</a>、<a href="#ch01-科研进阶">掩膜错位推演</a>、<a href="#ch02-科研进阶">纹理手算</a>、<a href="#ch03-科研进阶">分组检查</a>、<a href="#ch04-科研进阶">指标复算</a>、<a href="#ch05-科研进阶">阈值对照</a>、<a href="#ch06-科研进阶">计时重复</a>、<a href="#ch07-科研进阶">换折追踪</a>。合成样本即可完成。</p>
@@ -381,8 +384,11 @@ details pre { margin: 0; border-radius: 0 0 4px 4px; }
 <p>以上文件会在你运行实验后产生。现在想看效果，可以直接看各章插图。第 00 章和第 02 章共用纹理实验：第一次核对运行结果，第二次理解算法。第 03、04 章共用 CPU 版 PyTorch，第 06 章另需 OpenCV。</p></section>
 <section class="guide" id="own"><h2>真实影像练习</h2><p>完整教学包内的 <code>data</code> 目录提供原始影像与标注。先按各章说明装好依赖，再选择对应练习。没有 data 文件夹时，请直接做各章的「零基础实验」。</p><p><a href="#ch00-真实影像练习">打开图集</a> · <a href="#ch01-真实影像练习">核对原图</a> · <a href="#ch02-真实影像练习">提取纹理</a> · <a href="#ch03-真实影像练习">比较切面</a> · <a href="#ch04-真实影像练习">检查轮廓</a> · <a href="#ch05-真实影像练习">核对框</a> · <a href="#ch06-真实影像练习">测视频</a> · <a href="#ch07-真实影像练习">做报告</a></p><p>已有自己的数据？根据手里的标注格式选一项。</p><ul><li>一张灰度图和一张二值掩膜：先<a href="#ch01">叠图检查</a>。</li><li>标了横切或纵切的一批图片：查看<a href="#ch03">分类清单和患者分组规则</a>。</li><li>图像搭配二值掩膜或 Labelme 多边形：查看<a href="#ch04">分割清单与标签设置</a>。</li><li>图片与逐图的框坐标 TXT：查看<a href="#ch05">坐标约定和预览命令</a>。</li><li>一段能解码的视频：查看<a href="#ch06">自有视频入口</a>，先处理前几十帧。</li></ul>
 <p>原创代码按<a href="https://github.com/Hitxiaowu/med-ultrasound-lab/blob/main/LICENSE">代码许可</a>使用。用于收费产品或服务时，须在用户可查阅的页面或随附文档中单独标明出处。</p>
-<p>原创讲义和示意图采用 <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>。署名后可以非商业使用、改编和分享。商业使用须另获权利人授权。第三方材料按原授权使用。</p></section>{{CHAPTERS}}</main>
+<p>原创讲义和示意图采用 <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>。署名后可以非商业使用、改编和分享。商业使用须另获权利人授权。第三方材料按原授权使用。</p></section>{{CHAPTERS}}{{FEEDBACK}}</main>
 </div>
+<script>
+{{ECHO_JS}}
+</script>
 <script>
 const sidebar = document.querySelector("aside");
 const menu = sidebar.querySelector(".menu-toggle");

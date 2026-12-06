@@ -1,8 +1,12 @@
 # 医学超声图像实验室｜交互手册
 
-**[直接打开在线手册](https://hitxiaowu.github.io/med-ultrasound-lab/)**　·　[读图挑战](https://hitxiaowu.github.io/med-ultrasound-lab/#roi-quiz)　·　[交互实验室](https://hitxiaowu.github.io/med-ultrasound-lab/#interactive-labs)
+**[直接打开在线手册](https://hitxiaowu.github.io/med-ultrasound-lab/)**　·　[回声演示](https://hitxiaowu.github.io/med-ultrasound-lab/#basics)　·　[读图挑战](https://hitxiaowu.github.io/med-ultrasound-lab/#roi-quiz)　·　[交互实验室](https://hitxiaowu.github.io/med-ultrasound-lab/#interactive-labs)
 
 用手机或电脑浏览器打开就能练习，无需登录、下载、安装 Python 或准备影像。
+
+第一次打开时，先在「医学影像基础」里把回声时间调到 52 微秒，观察亮点，再试读图和分割。可以展开切面、散斑、成像方式和标注的讲解。浏览器允许本地存储时，首页会显示最近一次通过链接打开的学习位置。
+
+想运行程序，请在 Windows 上[下载课程 ZIP](https://github.com/Hitxiaowu/med-ultrasound-lab/archive/refs/heads/main.zip)，按[第 00 章](../lessons/00_start/README.md)安装 Python 3.11 并双击「开始实验」。单独保存的 HTML 包含网页练习，运行 Python 代码需另取课程包。
 
 **离线使用**　打开[手册首页](https://hitxiaowu.github.io/med-ultrasound-lab/)，点「下载离线手册」，用浏览器打开保存的 `med-ultrasound-handbook.html`。讲义、图片和五个实验都在这一个文件里。
 

@@ -14,6 +14,7 @@ class Links(HTMLParser):
         super().__init__()
         self.ids = set()
         self.targets = set()
+        self.urls = set()
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -25,6 +26,8 @@ class Links(HTMLParser):
         href = attrs.get("href", "")
         if href.startswith("#"):
             self.targets.add(unquote(href[1:]))
+        elif href:
+            self.urls.add(href)
 
 
 def check():
@@ -32,6 +35,11 @@ def check():
     books = (ROOT / "使用手册-简介.html", ROOT / "handbook" / "med-ultrasound-handbook.html")
     if len(pages) != 8 or not all(book.is_file() for book in books):
         raise ValueError("Expected eight lessons and two offline handbooks.")
+    launcher = (ROOT / "开始实验.cmd").read_bytes()
+    if b"\n" in launcher.replace(b"\r\n", b""):
+        raise ValueError("开始实验.cmd 需要保留 Windows CRLF 换行。")
+    if not (ROOT / ".github/ISSUE_TEMPLATE/course-feedback.yml").is_file():
+        raise ValueError("缺少手册反馈表单。")
     required = set()
     for i, page in enumerate(pages):
         text = page.read_text(encoding="utf-8-sig")
@@ -50,10 +58,22 @@ def check():
             raise ValueError(f"{page}: mark the real-data section as optional")
     for book in books:
         parser = Links()
-        parser.feed(book.read_text(encoding="utf-8"))
+        html = book.read_text(encoding="utf-8")
+        if re.search(r"\{\{[A-Z_]+\}\}", html):
+            raise ValueError(f"{book}: 存在未替换的手册模板变量。")
+        parser.feed(html)
         parser.close()
-        missing = (parser.targets | required) - parser.ids
-        unlinked = required - parser.targets
+        entry_points = {"basics", "feedback", "ch00"}
+        controls = {"echo-demo", "echo-time", "echo-strength", "echo-view", "echo-reading"}
+        if book.parent.name == "handbook":
+            entry_points.update({"roi-quiz", "interactive-labs", "lab-overlap", "tasks"})
+            controls.update({"roi-continue", "save-handbook", "resume-reading"})
+        repo = "https://github.com/Hitxiaowu/med-ultrasound-lab"
+        for suffix in ("/archive/refs/heads/main.zip", "/issues/new?template=course-feedback.yml"):
+            if repo + suffix not in parser.urls:
+                raise ValueError(f"{book}: 缺少入口 {suffix}")
+        missing = (parser.targets | required | controls | entry_points) - parser.ids
+        unlinked = (required | entry_points) - parser.targets
         if missing or unlinked:
             raise ValueError(f"{book}: missing={missing}, unlinked={unlinked}")
     print("OK: 8 lessons, 24 route targets per handbook, all internal links resolved.")

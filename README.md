@@ -1,18 +1,20 @@
 # 医学超声图像实验室
 
-**[打开在线手册](https://hitxiaowu.github.io/med-ultrasound-lab/)**　·　[试做 3 道读图题](https://hitxiaowu.github.io/med-ultrasound-lab/#roi-quiz)　·　[进入 5 个交互实验](https://hitxiaowu.github.io/med-ultrasound-lab/#interactive-labs)
+**[打开在线手册](https://hitxiaowu.github.io/med-ultrasound-lab/)**　·　[医学影像基础](docs/imaging-basics.md)　·　[下载课程 ZIP](https://github.com/Hitxiaowu/med-ultrasound-lab/archive/refs/heads/main.zip)　·　[反馈问题](https://github.com/Hitxiaowu/med-ultrasound-lab/issues/new?template=course-feedback.yml)
 
 手机、电脑打开就能练习。无需登录、下载、安装 Python 或准备自己的影像。
 
 > 因为淋过雨，所以我想给后人撑伞。
 
-第一次接触 AI 医学影像，你可能还没有一张自己的超声图，也不知道程序跑完后该看哪里。这里从两张小图开始。你会学着读图、检查标注、训练模型，最后拿着一份能复算的报告，解释模型在哪些图上犯了错。
+一张超声图里，亮点的位置和深浅分别由什么决定？先用一次回声学会读图，再学着检查标注、训练模型，最后拿着一份能复算的报告，解释模型在哪些图上犯了错。
 
-## 第一次来，从这里开始
+## 第一次来，用约 5 分钟做三个小练习
 
-1. **先看两张图。** 打开[读图挑战](https://hitxiaowu.github.io/med-ultrasound-lab/#roi-quiz)，选出相邻像素明暗变化更大的一张，看看数值和你的判断是否一致。
-2. **再动手试试。** 进入[分割实验](https://hitxiaowu.github.io/med-ultrasound-lab/#lab-overlap)，拖动预测掩膜，看 Dice 和 IoU 如何变化。
-3. **想自己跑代码？** [下载课程 ZIP](https://github.com/Hitxiaowu/med-ultrasound-lab/archive/refs/heads/main.zip)，解压后按[第 00 章](lessons/00_start/README.md)配置环境。
+1. **追踪一个亮点。** 在[回声演示](https://hitxiaowu.github.io/med-ultrasound-lab/#basics)里把往返时间从 26 调到 52 微秒，再单独调整回声幅度。哪个操作改变了深度？
+2. **比较两张图。** 打开[读图挑战](https://hitxiaowu.github.io/med-ultrasound-lab/#roi-quiz)，选出相邻像素明暗变化更大的一张，看看数值和你的判断是否一致。
+3. **试着画准。** 进入[分割实验](https://hitxiaowu.github.io/med-ultrasound-lab/#lab-overlap)，移动预测区域，让漏画和多画都变成 0。看重叠系数 Dice 与交并比 IoU 怎样变化。
+
+**想自己跑代码？** 在 Windows 安装 64 位 Python 3.11，完整解压[课程 ZIP](https://github.com/Hitxiaowu/med-ultrasound-lab/archive/refs/heads/main.zip)，双击 `开始实验.cmd`。首次运行需联网。看到 150 个训练样本和 50 个测试样本后，打开 `outputs/texture_svm.png` 对照[第 00 章](lessons/00_start/README.md#运行与核对)读图。也可以按[手动安装说明](lessons/00_start/README.md#准备环境)逐步操作。
 
 **想离线学习？** 在[手册首页](https://hitxiaowu.github.io/med-ultrasound-lab/)点「下载离线手册」，双击保存的 HTML 文件即可。网页打不开时，请看 [GitHub 下载步骤](handbook/README.md#从-github-下载并打开)。课程 ZIP 中另附 `使用手册-简介.html`。
 
@@ -37,9 +39,9 @@
 | [想换自己的数据 · 单图与掩膜](lessons/01_roi/README.md#接入自己的图像) | 验证输入格式、尺寸与坐标是否匹配 |
 | [使用随包的原始影像](docs/source-data.md) | 直接运行真实数据练习，了解原图、类别、分割多边形与检测框的对应关系 |
 
-## v0.11 交互实验室
+## v0.12 交互实验室
 
-点击下方实验名称即可在线操作。离线手册里也可以通过「交互实验室」进入。
+先读[医学影像基础](docs/imaging-basics.md)，了解超声、X 线、CT 和 MRI 的区别，认识切面与标注。下面五个实验也能在离线交互手册里操作。
 
 | 实验 | 可以验证的现象 |
 | --- | --- |

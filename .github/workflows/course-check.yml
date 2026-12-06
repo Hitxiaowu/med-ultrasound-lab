@@ -43,6 +43,15 @@ jobs:
       - name: 安装基础依赖
         run: python -m pip install -r requirements.txt
       - run: python tools/check_routes.py
+      - name: 验证 Windows 新用户入口及再次运行
+        shell: pwsh
+        run: |
+          & .\开始实验.cmd --no-open
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if (!(Test-Path outputs/texture_svm.png)) { throw '没有生成首张结果图' }
+          $env:PIP_NO_INDEX = "1"
+          & .\开始实验.cmd --no-open
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - run: python tools/check_setup.py
       - run: python lessons/01_texture_svm/demo.py
       - run: python lessons/07_project/compare.py

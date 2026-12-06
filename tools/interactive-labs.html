@@ -56,8 +56,9 @@
   </article>
 
   <article class="lab" id="lab-overlap">
-    <h3>Dice 与 IoU</h3>
-    <p>拖动滑块移动预测掩膜，或直接拖右图中的预测区域。参考掩膜固定，右图颜色对应三种像素计数。</p>
+    <h3>分割 · 两块区域有多像？</h3>
+    <p>把目标占据的小格涂出来，就得到一张掩膜。参考掩膜是给定的答案，预测掩膜是模型画出的区域。先猜猜，把它们对齐后，蓝色和橙色会怎样变化？</p>
+    <p>保持「同样大小」，拖动滑块或叠加图中的预测区域，试着让漏画和多画都变成 0。也可以点「让中心对齐」。</p>
     <div class="lab-controls">
       <label>预测横向位置 <output id="mask-x-value" for="mask-x">+2</output><input id="mask-x" type="range" min="-6" max="6" value="2"></label>
       <label>预测纵向位置 <output id="mask-y-value" for="mask-y">+1</output><input id="mask-y" type="range" min="-3" max="3" value="1"></label>
@@ -74,9 +75,10 @@
       <span class="lab-key mask-extra">多画 <output id="mask-extra"></output></span>
     </div>
     <p id="mask-stats" class="lab-readout" role="status"></p>
+    <p>Dice（重叠系数）把重合格数乘 2，再除以两块区域各自格数之和。IoU（交并比）用重合格数除以两块区域合起来覆盖的格数。两块非空区域完全重合时，两个数都等于 1。</p>
     <p class="lab-note">指标只统计网格内的像素，移出画布的部分会被裁掉。</p>
     <details><summary>把中心对齐，再选「预测面积更大」</summary><p>参考前景全部盖住时，两个指标会等于 1 吗？还要数参考外的多画像素。它们会增大两个分母。两边都没有前景时，课程脚本约定 Dice 和 IoU 都记为 1。</p></details>
-    <a class="lab-lesson" href="#ch04-3--用四个格子理解两个指标">回到第 04 章复算指标 →</a>
+    <div class="starter-next"><a href="#tasks">选一条路线继续 →</a><a href="#ch04-3--用四个格子理解两个指标">去第 04 章复算</a><a href="#feedback">反馈体验</a></div>
   </article>
 
   <article class="lab" id="lab-unet">

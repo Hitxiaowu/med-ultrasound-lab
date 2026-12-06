@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>医学超声图像实验室 · 交互式使用手册</title>
-<meta name="description" content="在浏览器里完成三道读图挑战和五个交互实验，跟随八章讲义学习超声图像分类、分割、检测与视频分析。">
+<title>医学超声图像实验室 · 交互手册 v0.12</title>
+<meta name="description" content="从回声怎样变成亮点学起，在线体验读图、分割与五个交互实验，再用八章讲义运行医学影像 AI 课程代码。">
 <meta name="theme-color" id="metaThemeColor" content="#1e3a5f">
 <style>
 /* ============ Design tokens ============ */
@@ -338,6 +338,40 @@ body.lb-lock{overflow:hidden}
 .chapter p:has(> a[href$="-零基础实验"]) a{display:inline-block;padding:4px 10px;border:1px solid currentColor;border-radius:6px;text-decoration:none;font-size:.9em}
 .chapter h3[id]{scroll-margin-top:calc(var(--topbar-h, 0px) + 18px)}
 {{LAB_CSS}}
+{{ECHO_CSS}}
+.quick-start a[hidden], #roi-continue[hidden] { display: none; }
+.quick-start a, .starter-next a { min-height: 44px; }
+.starter-next { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 18px; margin: 18px 0; }
+.starter-next a { display: inline-flex; align-items: center; font-weight: 600; }
+.starter-next a:first-child { background: var(--primary); color: var(--surface); border-radius: 7px; padding: 7px 15px; }
+.guide details > p, .chapter details > p { margin-inline: 15px; }
+.sidebar-foot a { display: inline-block; padding-block: 8px; font-size: 14px; }
+.intro .downloads { font-size: 14px; margin: 0; display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.downloads a { display: inline-flex; align-items: center; min-height: 40px; }
+.downloads a[hidden] { display: none; }
+.roi-pair button { min-width: 0; overflow-wrap: anywhere; }
+.roi-pair img { aspect-ratio: 1; }
+#roi-continue { display: block; padding: 12px 0; font-weight: 600; }
+#feedback pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+#top { scroll-margin-top: calc(var(--topbar-h) + 36px); }
+@media (max-width: 620px) {
+  .quick-start { gap: 2px 14px; margin: 12px 0 5px; }
+  .intro h1 { font-size: clamp(24px, 7vw, 32px); }
+  .intro > p { font-size: 16px; }
+  .intro .downloads { gap: 0 16px; }
+  .brand-mark { display: none; }
+  .brand b { font-size: 14px; }
+  .topbar-inner { gap: 10px; }
+  .lab button, .lab select, .lab-controls input[type="range"], .lab-nav a { min-height: 44px; }
+  .lab-mask-images { grid-template-columns: 1fr; }
+  .lab-mask-images figure { width: 100%; max-width: 320px; margin-inline: auto; }
+  .lab-mask-images figure:first-child { max-width: 170px; }
+  .lab .lab-mask-images figcaption { text-align: center; }
+}
+@media (max-width: 395px) {
+  .quick-start { display: grid; grid-template-columns: max-content max-content; gap: 2px 18px; }
+  .quick-start a { text-align: center; }
+}
 </style>
 </head>
 <body>
@@ -353,7 +387,7 @@ body.lb-lock{overflow:hidden}
       <span class="brand-mark" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M4 12h2l2-6 3 12 3-9 2 3h4"/></svg>
       </span>
-      <span><b>医学超声图像实验室</b><small>课程使用手册 · 学术版</small></span>
+      <span><b>医学超声图像实验室</b><small>交互手册 · v0.12</small></span>
     </a>
     <div class="topbar-actions">
       <button class="icon-btn" id="themeToggle" aria-label="切换到深色模式">
@@ -374,33 +408,36 @@ body.lb-lock{overflow:hidden}
     </div>
     <nav>
       <a href="#top" class="active"><span class="nav-num">·</span><span class="nav-text"><b>使用指南</b></span></a>
-      <a href="#interactive-labs"><span class="nav-num">◇</span><span class="nav-text"><b>交互实验室</b><small>灰度、卷积、分割与数据划分</small></span></a>
+      <a href="#basics"><span class="nav-num">·</span><span class="nav-text"><b>医学影像基础</b><small>回声、切面、像素与标注</small></span></a>
       <a href="#roi-quiz"><span class="nav-num">·</span><span class="nav-text"><b>读图挑战</b><small>三组纹理，选出变化更大的一张</small></span></a>
+      <a href="#interactive-labs"><span class="nav-num">◇</span><span class="nav-text"><b>交互实验室</b><small>灰度、卷积、分割与数据划分</small></span></a>
       {{NAV}}
+      <a href="#feedback"><span class="nav-num">·</span><span class="nav-text"><b>反馈问题</b></span></a>
     </nav>
-    <div class="sidebar-foot">支持离线阅读 · 图片已内嵌<br>原创讲义与示意图 CC BY-NC 4.0</div>
+    <div class="sidebar-foot"><a href="https://github.com/Hitxiaowu/med-ultrasound-lab">GitHub 课程仓库 ↗</a><br>原创讲义与示意图 CC BY-NC 4.0</div>
   </aside>
   <div class="backdrop" id="backdrop"></div>
 
   <main id="top">
     <header class="intro">
       <h1>医学超声图像实验室</h1>
-      <p>先看两张亮度相近的图，试着找出纹理变化更大的一张。读图挑战和五个实验都能在浏览器里完成，无需安装软件或准备影像。</p>
+      <p>用约 5 分钟，跟踪一次回声，比较两张图的纹理，再把两块区域对齐。打开就能练习。</p>
       <nav class="quick-start" aria-label="快速开始">
-        <a href="#roi-quiz">开始读图挑战 →</a>
-        <a href="#interactive-labs">进入五个实验</a>
-        <a id="save-handbook" hidden download="med-ultrasound-handbook.html">下载离线手册</a>
+        <a href="#basics">从回声开始 →</a>
+        <a href="#roi-quiz">读图挑战</a>
+        <a href="#interactive-labs">五个实验</a>
+        <a href="#ch00">运行代码</a>
       </nav>
-      <figure>
-        <img src="{{PREVIEW}}" alt="合成测试图的原图、参考掩膜、U-Net预测和像素误差叠图">
-        <figcaption>第 04 章的合成测试样本。绿色是分割重合处，蓝色是模型漏掉的区域，橙色是多画的区域。</figcaption>
-      </figure>
-      <div class="routes">
-        <a href="#ch00"><b>动手运行代码 →</b><small>从第 00 章开始，准备 Windows 和 Python 环境。</small></a>
-        <a href="#ch07"><b>完成第一个项目 →</b><small>学完 00、01、02 章后，制作模型对照报告。</small></a>
-        <a href="#own"><b>换用自己的影像 →</b><small>按已有数据和标注类型选择练习。</small></a>
-      </div>
+      <p class="downloads">
+        <a id="save-handbook" hidden download="med-ultrasound-handbook.html">下载离线手册</a>
+        <a href="https://github.com/Hitxiaowu/med-ultrasound-lab/archive/refs/heads/main.zip">下载课程 ZIP</a>
+        <a href="#feedback">反馈问题</a>
+        <a id="resume-reading" hidden></a>
+      </p>
     </header>
+
+    {{BASICS}}
+    <div class="starter-next"><a href="#roi-quiz">下一步 · 比较两张图 →</a><a href="#lab-gray">先调一调灰度</a></div>
 
     <section class="guide" id="roi-quiz" aria-labelledby="roi-title">
       <h2 id="roi-title">两张图亮度相近，哪一张的纹理变化更大？</h2>
@@ -409,13 +446,20 @@ body.lb-lock{overflow:hidden}
       {{QUIZ}}
       <p id="roi-result" role="status" aria-live="polite"></p>
       <button type="button" id="roi-next" hidden>下一题 →</button>
+      <a id="roi-continue" hidden href="#lab-overlap">接着试分割 · 能让两块区域完全重合吗？ →</a>
       <p>平均灰度表示整幅图有多亮。水平对比度先把灰度分为 16 级，再计算左右相邻像素的级别差的平方，最后对 4,032 对像素取平均。<a href="#ch02-{{QUIZ_TARGET}}">去第 02 章复算 →</a></p>
       <noscript>启用浏览器 JavaScript 即可交互答题。也可直接进入第 02 章查看计算过程。</noscript>
     </section>
 
     {{LABS}}
 
-    <section class="guide" id="tasks"><h2>打开项目后，从哪里开始</h2><p><b>零基础实验</b>　只用 CPU，按 00 → 01 → 02 → 07 做出第一份报告。所有章节的首个实验都能自动生成样本。</p>
+    <section class="guide" id="tasks"><h2>选一条路线继续学习</h2>
+    <div class="routes">
+      <a href="#ch00"><b>动手运行代码 →</b><small>在 Windows 上生成第一张结果图。</small></a>
+      <a href="#ch07"><b>完成第一个项目 →</b><small>学完 00、01、02 章后，制作模型对照报告。</small></a>
+      <a href="#own"><b>换用自己的影像 →</b><small>按已有数据和标注类型选择练习。</small></a>
+    </div>
+    <p><b>零基础实验</b>　只用 CPU，按 00 → 01 → 02 → 07 做出第一份报告。所有章节的首个实验都能自动生成样本。</p>
 <p><b>真实影像练习</b>　有完整包时，从<a href="#own">真实影像目录</a>进入，核对原图、标注与结果。</p>
 <p><b>科研进阶</b>　先跑本章默认实验，再做<a href="#ch00-科研进阶">环境记录</a>、<a href="#ch01-科研进阶">掩膜错位推演</a>、<a href="#ch02-科研进阶">纹理手算</a>、<a href="#ch03-科研进阶">分组检查</a>、<a href="#ch04-科研进阶">指标复算</a>、<a href="#ch05-科研进阶">阈值对照</a>、<a href="#ch06-科研进阶">计时重复</a>、<a href="#ch07-科研进阶">换折追踪</a>。合成样本即可完成。</p>
     <p><b>只看课程</b>　双击本文件，使用左侧或顶部目录。文字与结果图均内嵌，可在离线状态阅读。</p>
@@ -441,6 +485,7 @@ body.lb-lock{overflow:hidden}
     <p>原创讲义和示意图采用 <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>。署名后可以非商业使用、改编和分享。商业使用须另获权利人授权。第三方材料按原授权使用。</p></section>
 
     {{CHAPTERS}}
+    {{FEEDBACK}}
   </main>
 </div>
 
@@ -454,6 +499,9 @@ body.lb-lock{overflow:hidden}
 </div>
 <div class="sr-only" aria-live="polite" id="liveRegion"></div>
 
+<script>
+{{ECHO_JS}}
+</script>
 <script id="interactive-labs-code">
 {{LAB_JS}}
 </script>
@@ -461,6 +509,7 @@ body.lb-lock{overflow:hidden}
 (function(){
   const pairs = document.querySelectorAll(".roi-pair");
   const next = document.getElementById("roi-next");
+  const onward = document.getElementById("roi-continue");
   const result = document.getElementById("roi-result");
   const step = document.getElementById("roi-step");
   let index = 0;
@@ -483,6 +532,7 @@ body.lb-lock{overflow:hidden}
           "图 " + "AB"[answer] + " 的水平对比度更大。" + detail + "。" +
           (last ? "本轮答对 " + correct + " / " + pairs.length + " 题。" : "");
         next.textContent = last ? "再练一轮" : "下一题 →";
+        onward.hidden = !last;
         next.hidden = false;
       });
     });
@@ -501,6 +551,7 @@ body.lb-lock{overflow:hidden}
     step.textContent = "第 " + (index + 1) + " / " + pairs.length + " 题";
     result.textContent = "";
     next.hidden = true;
+    onward.hidden = true;
     pair.querySelector("button").focus();
   });
 })();
@@ -528,6 +579,28 @@ body.lb-lock{overflow:hidden}
   }
   var saved = null;
   var ls = storage();
+  // 只在本浏览器保存最近主动打开的学习位置，深链接始终由浏览器处理。
+  const resume = document.getElementById("resume-reading");
+  function readingTarget(hash) {
+    if (!/^#(ch0[0-7]|basics|roi-quiz|lab-[a-z-]+|interactive-labs)$/.test(hash)) return null;
+    return document.getElementById(hash.slice(1));
+  }
+  function rememberReading() {
+    if (!ls || !readingTarget(location.hash)) return;
+    try { ls.setItem("handbook-last-section", location.hash); } catch (error) {}
+  }
+  if (ls) {
+    try {
+      const last = readingTarget(ls.getItem("handbook-last-section"));
+      if (last) {
+        resume.href = "#" + last.id;
+        resume.textContent = "继续上次阅读 · " + last.querySelector("h2,h3").textContent;
+        resume.hidden = false;
+      }
+    } catch (error) {}
+  }
+  rememberReading();
+  window.addEventListener("hashchange", rememberReading);
   if(ls){ try{ saved = ls.getItem("handbook-theme"); }catch(e){} }
   applyTheme(saved === "dark" ? "dark" : "light");
   themeToggle.addEventListener("click", function(){

@@ -1,0 +1,2 @@
+# 保留批处理文件的 CRLF，确保 GitHub 源码压缩包可直接在 Windows 上运行。
+*.cmd -text whitespace=cr-at-eol

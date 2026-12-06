@@ -1,0 +1,17 @@
+<div class="echo-demo" id="echo-demo" hidden>
+  <div class="echo-display">
+    <canvas id="echo-view" width="720" height="448" role="img" aria-label="单个反射点的深度与亮度示意，文字读数在旁边"></canvas>
+    <span>单束回声示意 · 合成背景</span>
+  </div>
+  <div class="echo-controls">
+    <label for="echo-time">回声往返时间 <output id="echo-delay" for="echo-time"></output></label>
+    <input id="echo-time" type="range" min="13" max="65" value="26" aria-describedby="echo-reading">
+    <label for="echo-strength">相对回声幅度 <output id="echo-level" for="echo-strength"></output></label>
+    <input id="echo-strength" type="range" min="10" max="100" value="80" aria-describedby="echo-reading">
+    <p id="echo-reading" role="status"></p>
+    <div class="echo-actions">
+      <button type="button" id="echo-double">试试 52 微秒</button>
+      <button type="button" id="echo-reset">恢复初始值</button>
+    </div>
+  </div>
+</div>

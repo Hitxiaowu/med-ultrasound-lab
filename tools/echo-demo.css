@@ -1,0 +1,61 @@
+#basics { margin-top: 24px; padding-top: 22px; }
+#basics h2 { margin-bottom: 12px; }
+#basics details > :not(summary) { margin: 12px 16px 16px; }
+#basics details > ul { padding-left: 1.3em; }
+#basics .table-scroll { margin-block: 14px; }
+#basics .table-scroll th { white-space: normal; }
+#basics .table-scroll :is(td, th) { overflow-wrap: anywhere; }
+#basics .table-scroll td:first-child { min-width: 4.6em; }
+#basics img { height: auto; }
+#basics .pixel-strip { display: flex; width: min(144px, 100%); margin-top: 6px; }
+#basics .pixel-strip span { flex: 1; height: 24px; }
+.echo-demo:not([hidden]) {
+  display: grid;
+  grid-template-columns: 1.18fr 1fr;
+  background: var(--surface, var(--sheet));
+  border: 1px solid var(--border, var(--line));
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 20px 0;
+}
+.echo-display {
+  display: grid;
+  align-content: center;
+  min-width: 0;
+  color: #b8ccdb;
+  background: #0c1d2a;
+  font-size: .8rem;
+  text-align: center;
+  padding: 10px 6px;
+}
+.echo-display canvas { width: 100%; height: auto; display: block; }
+.echo-controls { padding: clamp(15px, 2.5vw, 24px); align-self: center; min-width: 0; }
+.echo-controls label, .echo-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 12px; }
+.echo-controls label { justify-content: space-between; font-weight: 600; }
+.echo-controls output { font-variant-numeric: tabular-nums; color: var(--primary-2, var(--accent)); }
+.echo-controls input { width: 100%; min-height: 36px; margin: 0 0 6px; accent-color: var(--primary, var(--accent)); }
+.echo-controls p { margin: 6px 0 12px; line-height: 1.65; font-variant-numeric: tabular-nums; }
+.echo-actions button {
+  font: inherit;
+  font-size: .9rem;
+  min-height: 44px;
+  padding: 6px 11px;
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--border-strong, var(--line));
+  border-radius: 6px;
+  cursor: pointer;
+}
+.echo-actions button:first-child { background: var(--primary, var(--accent)); color: var(--surface, var(--sheet)); }
+.echo-actions button:hover { border-color: var(--secondary, var(--accent)); }
+@media (max-width: 660px) {
+  .echo-demo:not([hidden]) { grid-template-columns: 1fr; }
+  .echo-display canvas { max-width: 370px; margin-inline: auto; }
+  .echo-controls { padding: 14px; }
+  #basics .table-scroll :is(td, th) { font-size: .83rem; padding: 7px; }
+  #basics details > .table-scroll { margin: 9px; }
+}
+@media print {
+  .echo-demo { break-inside: avoid; }
+  .echo-actions, .echo-controls input { display: none; }
+}
