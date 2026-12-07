@@ -64,7 +64,16 @@ def check():
         parser.feed(html)
         parser.close()
         entry_points = {"a01", "filter-intro", "basics", "primer-b", "case-error", "primer-c", "feedback", "ch00"}
+        codes = [f"{prefix}{index:02}" for prefix, n in (("A", 5), ("B", 10), ("C", 15))
+                 for index in range(1, n + 1)]
+        old = {"A03": "basics", "B01": "primer-b", "B07": "filter-intro",
+               "B10": "case-error", "C01": "primer-c"}
+        foundation = {old.get(code, code.lower()) for code in codes}
+        entry_points.update(foundation)
+        if set(re.findall(r'data-unit="([ABC]\d\d)"', html)) != set(codes[1:]):
+            raise ValueError(f"{book}: 交互课程目录不完整")
         controls = {"echo-demo", "echo-time", "echo-strength", "echo-view", "echo-reading"}
+        controls.update(f"check-{ident}" for ident in foundation)
         controls.update({"projection", "term-search", "spike", "check-a01", "check-primer-b", "check-primer-c", "echo-trip", "sweep", "angles", "inspect", "numbers", "roi-pick", "offset",
                          "slice-angle", "slice-camera", "section-view", "draw-roi", "draw-apply",
                          "strips", "fit", "held", "confusion"})
@@ -79,7 +88,7 @@ def check():
         unlinked = (required | entry_points) - parser.targets
         if missing or unlinked:
             raise ValueError(f"{book}: missing={missing}, unlinked={unlinked}")
-    print("OK: 8 lessons, 24 route targets per handbook, all internal links resolved.")
+    print("OK: 30 foundation units, 8 code lessons, 24 route targets per handbook, all internal links resolved.")
 
 
 if __name__ == "__main__":

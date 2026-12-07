@@ -110,6 +110,9 @@
     ["卷积神经网络","CNN","通过一组可学习的小窗口逐层提取图像特征的网络。","ch03"],
     ["数据泄漏","Data leakage","训练或选模型时用到了本应留给评估的信息，可能让成绩偏高。","ch03"]
   ];
+  for(const {id,term,en,definition} of syllabus){
+    if(!lexicon.some(t=>t[0]===term)) lexicon.push([term,en,definition,id]);
+  }
   const dialog = byId("terms");
   const search = byId("term-search");
   function lookup() {
@@ -194,6 +197,7 @@
        ["真细、猜粗","真粗、猜细","真粗、猜粗"],1,"2.4 达到阈值，电脑猜细。真粗这一行、猜细这一列交叉处就是左下角。","先用 2.4 和 2 比较决定预测列，再按给出的真粗找行。"]
     ]
   };
+  for(const {id,questions:items} of syllabus) if(items.length) questions[id]=items;
   for (const [id, items] of Object.entries(questions)) {
     const panel=document.getElementById("check-"+id);
     panel.classList.add("primer");

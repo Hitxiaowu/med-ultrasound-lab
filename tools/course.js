@@ -2,17 +2,17 @@
   "use strict";
   const el=id=>document.getElementById(id);
   const main=el("top");
+  const ids=syllabus.map(row=>row.id);
   const stages=[
-    ["认识医学影像",["a01","basics"]],
-    ["理解数字图像",["primer-b","case-error"]],
-    ["学会图像处理",["filter-intro","lab-gray","lab-convolution","roi-quiz"]],
-    ["理解人工智能",["primer-c","lab-split","lab-overlap","lab-unet"]],
+    ["认识医学影像",ids.slice(0,5)],
+    ["理解数字图像",ids.slice(5,10)],
+    ["学会图像处理",[...ids.slice(10,15),"lab-gray","lab-convolution","roi-quiz"]],
+    ["理解人工智能",[...ids.slice(15),"lab-split","lab-overlap","lab-unet"]],
     ["运行代码与实验",["ch00","ch01","ch02","ch03","ch04","ch05","ch06"]],
     ["完成独立项目",["ch07"]]
   ];
   const names={
-    "a01":"A01 投影与断层", basics:"A02 回声与切面", "primer-b":"B01 像素与标注",
-    "case-error":"找出漏画", "filter-intro":"B02 处理异常亮点", "lab-gray":"灰度与直方图",
+    "lab-gray":"灰度与直方图",
     "lab-convolution":"卷积核滑动", "roi-quiz":"读图挑战", "primer-c":"C01 从例子中学习",
     "lab-split":"数据泄漏", "lab-overlap":"分割评分", "lab-unet":"U-Net 尺寸变化",
     ch00:"00 首次运行",ch01:"01 核对标注",ch02:"02 纹理分类",ch03:"03 切面分类",
@@ -41,17 +41,21 @@
     ch06:["同时比较速度和检测质量。","确认两种设置处理了相同数量的帧。","阈值","ch05"],
     ch07:["解释加入纹理后的改判。","从报告中找一张由对变错的图。","测试集","ch02"]
   };
+  syllabus.forEach(({id,name,goal,tip,term},i)=>{
+    names[id]=name;
+    guide[id]=[goal,tip,term,ids[i-1]||ids[1]];
+  });
   const all=stages.flatMap(([,ids])=>ids);
   const routes=[
     ["从成像原理开始，完成四个浏览器阶段后，再安装 Python 跑实验。",all],
     ["从像素与标注学起，重点练习图像处理、分类和分割。",
-      ["primer-b","case-error","filter-intro","lab-gray","roi-quiz","primer-c","lab-overlap","ch00","ch01","ch02","ch04","ch07"]],
+      ["primer-b","b05","b06","filter-intro","case-error","primer-c","c13","c14","c15","ch00","ch01","ch02","ch04","ch07"]],
     ["从成像和切面入手，重点练习按患者划分数据和解释像素误差。",
-      ["a01","basics","primer-b","case-error","lab-convolution","primer-c","lab-split","lab-unet","ch00","ch01","ch02","ch03","ch04","ch07"]],
+      ["a01","a02","basics","a04","primer-b","b09","case-error","primer-c","c10","c11","c13","c14","c15","ch00","ch01","ch02","ch03","ch04","ch07"]],
     ["先核对数据划分与评价方法，再运行两套模型，完成可复算的对照报告。",
-      ["lab-split","lab-overlap","ch00","ch01","ch02","ch07"]]
+      ["lab-split","lab-overlap","c12","c13","c15","ch00","ch01","ch02","ch07"]]
   ];
-  const practiceIds=["a01","primer-b","primer-c"];
+  const practiceIds=ids;
   const params=["echo-time","echo-strength","slice-angle","slice-camera","disk-distance","spike"];
   const storageKey="ultrasound-study-v1";
   const empty=()=>({version:1, route:0, done:[], saved:[], last:"", answers:{}, sliders:{}});
@@ -69,7 +73,7 @@
       if (!record[field] || typeof record[field]!=="object" || Array.isArray(record[field])) throw Error();
     }
     for (const [key,answer] of Object.entries(record.answers)) {
-      if (!/^(a01|primer-b|primer-c)-[01]$/.test(key) ||
+      if (!practiceIds.some(id=>key===id+"-0" || key===id+"-1") ||
           typeof answer.first!=="boolean" || typeof answer.passed!=="boolean" ||
           (answer.first && !answer.passed)) throw Error();
       clean.answers[key]={first:answer.first,passed:answer.passed};
@@ -291,6 +295,7 @@
       item.hidden=full ? item.id==="learning" : item!==section;
     });
     labs.forEach(item=>item.hidden=!full && !!lab && item!==lab);
+    Studio.activate();
     el("lesson-tools").hidden=home || section?.id==="learning";
     footer.hidden=!current || full;
     el("guide-rail").hidden=footer.hidden;
@@ -312,6 +317,11 @@
       link.classList.toggle("active",active);
       if (active) link.setAttribute("aria-current","location");
       else link.removeAttribute("aria-current");
+    }
+    const activeLink=document.querySelector(".sidebar nav a.active");
+    if(activeLink){
+      const sidebar=activeLink.closest(".sidebar");
+      sidebar.scrollTop=activeLink.offsetTop-sidebar.clientHeight/3;
     }
     if (target && section) {
       for (let node=target; node && node!==section; node=node.parentElement) {

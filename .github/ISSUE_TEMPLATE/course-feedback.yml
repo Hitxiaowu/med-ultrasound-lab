@@ -31,4 +31,4 @@ body:
     id: environment
     attributes:
       label: 版本、设备和使用方式
-      placeholder: 例如，v0.14，Windows 11，Edge 在线浏览，Python 3.11
+      placeholder: 例如，v0.16，Windows 11，Edge 在线浏览，Python 3.11

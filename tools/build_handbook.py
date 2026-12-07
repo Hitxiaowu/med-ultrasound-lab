@@ -130,27 +130,8 @@ def add_basics(template):
     doc.section.insert_before(units.select_one("#a01"))
     doc.select_one("#primer-b").insert_after(units.select_one("#filter-intro"))
     doc.append(units.select_one("#terms"))
-    # 三节示范课共用目标、演示、推演、迁移练习和后续学习入口。
-    demos = [
-        ("a01", "解释一张投影为什么可能把两个物体叠在一起。", "投影", "basics", "回声怎样确定深度"),
-        ("primer-b", "从行列号找到一个像素，分清原图的亮度和掩膜里的 1。", "像素", "filter-intro", "用相邻像素处理一个亮点"),
-        ("primer-c", "用训练图选出规则，再把一张新图的误判记入正确的格子。", "特征", "ch00", "从两张测试图到五十张"),
-    ]
-    for ident, goal, term, target, link in demos:
-        section = doc.find(id=ident)
-        title = section.h2
-        if ident != "a01":
-            title.string = title.get_text().replace("B ·", "B01 ·").replace("C ·", "C01 ·")
-        intro = f'<div class="unit-goal"><b>本课目标</b> {goal} <button data-term="{term}">{term}是什么意思？</button></div>'
-        title.insert_after(BeautifulSoup(intro, "html.parser"))
-        practice = BeautifulSoup(f'<div class="knowledge-check" id="check-{ident}"></div>', "html.parser")
-        onward = section.select_one(".pathway")
-        if onward:
-            onward.insert_before(practice)
-        else:
-            section.append(practice)
-            section.append(BeautifulSoup(f'<p class="pathway"><a href="#{target}">{link} →</a></p>', "html.parser"))
-
+    from tools.academy import assemble
+    template, catalog = assemble(doc, template, asset, "{{LABS}}" in template)
     introduction = str(doc).replace("<!-- echo-demo -->", asset("echo-demo.html"))
     pieces = re.split(r"<!-- ([a-z-]+) -->", asset("primer.html"))
     for key, fragment in zip(pieces[1::2], pieces[2::2]):
@@ -185,10 +166,12 @@ def add_basics(template):
                     .replace("{{EXTRA_OVERLAP}}", '<a href="#lab-overlap">加练 · 拖动两块区域</a>' if academic else ""))
     script = (asset("primer.js").replace("{{PIXELS}}", encode(image))
               .replace("{{MASK}}", encode(mask)))
+    labs = "\n".join(asset(n+".js") for n in ("studio", "physics", "pixels", "workbench", "models", "training", "project", "math-help"))
+    labs = labs.replace("{{PIXELS}}", encode(image)).replace("{{MASK}}", encode(mask))
     return (template.replace("{{BASICS}}", introduction)
             .replace("{{LEARNING_HOME}}", asset("learning-home.html"))
-            .replace("{{LEARNING_JS}}", asset("learning.js") + (asset("course.js") if academic else ""))
-            .replace("{{LEARNING_CSS}}", asset("learning.css"))
+            .replace("{{LEARNING_JS}}", catalog + asset("learning.js") + "\n" + labs + "\n" + (asset("course.js") if academic else ""))
+            .replace("{{LEARNING_CSS}}", asset("learning.css") + asset("studio.css"))
             .replace("{{FEEDBACK}}", asset("feedback.html"))
             .replace("{{ECHO_CSS}}", asset("echo-demo.css") + asset("primer.css"))
             .replace("{{ECHO_JS}}", asset("echo-demo.js") + script))

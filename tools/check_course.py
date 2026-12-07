@@ -34,7 +34,7 @@ def check(browser, width, downloads):
     page.add_style_tag(content="html { scroll-behavior:auto !important }")
     assert get("#stages .map-row").count() == 6
     fit()
-    for index, (target, count) in enumerate([("a01", 20), ("primer-b", 12), ("a01", 14), ("lab-split", 6)], 1):
+    for index, (target, count) in enumerate([("a01", 44), ("primer-b", 14), ("a01", 19), ("lab-split", 9)], 1):
         hit(f"#paths button:nth-child({index})")
         assert get("#start-route").get_attribute("href") == "#" + target
         assert f"/ {count} 课" in get("#route-progress").inner_text()
@@ -49,7 +49,7 @@ def check(browser, width, downloads):
     assert "后层" in get("#projection-reading").inner_text()
     hit("#modality button:nth-child(2)")
     assert "断层" in get("#modality-reading").inner_text()
-    hit("#rail-word" if width >= 1300 else "#a01 .unit-goal button")
+    hit("#rail-word" if width >= 1300 else "#a01 .unit-goal button[data-term]")
     get("#term-search").fill("ROI")
     assert "感兴趣区域" in get("#definitions").inner_text()
     page.keyboard.press("Escape")
@@ -57,7 +57,7 @@ def check(browser, width, downloads):
     hit("#favorite")
     hit("#complete-unit")
     hit("#next-unit")
-    get("#basics").wait_for()
+    get("#a02").wait_for()
     hit("#prev-unit")
     get("#a01").wait_for()
     for anchor, correct in [("a01", 2), ("primer-b", 1), ("primer-c", 2)]:
@@ -115,6 +115,6 @@ def check(browser, width, downloads):
 if __name__ == "__main__":
     with sync_playwright() as pw, TemporaryDirectory() as directory:
         edge = pw.chromium.launch(channel="msedge")
-        for viewport in [1280, 390, 320, 430, 768, 1024, 1440]:
+        for viewport in [1280, 390, 320, 430, 768, 1024, 1440, 1920]:
             check(edge, viewport, Path(directory))
         edge.close()
