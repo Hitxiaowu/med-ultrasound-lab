@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>医学超声图像实验室 · 交互手册 v0.12</title>
+<title>医学超声图像实验室 · 交互手册 v0.13</title>
 <meta name="description" content="从回声怎样变成亮点学起，在线体验读图、分割与五个交互实验，再用八章讲义运行医学影像 AI 课程代码。">
 <meta name="theme-color" id="metaThemeColor" content="#1e3a5f">
 <style>
@@ -305,6 +305,8 @@ body.lb-lock{overflow:hidden}
   .routes{grid-template-columns:1fr}
   h3{font-size:18.5px}
   .to-top{right:16px;bottom:18px;width:42px;height:42px}
+  .to-top.show{display:none}
+  .brand{cursor:pointer}
 }
 
 /* ============ Print ============ */
@@ -387,7 +389,7 @@ body.lb-lock{overflow:hidden}
       <span class="brand-mark" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M4 12h2l2-6 3 12 3-9 2 3h4"/></svg>
       </span>
-      <span><b>医学超声图像实验室</b><small>交互手册 · v0.12</small></span>
+      <span><b>医学超声图像实验室</b><small>交互手册 · v0.13</small></span>
     </a>
     <div class="topbar-actions">
       <button class="icon-btn" id="themeToggle" aria-label="切换到深色模式">
@@ -408,7 +410,10 @@ body.lb-lock{overflow:hidden}
     </div>
     <nav>
       <a href="#top" class="active"><span class="nav-num">·</span><span class="nav-text"><b>使用指南</b></span></a>
-      <a href="#basics"><span class="nav-num">·</span><span class="nav-text"><b>医学影像基础</b><small>回声、切面、像素与标注</small></span></a>
+      <a href="#basics"><span class="nav-num">A</span><span class="nav-text"><b>回声怎样成图</b><small>从一束声波到一幅切面</small></span></a>
+      <a href="#primer-b"><span class="nav-num">B</span><span class="nav-text"><b>像素与标注</b><small>读一个数，认一片区域</small></span></a>
+      <a href="#case-error"><span class="nav-num">练</span><span class="nav-text"><b>找出漏画</b><small>在同一张图上核对预测</small></span></a>
+      <a href="#primer-c"><span class="nav-num">C</span><span class="nav-text"><b>电脑怎样学习</b><small>从一张错图读懂成绩单</small></span></a>
       <a href="#roi-quiz"><span class="nav-num">·</span><span class="nav-text"><b>读图挑战</b><small>三组纹理，选出变化更大的一张</small></span></a>
       <a href="#interactive-labs"><span class="nav-num">◇</span><span class="nav-text"><b>交互实验室</b><small>灰度、卷积、分割与数据划分</small></span></a>
       {{NAV}}
@@ -421,23 +426,24 @@ body.lb-lock{overflow:hidden}
   <main id="top">
     <header class="intro">
       <h1>医学超声图像实验室</h1>
-      <p>用约 5 分钟，跟踪一次回声，比较两张图的纹理，再把两块区域对齐。打开就能练习。</p>
+      <p>电脑把图里的暗区画偏了，你能找出它漏掉的地方吗？从一个亮点开始，跟着同一幅合成图学到核对预测。全程可在浏览器里练习，无需编程。</p>
       <nav class="quick-start" aria-label="快速开始">
         <a href="#basics">从回声开始 →</a>
-        <a href="#roi-quiz">读图挑战</a>
+        <a href="#case-error">直接找错</a>
         <a href="#interactive-labs">五个实验</a>
         <a href="#ch00">运行代码</a>
       </nav>
       <p class="downloads">
         <a id="save-handbook" hidden download="med-ultrasound-handbook.html">下载离线手册</a>
         <a href="https://github.com/Hitxiaowu/med-ultrasound-lab/archive/refs/heads/main.zip">下载课程 ZIP</a>
+        <a href="#roi-quiz">读图挑战</a>
         <a href="#feedback">反馈问题</a>
         <a id="resume-reading" hidden></a>
       </p>
     </header>
 
     {{BASICS}}
-    <div class="starter-next"><a href="#roi-quiz">下一步 · 比较两张图 →</a><a href="#lab-gray">先调一调灰度</a></div>
+
 
     <section class="guide" id="roi-quiz" aria-labelledby="roi-title">
       <h2 id="roi-title">两张图亮度相近，哪一张的纹理变化更大？</h2>
@@ -446,8 +452,8 @@ body.lb-lock{overflow:hidden}
       {{QUIZ}}
       <p id="roi-result" role="status" aria-live="polite"></p>
       <button type="button" id="roi-next" hidden>下一题 →</button>
-      <a id="roi-continue" hidden href="#lab-overlap">接着试分割 · 能让两块区域完全重合吗？ →</a>
-      <p>平均灰度表示整幅图有多亮。水平对比度先把灰度分为 16 级，再计算左右相邻像素的级别差的平方，最后对 4,032 对像素取平均。<a href="#ch02-{{QUIZ_TARGET}}">去第 02 章复算 →</a></p>
+      <a id="roi-continue" hidden href="#primer-c">用明暗变化训练一个分类规则 →</a>
+      <p>本题只比明暗跳变，不能据此断定颗粒类别。平均灰度表示整幅图有多亮。水平对比度先把灰度分为 16 级，再计算左右相邻像素的级别差的平方，最后对 4,032 对像素取平均。<a href="#ch02-{{QUIZ_TARGET}}">去第 02 章复算 →</a></p>
       <noscript>启用浏览器 JavaScript 即可交互答题。也可直接进入第 02 章查看计算过程。</noscript>
     </section>
 
@@ -582,12 +588,19 @@ body.lb-lock{overflow:hidden}
   // 只在本浏览器保存最近主动打开的学习位置，深链接始终由浏览器处理。
   const resume = document.getElementById("resume-reading");
   function readingTarget(hash) {
-    if (!/^#(ch0[0-7]|basics|roi-quiz|lab-[a-z-]+|interactive-labs)$/.test(hash)) return null;
+    if (hash && hash.startsWith("#basics-")) {
+      const heading = document.getElementById(decodeURIComponent(hash.slice(1)));
+      return heading?.closest("section.chapter");
+    }
+    if (!/^#(ch0[0-7]|basics|primer-[bc]|case-error|roi-quiz|lab-[a-z-]+|interactive-labs)$/.test(hash)) return null;
     return document.getElementById(hash.slice(1));
   }
   function rememberReading() {
-    if (!ls || !readingTarget(location.hash)) return;
-    try { ls.setItem("handbook-last-section", location.hash); } catch (error) {}
+    if (!ls) return;
+    try {
+      const target = readingTarget(location.hash);
+      if (target) ls.setItem("handbook-last-section", "#" + target.id);
+    } catch (error) {}
   }
   if (ls) {
     try {
@@ -665,16 +678,18 @@ body.lb-lock{overflow:hidden}
       if(match) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
     });
   }
-  if("IntersectionObserver" in window){
-    var visible = {};
-    var spy = new IntersectionObserver(function(entries){
-      entries.forEach(function(en){ visible[en.target.id] = en.isIntersecting ? en.intersectionRatio : 0; });
-      var best = null, bestRatio = 0;
-      Object.keys(visible).forEach(function(id){ if(visible[id] > bestRatio){ bestRatio = visible[id]; best = id; } });
-      if(best) setActive(best);
-    }, {rootMargin:"-30% 0px -60% 0px", threshold:[0, .1, .25, .5, 1]});
-    spyTargets.forEach(function(t){ spy.observe(t); });
+  // 用顶栏下方的阅读位置确定当前章节，长章节和窄屏也能稳定高亮。
+  function markSection(){
+    const line = Math.min(160, innerHeight * .3);
+    let current = "top";
+    for (const section of spyTargets) {
+      if (section.getBoundingClientRect().top <= line) current = section.id;
+    }
+    if (document.querySelector(".sidebar nav a.active")?.hash !== "#" + current) setActive(current);
   }
+  window.addEventListener("scroll", markSection, {passive:true});
+  window.addEventListener("resize", markSection);
+  markSection();
 
   /* ---------- Code blocks: header + copy ---------- */
   var copyIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';

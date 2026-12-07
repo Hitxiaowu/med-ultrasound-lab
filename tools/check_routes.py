@@ -63,8 +63,11 @@ def check():
             raise ValueError(f"{book}: 存在未替换的手册模板变量。")
         parser.feed(html)
         parser.close()
-        entry_points = {"basics", "feedback", "ch00"}
+        entry_points = {"basics", "primer-b", "case-error", "primer-c", "feedback", "ch00"}
         controls = {"echo-demo", "echo-time", "echo-strength", "echo-view", "echo-reading"}
+        controls.update({"echo-trip", "sweep", "angles", "inspect", "numbers", "roi-pick", "offset",
+                         "slice-angle", "slice-camera", "section-view", "draw-roi", "draw-apply",
+                         "strips", "fit", "held", "confusion"})
         if book.parent.name == "handbook":
             entry_points.update({"roi-quiz", "interactive-labs", "lab-overlap", "tasks"})
             controls.update({"roi-continue", "save-handbook", "resume-reading"})

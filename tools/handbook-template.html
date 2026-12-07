@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f8f6f1">
-<title>医学超声图像实验室 · 入门手册 v0.12</title>
+<title>医学超声图像实验室 · 入门手册 v0.13</title>
 <style>
 :root {
   color-scheme: light;
@@ -361,11 +361,11 @@ details pre { margin: 0; border-radius: 0 0 4px 4px; }
     <strong>课程使用手册</strong>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="chapters-nav">章节目录</button>
   </div>
-  <nav id="chapters-nav" aria-label="章节导航"><a href="#top" aria-current="location">使用指南</a><a href="#basics">医学影像基础</a>{{NAV}}<a href="#feedback">反馈问题</a></nav>
+  <nav id="chapters-nav" aria-label="章节导航"><a href="#top" aria-current="location">使用指南</a><a href="#basics">A · 回声与切面</a><a href="#primer-b">B · 像素与标注</a><a href="#case-error">练习 · 找出漏画</a><a href="#primer-c">C · 电脑怎样学习</a>{{NAV}}<a href="#feedback">反馈问题</a></nav>
 </aside>
 <main id="top" tabindex="-1">
-<header class="intro"><h1>医学超声图像实验室</h1><p>第一次接触医学影像？先用下面的回声演示看懂图上的深浅和明暗。学完 <a href="#ch00">00</a>、<a href="#ch01">01</a> 和 <a href="#ch02">02</a>，就能跟着 <a href="#ch07">第 07 章</a> 做出自己的模型对照报告。</p>
-<div class="routes"><a href="#basics"><b>医学影像基础 →</b><small>动手调节回声时间和强弱。</small></a><a href="#ch00"><b>第一次运行 →</b><small>用 Windows 生成第一张实验图。</small></a><a href="#tasks"><b>按任务学习 →</b><small>选择分类、分割或视频实验。</small></a></div></header>
+<header class="intro"><h1>医学超声图像实验室</h1><p>电脑把暗区画偏了，你能指出它漏掉的地方吗？跟着 A、B、C 三节先导课，从一个亮点学到读懂一张成绩单。练习都能离线完成。</p>
+<div class="routes"><a href="#basics"><b>从回声开始 →</b><small>动手调节回声时间和强弱。</small></a><a href="#ch00"><b>第一次运行 →</b><small>用 Windows 生成第一张实验图。</small></a><a href="#case-error"><b>直接找错 →</b><small>点出暗区漏画的地方。</small></a></div></header>
 {{BASICS}}
 <p>有课程包时，打开 <code>handbook/med-ultrasound-handbook.html</code> 做读图题，或直接<a href="#ch00">运行第一个实验</a>。</p>
 <figure><img src="{{PREVIEW}}" width="{{PREVIEW_WIDTH}}" height="{{PREVIEW_HEIGHT}}" fetchpriority="high" alt="合成测试图的原图、参考掩膜、U-Net预测和像素误差叠图"><figcaption>第 04 章的合成测试样本。绿色是分割重合处，蓝色是模型漏掉的区域，橙色是多画的区域。</figcaption></figure>

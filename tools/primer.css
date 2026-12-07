@@ -1,0 +1,79 @@
+.primer-section h2[id] {scroll-margin-top:calc(var(--topbar-h,0px) + 18px)}
+.primer-section .pixel-strip {display:flex;width:min(144px,100%);margin-top:6px}
+.primer-section .pixel-strip span {flex:1;height:24px}
+.primer-section .table-scroll th {white-space:normal}
+.primer-section :is(td,th) {overflow-wrap:anywhere}
+.primer-section details > :not(summary) {margin:12px 16px 16px}
+.primer-section img {height:auto}
+.primer,.pathway {
+  --rule:var(--border-strong,var(--line));
+  --card:var(--surface,var(--sheet));
+  --tone:var(--primary,var(--accent));
+  background:var(--card);border:1px solid var(--rule);border-radius:10px;
+  margin:18px 0;padding:clamp(12px,2.4vw,22px);font-variant-numeric:tabular-nums;
+  scroll-margin-top:calc(var(--topbar-h,0px) + 16px)
+}
+.primer [hidden] {display:none!important}
+.primer .ops,.pathway {display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pathway {background:transparent;border:0;border-left:3px solid var(--tone);border-radius:0;gap:8px 24px;padding-block:6px}
+.pathway a:first-child {font-weight:700}
+.primer p,.pathway p {margin:10px 0;line-height:1.7}
+.primer p:last-child,.pathway p:last-child {margin-bottom:0}
+.primer p:empty {display:none}
+.primer button {
+  font:inherit;line-height:1.35;font-size:.94rem;font-weight:600;cursor:pointer;min-height:44px;
+  border:1px solid var(--rule);background:var(--card);color:var(--ink);padding:7px 12px;border-radius:6px
+}
+.primer button:enabled:hover {border-color:var(--tone)}
+.primer button:is([aria-pressed="true"],#play-lines,#fit,#fix,#check-pick,#show-errors) {background:var(--tone);color:var(--card);border-color:transparent}
+.primer button:disabled {cursor:default}
+.primer .ops button:disabled:not([aria-pressed="true"]) {opacity:.64}
+.primer :focus-visible {outline:3px solid var(--focus,var(--accent));outline-offset:3px}
+.primer input {width:100%;accent-color:var(--tone);min-height:44px;margin:0}
+.primer .ops {scroll-margin-top:calc(var(--topbar-h,0px) + 20px)}
+.primer.pair {display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(12px,2vw,24px)}
+.primer.pair > * {min-width:0}
+.primer canvas,.primer svg {display:block;width:100%;height:auto;background:#0d2130;border-radius:5px;margin:auto}
+.primer svg {max-width:540px}
+.primer canvas[tabindex] {cursor:crosshair;touch-action:pan-y pinch-zoom}
+#numbers,#strips,#confusion {display:grid;gap:5px;max-width:400px;align-items:center;text-align:center}
+#numbers {grid-template-columns:repeat(3,1fr);max-width:225px;margin:auto}
+#numbers button[aria-pressed=true] {box-shadow:inset 0 0 0 3px #ffcb56,inset 0 0 0 4px #161d22;border:1px solid #26394c}
+#numbers button,#strips button,#confusion button {padding:4px 0}
+#strips {grid-template-columns:2.3em repeat(5,1fr);gap:4px}
+#strips span {line-height:2.4;border:1px solid var(--rule);border-radius:4px}
+#strips .painted {background:#11695c;color:white}
+#strips .extra {background:#ffb255;color:#392305}
+#strips .miss {background:#175ca4;color:white}
+.grains {display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:550px;margin:auto}
+.grains > div {display:grid;text-align:center;line-height:1.55;gap:3px}
+.grains canvas {max-width:112px;image-rendering:pixelated}
+.grains b {font-size:1.12rem}
+.grains .incorrect {font-weight:bold;color:var(--accent)}
+#held {grid-template-columns:repeat(2,1fr);max-width:270px}
+#confusion {grid-template-columns:repeat(3,1fr)}
+#confusion button:disabled {background:var(--tone);color:var(--card)}
+@media(max-width:680px){
+  .primer.pair {grid-template-columns:1fr}
+  .primer.pair canvas {max-width:310px}
+  .primer-section .table-scroll :is(td,th) {padding:6px;font-size:.86rem}
+  .primer button {padding:7px 9px}
+  .primer .ops {gap:6px}
+  .primer .grains {font-size:.91rem;gap:5px}
+  .primer .grains span {white-space:nowrap}
+}
+@media(max-width:380px){
+  .primer .grains {grid-template-columns:repeat(2,1fr);gap:12px}
+  .grains canvas {max-width:78px}
+  #strips {font-size:.88rem}
+}
+
+.primer-section .table-scroll table {min-width:0;width:100%}
+
+.slice-views {display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.primer .slice-views figure {margin:0;min-width:0;border:0;box-shadow:none;border-radius:5px;background:#102534}
+.primer .slice-views figcaption {background:#102534;color:#e0eff7;text-align:center;padding:6px;font-size:.79rem;line-height:1.45}
+.primer .slice-views canvas {border-radius:0}
+.primer label[for^="slice-"] {display:block;margin-top:9px}
+#draw-lesson .primer {margin:8px 0 0}
+#draw-lesson {scroll-margin-top:calc(var(--topbar-h,0px) + 18px)}

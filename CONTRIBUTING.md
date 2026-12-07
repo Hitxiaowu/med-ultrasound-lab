@@ -15,6 +15,15 @@
 
 交互版生成在 `handbook/med-ultrasound-handbook.html`。仓库首页和该目录的 `README.md` 都链接到这一份文件。检查脚本会验证每章的三条路线、默认实验是否依赖外部数据，以及两版手册内的链接。复测源码包时，请解压到没有原始影像目录的独立位置，避免脚本自动读取上级目录的资料。
 
+先导讲义在 `docs/imaging-basics.md`，其中的注释标记对应 `tools/primer.html` 的同名片段。修改主标题或灰度表头时同步检查 `tools/build_handbook.py` 和章节回链。两版都嵌入第 01 章的像素、掩膜和第 02 章的六张教学样本。样本为讲解误判而选取，不用于估计模型性能。
+
+在装有 Edge 的 Windows 电脑上，还可用下列命令重跑离线交互。Playwright（浏览器自动化工具）只供维护者测试使用。
+
+~~~powershell
+python -m pip install playwright
+python tools/check_primer.py
+~~~
+
 在工作区提交更改后，运行下面任意一行生成新的 ZIP。请使用新的输出文件名。第一行打包当前提交，第二行另从指定的父目录读取 `图像处理` 与 `Cross-section` 的全部内容，并把六张真实 ROI 嵌入压缩包内的交互手册。完整包和其中的手册需一同核对原资料的分享范围。
 
 ~~~powershell

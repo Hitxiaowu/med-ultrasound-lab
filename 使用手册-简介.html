@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f8f6f1">
-<title>医学超声图像实验室 · 入门手册 v0.12</title>
+<title>医学超声图像实验室 · 入门手册 v0.13</title>
 <style>
 :root {
   color-scheme: light;
@@ -411,6 +411,85 @@ details pre { margin: 0; border-radius: 0 0 4px 4px; }
   .echo-demo { break-inside: avoid; }
   .echo-actions, .echo-controls input { display: none; }
 }
+.primer-section h2[id] {scroll-margin-top:calc(var(--topbar-h,0px) + 18px)}
+.primer-section .pixel-strip {display:flex;width:min(144px,100%);margin-top:6px}
+.primer-section .pixel-strip span {flex:1;height:24px}
+.primer-section .table-scroll th {white-space:normal}
+.primer-section :is(td,th) {overflow-wrap:anywhere}
+.primer-section details > :not(summary) {margin:12px 16px 16px}
+.primer-section img {height:auto}
+.primer,.pathway {
+  --rule:var(--border-strong,var(--line));
+  --card:var(--surface,var(--sheet));
+  --tone:var(--primary,var(--accent));
+  background:var(--card);border:1px solid var(--rule);border-radius:10px;
+  margin:18px 0;padding:clamp(12px,2.4vw,22px);font-variant-numeric:tabular-nums;
+  scroll-margin-top:calc(var(--topbar-h,0px) + 16px)
+}
+.primer [hidden] {display:none!important}
+.primer .ops,.pathway {display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pathway {background:transparent;border:0;border-left:3px solid var(--tone);border-radius:0;gap:8px 24px;padding-block:6px}
+.pathway a:first-child {font-weight:700}
+.primer p,.pathway p {margin:10px 0;line-height:1.7}
+.primer p:last-child,.pathway p:last-child {margin-bottom:0}
+.primer p:empty {display:none}
+.primer button {
+  font:inherit;line-height:1.35;font-size:.94rem;font-weight:600;cursor:pointer;min-height:44px;
+  border:1px solid var(--rule);background:var(--card);color:var(--ink);padding:7px 12px;border-radius:6px
+}
+.primer button:enabled:hover {border-color:var(--tone)}
+.primer button:is([aria-pressed="true"],#play-lines,#fit,#fix,#check-pick,#show-errors) {background:var(--tone);color:var(--card);border-color:transparent}
+.primer button:disabled {cursor:default}
+.primer .ops button:disabled:not([aria-pressed="true"]) {opacity:.64}
+.primer :focus-visible {outline:3px solid var(--focus,var(--accent));outline-offset:3px}
+.primer input {width:100%;accent-color:var(--tone);min-height:44px;margin:0}
+.primer .ops {scroll-margin-top:calc(var(--topbar-h,0px) + 20px)}
+.primer.pair {display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(12px,2vw,24px)}
+.primer.pair > * {min-width:0}
+.primer canvas,.primer svg {display:block;width:100%;height:auto;background:#0d2130;border-radius:5px;margin:auto}
+.primer svg {max-width:540px}
+.primer canvas[tabindex] {cursor:crosshair;touch-action:pan-y pinch-zoom}
+#numbers,#strips,#confusion {display:grid;gap:5px;max-width:400px;align-items:center;text-align:center}
+#numbers {grid-template-columns:repeat(3,1fr);max-width:225px;margin:auto}
+#numbers button[aria-pressed=true] {box-shadow:inset 0 0 0 3px #ffcb56,inset 0 0 0 4px #161d22;border:1px solid #26394c}
+#numbers button,#strips button,#confusion button {padding:4px 0}
+#strips {grid-template-columns:2.3em repeat(5,1fr);gap:4px}
+#strips span {line-height:2.4;border:1px solid var(--rule);border-radius:4px}
+#strips .painted {background:#11695c;color:white}
+#strips .extra {background:#ffb255;color:#392305}
+#strips .miss {background:#175ca4;color:white}
+.grains {display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:550px;margin:auto}
+.grains > div {display:grid;text-align:center;line-height:1.55;gap:3px}
+.grains canvas {max-width:112px;image-rendering:pixelated}
+.grains b {font-size:1.12rem}
+.grains .incorrect {font-weight:bold;color:var(--accent)}
+#held {grid-template-columns:repeat(2,1fr);max-width:270px}
+#confusion {grid-template-columns:repeat(3,1fr)}
+#confusion button:disabled {background:var(--tone);color:var(--card)}
+@media(max-width:680px){
+  .primer.pair {grid-template-columns:1fr}
+  .primer.pair canvas {max-width:310px}
+  .primer-section .table-scroll :is(td,th) {padding:6px;font-size:.86rem}
+  .primer button {padding:7px 9px}
+  .primer .ops {gap:6px}
+  .primer .grains {font-size:.91rem;gap:5px}
+  .primer .grains span {white-space:nowrap}
+}
+@media(max-width:380px){
+  .primer .grains {grid-template-columns:repeat(2,1fr);gap:12px}
+  .grains canvas {max-width:78px}
+  #strips {font-size:.88rem}
+}
+
+.primer-section .table-scroll table {min-width:0;width:100%}
+
+.slice-views {display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.primer .slice-views figure {margin:0;min-width:0;border:0;box-shadow:none;border-radius:5px;background:#102534}
+.primer .slice-views figcaption {background:#102534;color:#e0eff7;text-align:center;padding:6px;font-size:.79rem;line-height:1.45}
+.primer .slice-views canvas {border-radius:0}
+.primer label[for^="slice-"] {display:block;margin-top:9px}
+#draw-lesson .primer {margin:8px 0 0}
+#draw-lesson {scroll-margin-top:calc(var(--topbar-h,0px) + 18px)}
 
 </style>
 </head>
@@ -422,13 +501,14 @@ details pre { margin: 0; border-radius: 0 0 4px 4px; }
     <strong>课程使用手册</strong>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="chapters-nav">章节目录</button>
   </div>
-  <nav id="chapters-nav" aria-label="章节导航"><a href="#top" aria-current="location">使用指南</a><a href="#basics">医学影像基础</a><a href="#ch00"><span>00</span>快速开始</a><a href="#ch01"><span>01</span>图像与标注</a><a href="#ch02"><span>02</span>纹理分类</a><a href="#ch03"><span>03</span>切面分类</a><a href="#ch04"><span>04</span>图像分割</a><a href="#ch05"><span>05</span>目标检测</a><a href="#ch06"><span>06</span>视频处理</a><a href="#ch07"><span>07</span>结课项目</a><a href="#feedback">反馈问题</a></nav>
+  <nav id="chapters-nav" aria-label="章节导航"><a href="#top" aria-current="location">使用指南</a><a href="#basics">A · 回声与切面</a><a href="#primer-b">B · 像素与标注</a><a href="#case-error">练习 · 找出漏画</a><a href="#primer-c">C · 电脑怎样学习</a><a href="#ch00"><span>00</span>快速开始</a><a href="#ch01"><span>01</span>图像与标注</a><a href="#ch02"><span>02</span>纹理分类</a><a href="#ch03"><span>03</span>切面分类</a><a href="#ch04"><span>04</span>图像分割</a><a href="#ch05"><span>05</span>目标检测</a><a href="#ch06"><span>06</span>视频处理</a><a href="#ch07"><span>07</span>结课项目</a><a href="#feedback">反馈问题</a></nav>
 </aside>
 <main id="top" tabindex="-1">
-<header class="intro"><h1>医学超声图像实验室</h1><p>第一次接触医学影像？先用下面的回声演示看懂图上的深浅和明暗。学完 <a href="#ch00">00</a>、<a href="#ch01">01</a> 和 <a href="#ch02">02</a>，就能跟着 <a href="#ch07">第 07 章</a> 做出自己的模型对照报告。</p>
-<div class="routes"><a href="#basics"><b>医学影像基础 →</b><small>动手调节回声时间和强弱。</small></a><a href="#ch00"><b>第一次运行 →</b><small>用 Windows 生成第一张实验图。</small></a><a href="#tasks"><b>按任务学习 →</b><small>选择分类、分割或视频实验。</small></a></div></header>
-<section class="chapter" id="basics"><h2>医学影像基础 · 回声怎样变成一张图？</h2>
+<header class="intro"><h1>医学超声图像实验室</h1><p>电脑把暗区画偏了，你能指出它漏掉的地方吗？跟着 A、B、C 三节先导课，从一个亮点学到读懂一张成绩单。练习都能离线完成。</p>
+<div class="routes"><a href="#basics"><b>从回声开始 →</b><small>动手调节回声时间和强弱。</small></a><a href="#ch00"><b>第一次运行 →</b><small>用 Windows 生成第一张实验图。</small></a><a href="#case-error"><b>直接找错 →</b><small>点出暗区漏画的地方。</small></a></div></header>
+<section class="chapter" id="basics"><h2>A · 回声怎样变成一张图？</h2>
 <p>超声探头发出一小段人耳听不到的高频声波。声波遇到组织边界和细小结构时，一部分返回探头。机器记录两件事——<strong>回声多久回来，回来时有多强。</strong></p>
+<p>这幅示意图的上方是探头。先看亮点旁的厘米刻度，灰度数值越大表示越亮。1 微秒是百万分之一秒。</p>
 <p><strong>先猜一猜。</strong> 往返时间从 26 微秒变成 52 微秒，亮点会向下移，还是变亮？再单独调大回声幅度，观察哪个读数变了。</p>
 <div class="echo-demo" id="echo-demo" hidden>
   <div class="echo-display">
@@ -443,8 +523,10 @@ details pre { margin: 0; border-radius: 0 0 4px 4px; }
     <p id="echo-reading" role="status"></p>
     <div class="echo-actions">
       <button type="button" id="echo-double">试试 52 微秒</button>
+      <button type="button" id="echo-trip">分步看往返</button>
       <button type="button" id="echo-reset">恢复初始值</button>
     </div>
+    <p id="trip-note" role="status" hidden></p>
   </div>
 </div>
 
@@ -453,7 +535,101 @@ details pre { margin: 0; border-radius: 0 0 4px 4px; }
 <p>声波先从探头走到反射点，又从反射点返回。用软组织中的近似声速 1,540 米/秒，乘以往返时间，再除以 2，才是单程深度。1 微秒是百万分之一秒。</p>
 <p>26 微秒对应 1,540 × 0.000026 ÷ 2 = 0.02002 米，约 2 厘米。时间加倍到 52 微秒，估计深度约为 4 厘米。若时间不变，只增大回声幅度，示意图的亮点会变亮，位置保持在原处。这里用 0 到 255 按比例显示幅度，80% 对应 204。真实设备还会补偿深部信号、压缩亮度范围，实际声速也随组织而变。</p>
 </details>
-<p><strong>再看一行像素。</strong> 像素是图像中的一个小格。把黑到白分成 0 到 255 共 256 级，下面两行的平均灰度都是 100。用手指从左向右划过，哪一行的明暗变化更频繁？</p>
+<h3 id="basics-从一条竖线到一幅切面">从一条竖线到一幅切面</h3>
+<p>同一束声波会在不同深度遇到很多细小结构。把早到的回声放在上面、晚到的放在下面，按强弱点亮各处，就得到一列。沿探头横向依次换位置，把相邻的列并排放好，就能看见这一薄层的形状。这一薄层叫<strong>切面</strong>。</p>
+<p>把「已扫列数」调到 100。暗区的右边界在哪里？等右侧也扫完再判断。这里按列揭开第 01 章的合成图，青线标出当前列。未扫处画斜线，不能当成没有回声。上面的单点演示只解释定位，调滑块不会生成或改变这张图。</p>
+<div class="primer pair">
+  <canvas id="sweep" width="400" height="320" role="img" aria-label="由左向右揭开的合成切面"></canvas>
+  <div>
+    <label for="lines">已扫列数　<output id="count"></output></label>
+    <input id="lines" type="range" min="1" max="200" value="40">
+    <div class="ops"><button id="play-lines">逐列扫描</button><button id="half">扫到一半</button><button id="full">看全图</button><button id="rewind">重置</button></div>
+    <p id="scan-note" role="status"></p>
+  </div>
+</div>
+<h3 id="basics-同一根管子为什么有时像圆有时像两条线">同一根管子，为什么有时像圆，有时像两条线？</h3>
+<p>想象把一根黄瓜横着切，切面近似圆形。沿长轴切，切面就变成长条。超声图里的切面也有方向。对近似圆柱形的结构，横切时轮廓可以近似圆形，纵切时可能看到两条延伸的边界。探头只转一个角度，同一结构就可能呈现不同形状。</p>
+<p>在常见的线阵探头显示中，图像上方靠近探头，往下表示更深。要判断左右方向，还需要结合探头标记和屏幕方向标记。</p>
+<div class="primer">
+  <div class="slice-views">
+    <figure><canvas id="cylinder" width="400" height="220" role="img" aria-label="圆柱、中心切面与探头方向"></canvas><figcaption>三维位置 · 金线表示探头方向</figcaption></figure>
+    <figure><canvas id="section-view" width="400" height="220" role="img" aria-label="沿切面正视得到的二维轮廓"></canvas><figcaption>屏幕轮廓 · 两幅图采用固定比例</figcaption></figure>
+  </div>
+  <p>先猜一猜。探头从横切转向纵切时，右图会向哪个方向变长？</p>
+  <label for="slice-angle">探头角度 <output id="angle-value" for="slice-angle"></output></label>
+  <input id="slice-angle" type="range" min="0" max="90" step="1" value="0">
+  <div class="ops" id="angles"><button>横切</button><button>斜切</button><button>纵切</button></div>
+  <label for="slice-camera">观察方向 <output id="camera-value" for="slice-camera"></output></label>
+  <input id="slice-camera" type="range" min="-36" max="36" step="1" value="0">
+  <button type="button" id="slice-reset">恢复初始视角</button>
+  <p id="plane-note" role="status"></p>
+</div>
+<p>调整观察方向，只会改变左图看圆柱的位置。转动探头才会改变切面的方向和屏幕轮廓。这个练习只演示几何切面。有限长圆柱的斜切靠近纵切时会碰到两端。</p>
+<p class="pathway"><a href="#primer-b">B　到这张图里找一个像素 →</a></p>
+</section><section class="chapter primer-section" id="primer-b"><h2 id="basics-b--图上的一个点在电脑里是什么">B · 图上的一个点，在电脑里是什么？</h2>
+<p>把刚才的切面铺成方格，每一格叫一个<strong>像素</strong>。这里用 0 表示黑、255 表示白，中间的数表示不同深浅的灰。把这些数字原样排成行和列，就得到<strong>矩阵</strong>。本图有 160 行、200 列，和程序一样从 0 开始编号。行号向下增大，列号向右增大。</p>
+<p><strong>找一个点。</strong> 先点暗区，再点周围。十字对准的格子在旁边用边框标出。试着从第 81 行、第 102 列往右走一格，哪个编号变了？</p>
+<div class="primer pair">
+  <canvas id="inspect" width="400" height="320" tabindex="0" aria-label="点图或按方向键逐格移动十字"></canvas>
+  <div>
+    <div id="numbers" aria-label="选中位置附近的九个灰度值"></div>
+    <p id="coord" role="status"></p>
+    <div class="ops"><button id="home-pixel">回到中心</button><button id="right-pixel">右移一格</button></div>
+  </div>
+</div>
+<h3 id="basics-怎样告诉电脑哪一片是目标">怎样告诉电脑哪一片是目标？</h3>
+<p>我们关心的是中间整块暗椭圆，这片范围叫 ROI（感兴趣区域）。先凭眼睛在图上点一下你认为属于目标的位置，再打开参考轮廓。这里由画椭圆的程序给出标准范围，真实项目常由标注者按约定描出边界。单看某格够不够暗，可能把外面的颗粒也算进去。</p>
+<div class="primer pair">
+  <canvas id="roi-pick" width="400" height="320" tabindex="0" aria-label="选择目标内一点，可用方向键移动，按回车检查"></canvas>
+  <div>
+    <div class="ops" id="views"><button>原图</button><button>参考轮廓</button><button>黑白掩膜</button></div>
+    <p id="pick-note" role="status"></p>
+    <div class="ops"><button id="check-pick">核对选点</button><button id="reset-pick">重新选点</button></div>
+  </div>
+</div>
+<p>给目标内每格写 1，其余写 0，就得到与原图一样大的<strong>二值掩膜</strong>。前景指值为 1 的目标。程序数出 3,633 个前景格。它们占全图的多少？先算总格数，再用前景格数除以总格数。</p>
+<details><summary>核对占比与单位</summary>
+<p>3,633 ÷ (160 × 200) ≈ 11.4%。这是图中像素的比例。没有比例尺，还不能把像素数换成平方毫米。</p>
+</details>
+<details><summary>能把像素换成毫米吗？</summary>
+<p>只有像素数无法确定实际尺寸。 如果横向每个像素对应 0.2 毫米，横跨 40 个像素才可换算成 8 毫米。缩放截图后要重新核对比例尺。</p>
+</details>
+<details id="draw-lesson"><summary>加练 · 自己沿暗区画一圈</summary>
+<p>把几个点沿边缘依次连起来，可以围出感兴趣区域。程序会把圈内的像素写为 1，圈外写为 0，再和参考逐格比较。试着说明漏圈和多圈各发生在哪儿。</p>
+<div class="primer pair">
+  <canvas id="draw-roi" width="400" height="320" tabindex="0" aria-label="沿暗区边缘依次点取顶点。也可用方向键移动，按回车加点。"></canvas>
+  <div>
+    <p>沿暗区边缘依次点一圈，最后点「闭合并核对」。用方向键移动十字，按回车也能加点。按住 Shift（上档键）时一次移 10 格。</p>
+    <div class="ops"><button id="draw-apply">闭合并核对</button><button id="draw-undo">撤销上一点</button><button id="draw-reset">重画</button></div>
+    <p id="draw-note" role="status"></p>
+  </div>
+</div>
+</details>
+<p class="pathway"><a href="#case-error">试一试　找出电脑漏画的地方 →</a></p>
+</section><section class="chapter primer-section" id="case-error"><h2 id="basics-找错--电脑把暗区画偏了">找错 · 电脑把暗区画偏了</h2>
+<p>让电脑逐格判断是否属于目标，这个任务叫<strong>分割</strong>。参考掩膜是用来核对的答案，预测掩膜是电脑交出的结果。这幅合成图里的目标是中间的暗椭圆，参考边界来自生成它的公式。我们把整个区域向右挪 16 列，模拟一次画偏的预测。先找出参考圈内、预测圈外的一点，这就是漏画。再换个方向试试。</p>
+<div class="primer pair">
+  <canvas id="offset" width="400" height="320" tabindex="0" aria-label="点出漏画区域，或按方向键移动后按回车核对"></canvas>
+  <div>
+    <div class="ops" id="shift"><button>向右偏</button><button>向左偏</button></div>
+    <p id="key"></p>
+    <div class="ops"><button id="left-edge">选左边缘</button><button id="right-edge">选右边缘</button><button id="show-errors">看误差叠图</button></div>
+    <p id="offset-note" role="status"></p>
+  </div>
+</div>
+<p><strong>把同一个问题缩成五格。</strong> 下面另造一行小例子，参考和预测各占 4 格。先点出参考有、预测没有的那一格，再找出多画的一格。</p>
+<div class="primer">
+  <div id="strips"></div>
+  <p id="repair-note" role="status"></p>
+  <div class="ops"><button id="fix" hidden>只补漏画</button><button id="reverse">换个方向再试</button><button id="again">重置</button></div>
+</div>
+<details><summary>两种分数为什么不同？</summary>
+<p>Dice（重叠系数）把重合部分数两次，再除以两边格数之和。IoU（交并比）用重合格数除以至少一边涂过的格数。参考与预测各有 4 格、重合 3 格时，Dice = 6/8 = 0.75，IoU = 3/5 = 0.60。只补漏格后，多画的那格还在，所以是 8/9 和 4/5。两项都只反映轮廓所围区域的吻合程度，不能判断疾病。</p>
+</details>
+<p class="pathway"><a href="#primer-c">C　电脑怎样自己找到判断规则？ →</a></p>
+</section><section class="chapter primer-section" id="primer-c"><h2 id="basics-c--电脑怎样从例子中学习">C · 电脑怎样从例子中学习？</h2>
+<p>刚才评的是一张图里哪些格子画对了。现在换成第 02 章的一组<strong>合成纹理图</strong>。每张只答一个问题，颗粒属于细类还是粗类？给整张图选一个类别就叫<strong>分类</strong>。人工智能（AI）有很多种方法，这里体验其中的机器学习。我们提供例子和答案，让电脑从中找出判断规则。挑选或调整规则的过程叫<strong>训练</strong>。</p>
+<p><strong>平均亮度一样，图案也一样吗？</strong> 把黑到白分成 0 到 255 共 256 级，下面两行的平均灰度都是 100。从左向右读，哪一行的明暗变化更频繁？</p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -475,12 +651,49 @@ details pre { margin: 0; border-radius: 0 0 4px 4px; }
 </tr>
 </tbody>
 </table></div>
-<p>B 每走一步都明暗交替。平均灰度告诉你整体有多亮，<strong>纹理</strong>还取决于这些亮暗像素怎样排列。接下来做读图题时，试着沿一行找变化。</p>
-<details id="basics-同一根管子为什么有时像圆有时像两条线"><summary>同一根管子，为什么有时像圆，有时像两条线？</summary>
-<p>想象把一根黄瓜横着切，切面近似圆形。沿长轴切，切面就变成长条。超声图里的切面也有方向。对近似圆柱形的结构，横切时轮廓可以近似圆形，纵切时可能看到两条延伸的边界。探头只转一个角度，同一结构就可能呈现不同形状。</p>
-<p>在常见的线阵探头显示中，图像上方靠近探头，往下表示更深。要判断左右方向，还需要结合探头标记和屏幕方向标记。<strong>只有像素数无法确定实际尺寸。</strong> 如果横向每个像素对应 0.2 毫米，横跨 40 个像素才可换算成 8 毫米。缩放截图后要重新核对比例尺。</p>
-<p><strong>想一想。</strong> 把同一结构相邻两帧分别放进训练集和测试集，模型可能记住哪些相似之处？第 03 章会用同组样本练习划分数据。</p>
-</details><details id="basics-回声为什么有明暗颗粒和阴影"><summary>回声为什么有明暗、颗粒和阴影？</summary>
+<div class="primer">
+  <div class="ops" id="guess-texture"><button>A 变化更频繁</button><button>B 变化更频繁</button></div>
+  <p id="texture-note" role="status">试着数一数，哪一行有三次跳变？</p>
+</div>
+<details><summary>核对平均灰度和跳变次数</summary>
+<p>两行都有两个 60 和两个 140，每行的总和都是 400，除以 4 都得 100。A 只在中间跳变一次，B 每走一步都明暗交替。平均灰度告诉你整体有多亮，纹理还取决于这些亮暗像素怎样排列。</p>
+</details>
+<h3 id="basics-用四张图学一条规则">用四张图学一条规则</h3>
+<p>下面六张图是为讲解误判而挑选的例子，不能用来估计模型在新数据上的准确率。每张图旁的数叫<strong>水平对比度</strong>。它概括一行行相邻格子的明暗跳变，数越大，整体跳变越强。这种用来描述图片的数叫<strong>特征</strong>。生成程序记录的细、粗类别叫<strong>标签</strong>。第一张和最后一张，哪张的数字更大？再看下面的规则，试着推算程序会怎样猜。</p>
+<div class="primer">
+  <div class="grains" id="study"><div data-class="1" data-value="0.89"><canvas width="64" height="64" data-gray="T11veXZnVkxHTVlYUFlvi6vI3ebfxp54Y2V5kZ2bnaq1rpWAiLHn///gspaKeFk8LikpMUxziIV/iq3Pz7Odnmp3goWBd2leW2BiWE5depGfrsDLx7WYeGJkepessbC3vreij5Crz+LZvJ+UkYVrUEM9ODxXe42GenyZu7+kkJCCjZOQjYyFenR4eGdZZoKSkJCdqKaekX1sbYOgtsDDxsa6ppeUorW5qpWNlaKik31vZFNOZIaVjn96i6SjiHd4hZCWlJGWmZGJjZKFcXB/hHp0gI2Rk5WPiImYqrnDy9LMtZ2RkpylopKEhpmxvrimmIdtX3CPnZiNiJCajnRoa4KKlJeRkJSWlqGtpo59dmxbVmZ7ipeip6emqrO9x9HY0LOWjZGXmZWNh4uctcTAsKSWfnKBmaOckI2UmIlzbHGIi5aajX+BkJ+wvrmjinJYRUZacoWXpq+vrK63wsnQ1cuwloyPkIyLj5OXpLW8s6ainI2Gj5yfk4SDkJiNeG5xlpGVlIBuc4ygq7Guoo5yVUhQY3F6iJqinp2ot768vcG5o4yBhYmHipOboa23s6Wcn6GZk5OTkYd7f5Oil3xrbZ6PiYJxZW+GkIyJjpOLdV5ZZ3Rya3OHjYaLoLGun5uhno99doCNkZadn6Cqs62gmZ6im5OMh4aFg42hraCDdoChh3Zxa2ZteHhsZ3OFi39ua3R6cWRmd3t1fpShln52gImJhYaQmJqip5+XoK6vp6OlpJmLf3yCiY+ap6ueiYeXoH9mZ2tram5ybmhwhJSRg3l4eXZsaXFzbnOAhnpkXW6CkJ6qqp6ZoaedlaCwtbGuraeYgnN3hpCTmJ2elouOnZp9ZWVtbmpwgoyHhpSlpJOCe36Be3Nxb2lpb3VwYV1sf5Gpu7aflJufm5ynsa+opKSgkXxwfJKcl46LjJCTm6WSgG1obG5td46go6CmrqaOe3eBjIl9c2xnbX2JiHlra3aIobWynpOVl5mfp6mglZCPjYV6eImgqJqFe4GPn622iH1sYmFmbnuMnKaopqKTfG1wgpWXi31xb4OisKiSd2dshqS0rpyQjo+PlJyfmZGMhn56f4ydrK2agHeClae2vXxxYVVRWGt9ipWhpJuPg3dyeIqcnpGDenuXucCtlHpmaouuuquTg4GCfoGNmJydmot4dYegsbi0noN8jZ+ssrB4a11SSU5keomWoqWZi4iHhomUnJWFfH6Gnrazm4d5a2yHp6+fhnV0dnN4hZOepaSReHSLpre/v6uPiJmstK2feGxiW1NRXWx8jp2km4+Qko+PlZaIdHB/kKCqoYyBfXVueY2Vjn5xbnB2g4+UmJ6djnl0hJqruL6ynJWhsruyoWNhY2VhXVxdZHWHk5CHhIOAhI6UiHNugJWenZKFgoZ/cW54gYJ9dGxqfJimn5eXl45+dXuKmaiwqp+do663tatCTV1naGdlXVVaaHV3cGZgZHSMm5SAeISUmZSJf4CHgXJtdHx/gHxuaH6ktq+lp6qhj4OCiZOfpJ+boqamqaijPkxfamtvdG5fVllgYVlJQEppjqGZiIOOnKCYiHl4goN7d32DhoiDc2p9nrKysLvFuaWZlZSZo6WcmKCim5WNg15ncnRxd4KEeWxlX1VHNy46X4qbjn5/lKquoYt2cH2Mj4yJio6Og3Bqe5WmqKe0vraqpJuTmKivopWSjYR+dGeIjYyCeXqEjIuCdmZQPDEvOVd+jH5vc4yorZ2JdW17lKCdkoyOjHtmaH+Yo5uQkJaXnJ6Pf4elt6uSgXVvc3Nro6ehjnhscHyDgHlqUz42O0deeoR7cnWGmp2Rg3dyf5SfnZOLiIRzY2yJoaSUgHNvdoePfmt0lrGtlHttbnyIhp2mppN0WVRicnl4c2VSSE9gcoGDgIOJj5aWjYeFho6Vk5CPiYN+cmp3kaCfk4JwY2VzfXRlaYCZn5J+c3qOnZ5+jZuUeFVIWXSAgoaFdmRmd4KBfYCNmaCmpJqWmJyeloeEioqFgHhzfY6WlpWPf21nbHV0amNrfYqIfXiBlJ+fZnWIj39fTmOCjImRn5iCeYCCenV9jZyrubiqnZmamIx8fIeNjo2DdXV+hYuTmI5/d3Z7fHBjZneCf3d2f4uNh2xxfIiGcWN0jYx/h6GolIF7d3Fwd4WWqr2/rZiIhIN+dnqHk5ydjHJma3R8iZSUjYeBgH92bnWIj4R5en59cWGFfXuGj4mBiZOIc3eTopJ7b2poaW58jqOysZ6IeHN2eXh8i56tq5N1ZmhudIGTm5eOgnx9fn+LnaSZjYiCclU5koN3e4iNjpWXiHV0ipWFbmZpa2txfpCgpJqHeHJyeYF+fIigs7CXf3d7f4SRo6uklYeBgYSNmqqzr6edi25IKIZ2ZmNrdoOPkYV4fJCWgGppcnuCi5SepaGSgXd2eH+HhHt/k6Shj4SIkpymsb7BtaOWkYqGkqW0urq1q5NyUTl6alpUVF5yhYd5cHqSmIRwbneImqSkpqqqoZSJg357fn57e4OLiH9+h5Smtr3CxLupnpiLgY+rvb2zqaGPdF5Se2tfXFdZbIGBbWBtgomAd3V+kaKhlZOfq66ooJiKeG5yfIF/fXt3eYCKmqemo6annJCJgHuKqb64oo6FfWxfWn5waWtnZHKFhG5gaXV3eYGKkp6gjXVzhpqmrrOwoINvc4OKgn1/f4CDho+VjH9+hH9xa297jaOxqI54cm1gVlKBdG1wcHB8jY5/dXl6eH+Pm6GimIBnY3KGmK6+v62PeXqIjYR+g4eGhIKJj4ZyZWZiUUpefpSdnZSAcW1mWE9NhndrZmVre4qNiIaIhYGGkJOTj4d+dW5zgpexw72liHZ5hYyIgYGFg3hvdYSGclpTUUI8VH+Zm5SMgXdwYlNRV4x9a15ZXGhzeH2EiYeDhYeCfnl2gIqIho6es72ukXlvc32HioN/gn5rWl92g3NXTU5GQliBnJ6Xk42BdGJTV2OTjHxtYltYWl9sfISDgYSHhH92cHyQmJmepK6um4BwbG1xeX59gIZ/aVhfeIp9YlVVUk9ef5mfnJmQf3BlXV9lm5qQhHdnWFRYZ3mDhIOGjY+JfXJzg5SjqqmmnIdzbHBzcnFxd4aPg25lcYmakXdkX19eZXmOmJqXiXFiZWxrZZSTjol9alxbX2l5hoiGh42Mg3tya2+Dnq2upI54b3KAjo+Cd32Ql4ZycX6ToZ6Jc2lscnd9hYyTlIduX2l6d2lucHN1bmBdYmZqdoOGgoKHgXRyc2xpeJCjrKSKeXuFlqqokn6BlJyNfn+EipCTjH10eYeQjISCipKQf3F2gHhnPEdUWVZUWmJkaHJ9gICEiH5vcnt5c3WAkaCfjoqUm6Oso4p3e5CfnZiXi3hvdX6AfoSXpZ6JfH+Lk42BfHhrWx40RUhITVZcYWp0fYSLk5WHeoCKh3pvbXqMkpCYpKSioZJ6a3OLoauwsJp1X2V1gIKGmKihh3BpcX6Be3VtW0geOEhHRUpPU15ve4KNm6Whj4OHjoh3ZFthb3yHlaCfn6CSdWVuh52qs7qtinBtdX6Af4eRi3dhUVJhbXFzb1g+M0lSS0NCQ0lab3yBi5umnol4eH59cWFTTVVldoeTmaCom3xocIman6OvsJuAcGxxc21mZWVkWklGWW56fnlgQlFdXU5AODpGWmtydHuKlo94Y19qdHdwX1FVZHOCkJiepZyEd4KYopuUmp6PdWBXV1dPQjpAUVdMTGN+iIJ1XkRhZWFRQjtAUmNnY19kdIKAbVhRWmp+in5sbXqDipKTkZSUj5CgsrWml5GMemNVTUY/OC4jIzRHTVdwiIt4X0c1U1RUT0hGT2JrY1dRVGFtb2ZZT0lPbpCUg4CMkY6IgHuDkJuouMK/saSdk3xlXl5URj83JBMaNVFofYuJclAzJkJCSE9RUVlpbmNZVVZbXVlVVU88Mk13hn2Aj5WLe2todoqcqbO2saqqr6yWfnyEfGphVDcZFTNad4eNjX1cPzZSUlpjYlxebHNxb21qZ1pIQk1RPiw5WGZldZGck35nX2h6i5KRj4+SnrG6rZugq6KMfGpMLSU9Y4KSl5qTfGhjdnZ7fXNjXWh2f4SDgHdhR0BQWUo7Q1VXUmeMnpuKcmFdZ3V3bmtze4ebq6ijsLuukXpoUjszRmuPoqSloZKGg4SAgoFxWEtTY3J+hIR8aFJMWF9SSllnXExXdYiLiX5tXVxlZ19hbnNzf46Rk6Otn4FnVkk8NUhwmKihm5iQh4ByaWdoWkEyN0RQX21ycWpeWFxdU09hbV5ISVppc4GKgGlYWl9eZ3Z2bnJ+gYGKkIl1YFFFOTZKb4+Uh4GEgntyVEY/Qj8zLTE2NzxGTlhjZmJhYFhTW19USElUYGp+kI95YFdZXWdzdHF4f3x1dn2AfG9fT0JGWG17enR4fXx0a0M0Ki41Oj9DPSweHypAWmtwc3VvZWJfWlpeZGpzg5WZjXdjWVlfaHB9iYZzYmJyhY+GcV5YY3BzdHeAiYh+dnI/NzM5RU9TUUQqEQ4gO1dxgo+WkIV+fHx8eXV1fo+gqKOQdmNcXGN1jpuJZ1BQZoaZk31ucX+Efn+Lmp2OgoOHNztEUmBkW1BFMRwaLEBVcI+nsKaYlJaXkYV6eomhtb+5ooNtZmdqeI+ah2dTVGR+kZCCgI2WkIaKmqijjYKJkSw6S1xpZlVJSUQ2MDQ8TWqPq7CfjYuTl5KHfX+TssvVzK6IcnB2dXN7hX1uaWtvdn+Eh5WpqpeFg5GipZSCf344QUhQV1NHRlZhW0s6NUdqjZ+agmxqeIiOioOInrzR2M6sg25zfn50cXd5dHV3cWxsdIWiurWYfHJ8k6ejjXhpVExAPkNHSlZtf31qTz9OcY+TgGRMRVVxhIeIkqOzvL+3mXNlcYCFgYGGh390a2RhYGR4m7m2lXNncYqkrZ6FcGVVQ0JNWWNvgI2LfWdWXHmRjXJVPy84WHSDjpeYlpebmoNnZHWFi4+Vm5iFbV9fZGBbZ4mqrZFyZ3OInammmIlvZVpbZW91eICJh3puZ2+CkIlyXks0MUxtg5GRhHp7hYd4anGBiIaEiZCOfGdjbnRnVlx7mp+Lc259jpaZnJ+ednZuZmVpbnN6gn9ya3B+iImBeHNoUkVTboCEfG9tdX+AeXiDioN1bG94em9la3x9ZExTdJOXgm9zipmUio2ao2dtZ1lQT1hndHx7cWlte4OAfHyAfm9bWWdyb2ZkbHyEg4SOl5KCdG91enVnXmV1dl5JUXGPkXlmcIyaj4KIlZtQVlVORDs/Ump7gHhpYWh1fn99f31vWE1WYWNhYm+GlJScrLCjlI6RlZB7YE1OXmplXmJwgIJwYmuEkIaAi5KOSUxPUUk2LT9hfomAaFZYbICDfXhyX0c9SFljZWRwjqKns8XHuKysr62ff1g8N0tkcnl3cHBzbWVqe4V/gZCQgw==" aria-label="合成纹理样本 103"></canvas><b>0.89</b><span></span><span></span></div><div data-class="1" data-value="1.74"><canvas width="64" height="64" data-gray="LjFCUkgqJliSmGMeBC9/xunjw6WWkIqQnKGgmYZuVEVLW2RgSS81W319XkVHVVZIOUFgdXNmShUAAAA5a2lQOiQxSFxdS0Rii49oOC1Xmcvaw5h7eICGjpaZmZOBbFZCPD1BTVZVWWyDinhjZXRzXkdIXW5uXz8PAAAAOHN+alMlO1dmY1NHVHB7aVFRc6LCxaVzV11yg5CYmZaMdF1NPzAiIkNxi4qChI2IfIGUk3ZWTVpoaFY0DAAAADd0iXJRNU9paVE0JTFPZmZYU2WDm6OQa1Vbbn2IkpWThmdJQUM4JChZmLqylYKFiIOMoaOEYFJXX1xKKw0AABI9aXVSJUBddmtEHxUnR2BfSz5GW259f3JlZWttcXqDiIFjREFMSDtJfLbRw56FhouHjJqYfV9PS0lEOSURDR42R1FFGABCZH5yTTI0SmBkUzgtO1NjcHp5b2hlY2Rpcnp3X0ZFUE9LYI26z7+ciI+WjYeFe2VOPjIuMzgyJiY8Uk8zCAAAQmN7c1pPXneBbk0zMkxre4CDf3NoZ2tub25sYVBFS1JPT2GBprqtkISOlYp9dWhUQDAmKz9PUkxJUVtNGwAAADpPYF5XXnSPlX1aRktlg5KTkIh7dn2GioV2X0k+Qk1RT1Faa4GNg3FteH54cnFsWkIzNEVaZmlrZFhSQQwAAAAuND1GVGV4io17Y1tkdIaWoaSajI2dq6+jhF1AOEBEQkhUXF5fXVJGRlBYXGRvcF9JQ1FjbW91f3daRDMGAAAAPz5DUF9oaWhlWUtPZXaBk6u1p5OVrcLJupJhPjU4NC89VWJeVEo6KB8lMkZebGdVSFBlcXJ5jqCVbUs2EQAAAG9xc3NqXE9IQzUlMFd4h5irrph+gZy2w7mUYTstKiQjOFhraV9TPyQPDiFFaHJhS0FMYm1zia3AroJdRiwNAACIj498Wj40O0AvFhxIdpGeoZByW2B5j5+lkGdBLSIbJUJmgIR3Y002JCExUnF1ZE9BRVlpdo+utppyVEE3MjAsc3t1VisPFTJFNxwZNV+DmJN1TztBUV5wh4x3VDcmJjxegJufi25cVVJRV2ZycGZbUVRkcXd/h3tcPyobHSw4OVJYTSoBAAAdNzEgGR0wVHl+XTQfIy84S2qDgmQ/MD1ZdIualoFtaHF5fYGCfnRpX1xmdHVvaVo9HwwAAAAIGBw0PDggAQAAESEfHRsNBh9JVjweEhUfKjtUcn9pRDhGV2JscmlfYnCCkpuenJSDalJNXGttaWRMIwAAAAAAAAEJGCYzLx8XGyQlIiovHQcPLTkuJSMhIScxQFlxak0+PDUvMzo4PVVzjqavpZqTfVc0LUNfb3p9ZjYLAAAAAAADDhUnPkhCQElQSkNLU0gyKztMUlJHMyIbICpAYGxcSjYaBgcTHSxKa4ehpo96dGVBHx9BaoaWmodeMRMDAAAAEh0mOFFgXVtndHBjYmtsXVBee46EYTgZDhYiNVZvcWNCFAAACRoqP1JleX1mUVRXQicsVH+UmpiQeFU4JBEIEBwiJjVPY2RicIaEa1tmdG1gb5Sol20/IyEuNTxUcYR8UBcAAhIgKjI6R1hdSjlDVEsyNVt9gHd5g4JsUTkjFRQWFh8lOE9ZXnKNi2VIUWdqY26IlYhvVUpTXFJHUW+NjmIqFh4iICAkL0NYXUo2OkY7JCdKYVREU3SFdVY4IRIOEBI6KSg8UWB0iodjRkxjb25vc3FpZGRufHleSE5ulaKGW0pGNyIYGSlEW15OPTk1Hw0ZO0o3KEBrgG1JKhcNDhsmaUAlNFZud3hwXlVheoiGe25gVFRheImAYk5Wdp22rJB9bE4xHhklOEdKRkVGOBwQJkVNPjVLa3BXNyEZFx4yRIZVLjlkgXlhUE5bc5GfloV1ZlVLVG6DgGxkboWju7eikHtdQjAnKTAzOEFOU0IoKUdeXlVYa3RjRjAoKzA3SVmPaklQdYp3VURJWW+MmpGDfXJdSktieHlvc4GSo6qbiYB0YVJIPz4/QEdTWU4yIjZbamFeb4OBaVBEQkRHSVFbkX9paXx/aFNTW11gb3t7foR8Y09PZHRuYWh+kZaGbGBnbm1samVjZWlyeGg+GBY4WVtLSWB8hoB1bWZfV1FRVZWLd2xtYkxIV2FYSUdQYnyNg2lZXnB5aFBOZHt7X0NCWHKGkZSTkpSbo512OhYlSVRBJyA2XYOYmpGFeGpfWFORhWtXUko6NTxBOCggK1B+l45zYmNwdmZKPEhdX0YtL0pzmK23vLu6v8CtfEYzTGdcNhQFF0d/oaWaj4V5bVpGY1xHNTg9NCMZGyEfGidSh6ScfVxNUl9gUD8/TFFEMCo/a5e0ydPPxcC1mnFQT2h7bUcgCRRDeZSSiIF6b2JNMxwkIh8rNzAaDRcvQEZQcZ22rINNJh8zSlFLRUdMTEE3Q2eNq8XRxrCchm1XS1FmfH5mPRocQ2l2cGdkXVJMRTsADR0oO0dAKh8wUGt4f5O0x7qNSw8ACCxGTUU7PktRUV51jaW7wa2Ma09AOjpCWHeJe04gGTRKTkpEQkE+RFNfABozRlxrZVBCTWZ5f4CQssrFnVwYAAAaO0U5Ki5FW2x7iZiqubeddk4yJyguPFd1hHVHGAkYJSouKyktNUdmgBErR1xwfnxsX2h2dmdbbJi/x6x2NggBGjU5KR8sSmNzf4iXqLOskm1KMygjKj9bbGpXORwOExsmMjIpIiQ4X4IZM09kcXdzam6EkoJcP0t+sMOxilovHyw8NBwaOV1vc3R4hpeeloFmU0k6KixCWFlHOjg4NTI0Pk5SPx8KEjRVFjdZbnZxZV5wl6+dbEVKdaW4p4tvU0RMUz0dH0hzhH91cHmHjYh7bGdjTjQ0SllNNTFDVVpVTVJjbFUmAAAADw45Znx/eGtjc5iyp4FkZX6aoo95b2trcGlMMDhbf5CMe291hpGTj4aAcVA0OFRlWEVIWGRoYVJSZXJfMAAAAAATQXB/fX6Bf4CMkoZ1cXuFi4VzZGqAkpB0TkJXdYmRiXRpdo+gqaqikGs7ICxTb21ocXh0bWBNTGJ0aD4OAAAAPmB7eHF/mJ2LdmJOSFhveXNlWl11m7KldERDbJSimoJoY3eSprO3q4xXIQseSm54gZCTgm5XQUNhgH9dMRUaLnqFg3NwhqKmimZKNCs5U15TQ0dkjK24pGw2OHOvxrOJaWVygZOqs6F2PhQLIERkdoWRi3VcQCs0XoqXf1hCUm+MiXdnboSYmYNpVkY2Mzs7LCI3apinoZBiLS5ts9PDl3VqZmRykKCMXSsTGStBWW55c15INB4SJVaCkIFkVGaDXV1TTVZndn96cWthUkM1HgUBI2GSlYJ3WSsmVpGzs5l8ZldQXXiHeVEnFSAwPU9gYksoEgkDByZSa2ZWSUpcbxgjLjdARlVpdXd0b2leRRoAAA5Phox1ZlAwJz9fd4aFcVhJTFtueHNYMRoeKzM8Rkk3FgAAAhQ1T00yICY8UVsABR0zPUBNZ36GfXJwbVgtAgAPRnyNfGZUREFGSE1ZYVZBO0xhbHJzZEUsJygiHik+RzYfFhsqPkY1FwkbO1BWDhQjND9HVm+Kk4JrX1tRPiccJ0l0jox+cm1uaFRCQEI5Ki1FX2hqbmxfTj8vGhEjTGplTj41Mjk8MB0XKkNNSzw4MCoxRVhoeYBvVUI1MjY3MjJBYIKVmZSLhnleRDo2LiQmOlJdXmBpb2tZQCkoRnKMg25aRjY4QD40MT9KQTJeUzYWFTFHSUtORDMmGRUdIyEeJj9igpaWhHNoWUxDOzUwLjI/TU5JVGdyalREUXebpJF7alVDRE5OREBGQy0WZmBBFQcbKiQgJiAWFhcVEg8KCxYpQFx4gG1bW2NnXE1HRz4wLzg4LzlXc3djVWiOqKSNem9hUkxLQTUzNCoVBGFsXjkfGhUNEhwXER4yNScWDBEiMjpHZHVqZXmTlnxiX2JTOCUjIiAuU3d9Y09hhJWNe3BuaVtKNR0RFhYLAQBfdHljSTEYER4qJiU6WGFSOSUlN0dIS2N5eICjwriPcneCc08qGRoiMU9rak08Tmx1bmZmamlcRigLAQUAAAADVGl2cWVNLyc4RUJAUGyBgm5QPUBKTVBidXmEpbusinuKnZhyQSQjLjhDS0QzMUhdXlVUWmFeTjwoFQ0JAAAJFig+VWNqXT8yRFVXU1huj6SZdFBCRU1TXGpwdYKIgHyDlqyvkF88NTo7ODErLDtWY1hJSFNcUz0uJyEbEwgOJjcABSRCV1IwHTBOXV5eb5CmmHNTSFFia294e29gV1xwhZWorpdtSzszLy8wMz1OY2pbSUhYZltCNTIwKR4WJUhkAAAAFzAtDwAVP1xmZW+EiXRbUVRkeYiQmI9sRjdEXGt1iJWKaksyHBYqQ01MTFVdV09UZ3ZsVUlHRTsrIzRehgAAAAEWGgkBGkNeZF5fZmNYVV1gY29/j5R+USsiMTw3OVFud2lPMQ8ILldcRzc7R1FZZXV6Zks/Q0lDODQ/Y4wNCgwZLjk0NEVaYVdHPT5FT15rY1FMWWpoTCkWHSwoEgkfR2pyZEMXCjBYVDovND9QYnJ8cUskGCY5QkdPVGaBISUtQFhobXN5dmZMLx0fMkhaY1dCOkZTSSsUFis+Nx0KEjdpiINeKREnQz4yOUNHU2V1fmo3CAAVMEFUanFxdS81Pk5ic4KSk4NqTCsaITNARERBPUFRWkssGiNEYWBJMic+c56edD4eHygnLEFOUFVfanNiMQQAGjM9TGRzb2lAQURIUF92h4V4a1dAO0hQRTAlLDtNXmFNMiY1X4OGcVU9RG+anHhOMyYeGSM5SU5PSkpSSiUEBiM2My84RUtMUEZAQENQYWVgZHJwY2Z2dVgxHSY9VF9UNRwePGyQlH1dPzpWeH5qVko9LB4fLTxHRTQrMCoOAAIfMSsZCwoUHFA7MDVAS1BHRmWKkIB+iYZuSjAzRVRWPxUAAy5egIh5XD4yQFllYFlXUUEwLDM+Rj8uJycYAAAAECktGQAAAAA+JRsoOkVDOURxmpuDeHh4cV5IRE5TTTgQAAAeQVhpbl9KPkNWZWJTSkhDQENKT00/MzY1HAAAAAkkMCEEAAAAMxkKFScyMzFDaIF6ZltXU1VRR0hRUkpAKQ8PIyosP1ZdWVdbZGhVMRwgMUNPVFhUQzxISTEWCg0bLTIjDAAAADsbAwYUHiImM0ZOS0VCPTQyMjRATk9LTkY3NzklDRg1SVpqc3BaKwAAACBASEROWlJJUVRJPTc3PD4xHQ4AAABDIwwSHh8dHBscIzM/PzgxLSktP1BXXGJcU1pYLwAAFStKbnxsPgAAAAAlQTkrQWhrVEhKTVBNR0Q+KRIIAAAAPygdLjowIhUGAAktSUg+PDs0NkdaaXV3aF9ubToAAAEUOml4XyUAAAAFNUcyHkB4f1U1NEJNSDs1LxwIAAAAAA==" aria-label="合成纹理样本 101"></canvas><b>1.74</b><span></span><span></span></div><div data-class="0" data-value="2.80"><canvas width="64" height="64" data-gray="//ibPjF/4f//996yfFZBNzlQfaChm5+aioSeycecfn2Fi4yRkYJ3cmtwi6aokms9HBs2ZImFaF9fRCEGABk/Vv/snUMpWZ3I2+XdtYdrWEdDVHymusPGs5WGnMG6iWhpeouPioN9god9dYGRj31pUz02Tn6ckXVucVw6HBQxWGrf0JdNKjNMZ4mywq2Md2NQS1RxoMjj6tCtnam/rHFOU2h7fW1gZXqGemtud3FmanNpWWWJl4h7hZKGYz4zUHaIrqiJZE5BNC9EcZKTf2lYUVhkeZvD5/Pcvq2vuqZuS1Bkd3ZbQkVbaGNZXGRdVmuJjXt4iYyDh5uxtJdrUVpziICBenl8b0woIkJmenVoa3qPo62uvt3lzrKbkqGkg2Rlf5ucd0k8S1RRU2FtYVRokKaeko6LjpinwdPBjmBLUGVqbnF+j4llNyc5V3aFip22zeHbu7LGw6iVhXiGnJZ9epvCxpljUFRPS2CDloRpcJi7vqaGdX+Tq8vhy5BaPD9Zb3BzgpKRe19UWGN+lJ6ww9Pi1a2cqqONio2JjZuZgnycwsegcWBdTlaHu8uwi4emyM2qbEJIb6TR3Lh8U0VUc36BiJSbm5aNhn96h5aZo666xLaWkKaupKOprKypmoN/la2wlXJnZ2F8vu/sv5aOpb/En1UbGk6WxsKUZlVZaHqZnaeuo5eWl5ONiZCSjZeqvL6ihZC2zsy/t7q9taCOk6Wtn35mb4GJq+f/7Kt8eJGsspFSIiVWlLObaU9YZF1RuLS7v6aFd3l9gYSDdW6KutrRmm+Asc/Ou6upr66gmrDMyZ9pXIOjqr/p/tqRYGB+n6iOZE1YeJiee1FKYmhHIK+kq7WfdlpTXmppWkJBdL7u4ppgbZ+/wa+YiYaNl6TC5eKsdHSiu7O20N/EjGRdbIaXjn5/jJOWkntgXnBqOwp6cHeLjHVWQUNLRzgpMmSp3NugaXCfx9TDnXVfaYmiudjevJyit7SiobO7rI50ZF1sho6NlJiQk6CYeWJlYzsKWEpLZYCGcE09PUBCRExhhKu5nHd5odLw57qAV1h5j5iwxcTBwrKSenyOl5OFcF9ecIeNiYRzaom1sXtJSVpBEIVjS12DmYxpVlljb3t7bGV2kJeIe4iv09m+jF1Tanl+kazB0tKte1tWY3V+dVlLXHaDhH9tRzttpqJmNkFkVyvDi1dafpOKd3iMlZakqoxkW3ufn39laXyKi3VTSVtvfI+kudDavIlmV1djbF89LkBXZXJ5YjEiTHh2UDtYhIZor4FUVHKEgX6VuLujo7Ohbld7r7aKWkI8Qk1QSEpdeI2Zn6e3yb6fjIN3aV5LLhwdKEJjc1ovJ0RcW0tMdKawnGtkWV92iZGduNvYp4aNimdWgLi8kGZWT0dIU15neJSnpJaKjJqdnKm2p4JgSzsqGBczV2hfTU9gZ2BTV32suaZGY3R1f5KpwNbu6rJ7c3dhWYGurYl2go+Gen+Lj5mzw7OTd2tqcIiy08+neWNiW0MvNEhdbneAiIJsV1l6o6+gSXWSjISLnrTDz8+zj4mLdGV9l5SDg5uwqZ2lrKOgtcWzkXVlWlx9s97qz6GHi5B6Uz9HWm58i52ZeFlZeJqgkFeAo6OQgoCBgoKKmaKppIVvdHl5f46hqJmTpK2ah5OjmIF1cWVfd6fT6d+4k4eKfl9NWWhra3ycoX9eXHaMhnFifp2nmoh2Y1FDTHeisKKDcWhZWHOUpZt+doiSfV5cbnVvcn12ZmuLq8LHq3ZORUhDSmZ7eXJ8ioNkSkxpfnNbbXqKlpeLeF5CLztwp7eih3llRT1diqGRbltialcsGzlhb3N9f3d5hoyTopNYGwcQHjpkgoiIhnBKKh4sVnVrUYCGiZGSgGpTOjdblcnWwamWdk48Un6YimhOSlE/DQAYXH95c3mJoKWQg5GNXCIHBhIzXnqFjIRcIwIBHFB0aE6TnaKllnBSPzJKhsX1//3nxppxV1x7kIJnVE5QRB8GI2OIfWtxkra3k36Hh2Y8IxwmRWR0fYBzUSMCACJdgXVglqWwrJFkRz9DY5rN/P////PFnntma3Vxbm5nXFRKRFd9jn5tdpq3rIl5emtNNS43UG+Eh4V7Z1VAHg0vcZaMeYeSmJF4WEtZcIqitNL4///43MOecFdWZYGSinRpaG+GnZh+bHics6OGfnFPMSk2VHeUop6RgXJuZkIhOXiel4RzcWxjU0NFY42oqZubsMXR19fSt4NVSmeQo5yJeW9yjqaXbU9YgqCTdmtdQzMzQV58j5ydkIWChnpRLTtriYh9aFhKQTg0OFJ/oJ6AaW+Dl6y+xrWIW1Nzk5aIe3FlYneKdkUeIEtwaEk4NT1FQz9IWWyEk46Cf4BuSDNBXGhpamhaUExMUE5Uco6HYkRCVGp+kqGbemFtjJmHaFdXWllbXksiAAATOkU1JyxIXFM+MzxVeZWTe2tmVDo5TVhPRkVpbHJ6hIp/dYSNckszMUJVWmF4gW9rh6KiglM1OlFcV0w+HwAAABs/T09WbnljQzM8WHaMgl5HRDorNE5TPSUYX3GHm6mqnJWdjls3MTtRX1NQan52eZasonhAGyJGZmpdUjoQAAATPWZ6hI+IYTkxSmVxbVIsHywyKCxDTTcZCzhOcZCalpSfqo1QMT5ZdXZcV3WQi4WYqJNcJAYPO2l2bGpkSTAjHzlqiZGPeUkkL1hzbVArDxMwRDwvOUk+IxcAFkFkaGBtjquaZEdYeo+AWlN1m5+PlZ+ARhoHDDBZZ2Z1iYt9WzdEeZydjmk5JDxmd2M/JBwpRFhRODFAQCoeAAAiPD42PmOUoHtaYoGXiWJPZpSroZ6gglU9MSs3SU9YdJ69uolRWJO7uaBySURigH1ZNCo2RVJgXDwjKDIuLAAIJDU6MyUxYYBsS0trkJyCXlp/p7Gwq5R4c3Zwa2VbWW6cytKlbGqbwMKshGVoiKGRXzMmNEVTZmlDGhIgMD0PK0pcYVMvHz9bRiMjSX2el3FTYpK2v7agkJy1v7WfgGVkh7fKsYZ4jJ2joIptZYSqpXhJKyMrQGJyUSUWHCcwPV+Lo5h5Uj1MWDYHCTlyl5t8UEl1rce7opiqz+PWtYtnX3qkurKWgntzc4ODZU9so7WedkonGSRLaFxAMikXBn2bxNS2im1jbXFKFxdIe5edgUsvUJK9uaCTnLrRx6F3Y2Z+mqWknIt0WlJrf3Beea3Fto5aMR4gPFxnZmBIHADLzNTOo3BdZ3uJdU1IaYaUl3o9GTBtoq2bhnuMrqyCYmZ2hpSVlZuRcVFOboyPkKfBvptmNCIsO05leYaFbEIh9dq+pHE3K050iop7eYGAgINlKg4lUnyPiHNdaZKSY0xieIKNkJCXi2pVY4iksMDTy55bGgAQRWVsdYKIgXNhUty4lHhJFRZPfYmNlZyKaFpdRxcIJkdbZmheU2OHhFEzQlVjeYWFhnddW3eUqLza7M+JOAAAIWeGgH6FeF9STUWkgmhZOyI7e6SkpLe0fkArLh8BAiZFTE1RU1dmf4JeNis0Sml1bGFSSFp2foaiy+LKj1AqKU9+j4uRkWw7JR0UemBXV0lQfKm6tsHTslgOAAAAAAQsREpNVl9eWmN2dl1KTF1xcV1FMzdUZFpbdZy9v6B+b3J6fX2Np6BlJQcAAHxqanJzjLKzmZW0y58+AAAAAAAYQEpOYXqBblJMZoeQiYJ7c2xhUUE+Skc6RV14nLCjkZGalHlofaOhZCEAAACmkIiPnbjEm2NfiquTURUAAAAAMVlcXniVln9mYHqkv7uge1xVZnVvXUkrIUFle46Yj42dr6yIYF57iGYtAAAAuqKQmLLHvIRLSG2OlHhMJQQAC0JteXV6hYSDipWt0ODKnm9JRGeRnIdXGw1Bd4mCc26Co7i0jVY4RmVoQxYFCpWFeYalt6p/WFhwjZ2NZUEjESRWh5mDYlRfgZ6rv9bVsolsUk9vm6+eYRUGP3mHbElDZZGjmHZGJS5VblgrFRtXUlRqhpeYgmx0i6CliVw8IhIoXpKifUImRYGblJampIhzb2Zlf5ypmmUkGEJsd1wxJEZzfnFbPCYyWXdjJgAAQ0NPboeVmopxdY6el3hSPCQMGUh6jnI5GkKEk3RmdYB3bW1rdZKnppp8VUVQYW5fNiVDYl9USjIhM2GDbyAAAFthd523vbmfc2JweHBcTk9FLi1JbIB1SS5Nfn9dU22Hh3lxdoyturConIJpXWV2cE5BWWNQSkctGi5dhn0wAABpcZXJ5+XXuYlrZFpNRU5re3VwdX6IgWRSY3VkSlF1kpiKg5KwyMSzqp2CZlZgdnZhYXZwVVJUOiUxUXV3PgAAVlaBxejo382sjnRYQ0BYhaWpoJOOlZiKgIR4V0JOZXiEiI6py9S/pJeKemVMSFtobXyMfmJZWkUwMT9UWToVAzw2W53G1dvXw6SBXURCYZa4uqWLg5Cio6GdgFQ9QENGWXKPutvVsZCBg4l8UTVEZ4OSlopzY1hDLiYnMTY2PUg7PFmMtc/c1sKjgmNLS26iwbuaclxjf5WioIBUP0A7NkZnlsvkzqWDdYCThFAwR3mbn5uck3xfSDkrIiUsRHCTW2mDobnJzMGtlYBoV2OMtMKyi1ozLEdvkJl/XVNbXlpgeajX4sObfnOBj3ZEL059mp+hsbege2ZcSDc7RV2NtIqapqiimZWWkIiDc2mCqLeunIBSJRIjTXyQelpVaX+EiJ2+08uukn53golrPTdcfY+VmKi+wKqUhmxZYnB6jZ+2sZyBZkhCW299i4qIm6aWgYB+XzQcHztneVwyK011hpWzxricjYuHfXt3XUJThKKppIt/ncXHsaCNfISTkYeCvaFsQCUDAB9Rdpaqr6mNZlhsgHRXQz1GW1YsAAAkTV92nquMaWl/iXpiTkJFa6PEzcGNXXCpvrGtp5KKk5KFfKiJTiAFAAAAOW+cvL+jbkdLa4J+cmxqb3NbKAAAEikwRWp6YUJIZXRmRS0vQmSLpbSzhU1Mepacq62NcXJ4dXC1nms4DwAAACVYgqGqk2NDTmp3b2hwhqGvmWQ0JCciHig/TT8kJkRbVjwoKTREU11qdWVCNkxmeo6OcFBDQDox4c2ZXCgAAAAeOlFvjoxiQk1nb2NXa5nF39WpfWZSOCwpKiwgCQwsTltMMB8fKjIxNkZLOikuRmJvbF1DIgIAAPHZpWo9Gg4dLjA0VoN/RiJAc4yFfZO60NfRu6OPcE4/NCIXEAwVKkpoZkEbER4uMz9UWEUvJzZRXFtcUCUAAADx1Kd7Vzo0Rk0/OVh6XxAAJXyuu8PT1byjnKGnmnJRSUArIi5ET0hTe4VaIwYOLVB0ko5yVkAzODw/U10+AwAA/+K4mHFKQ1piT0VbazwAAApxs9Hr9diieHKKpppnR0tLP0Bfh5BwZ5Ghcy0AACxuqMvCoYdnPyYaHD5fURkAAA==" aria-label="合成纹理样本 4"></canvas><b>2.80</b><span></span><span></span></div><div data-class="0" data-value="3.41"><canvas width="64" height="64" data-gray="momViXSOvtO2jWhERVZKU3+FYlSBys6kgV9ila6bjYV5eo2ip3xDTZTHsINvhaiTdHmHpMLFqHxtbGN4iYiNnpyhur6xw+PXsJd9YFhbV15xeWpge6qri3FaaavIoYF+gIugpZt5UliEqaaOfYSMgYaRgpTGyKiHf4yOlYt4dX+LsdXXwsfWu5qio4NbSVx1d3BfWnSWmX5lU22/47WFhJiwxrmYfG14layuo5N+bYOrsI+eybifpqyln6GMc2NTaoyknY2etaWHk6mbbFR+qJx8aGt8k56UkpCdyNizhYWu2vDZpo+dus/MtJqFY1mJsKWQnKyUi7S6gmV8g3tnSVJreGhnkK2ihIKao4V3rt/DlIyNiZmko7zV19jDmHF5suDw26ujz/Xtxpl9aktFaXlqXV1gX22irWExT2puamFicnBPVomclo6NmqKQi73mzaujmJaipaPC183GrINhaqDG2tKposvhvYt1fIVzXF1cTTw2PVBuoKtsOkJQW3CEgYRnMDFYZXKKl52knZeipJ+ko5qhpq21vKB5dXVpVFyWx+HJlIihp35fcJy6uJ+Ld1pITmF2jKGVbU0+PFV4iYqVdkg7OT9rmaSiqqyfgmJ0maGdoarL1rV5ST48RU5rr93Yl2BvkI5uYIKuxc/MuZlsWGiDkIyIfG1PIQ85aGyAmJWHZDNFms27nZykoYdsha+8r5uj2OW3j3xlQjpLdLjZtW1Rco+BbHGauLG4x7qkgW95hIV+em1lSgsAFj44eZGhmVcUScL1xYJ1h5KUlKHA2MiamM7gwquro4huZH6ptph2dHx3ZF9/t86xqbOilX5se4SIkpFpWVgkBSxCMHB2gXQ3Bkm+5bN1bHNxiKKcm7SyiH+vy8Cei6bIrYCNlnlmdY2BZldYg8bp0bOolIBeU4Cbn62mc2mIY0RsgGVrSTw2KyZUk52HfHVoa5Kog1dedmdWf6qrfFiI1cWMk5BdWZCrgVVSVGum4+W2kodwSVGSsKKajG14q5+HqLief1IzKzZTcnVVU3J6gKO3m1UYGENSSnCXnIBjiMnClpmad36wplo0S1ZRc6++lXV1cGZ3prOPaFNWeKWhl7jT1ZmHcltJYIN7SD1li7/sz4hDDAAgTmN4eYGOjqC2rJ6opoZ7lX0/OlZQQVZ2eG1qcXqHlqKVZzkzUn6ZiXqPtdqTnKKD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" aria-label="合成纹理样本 2"></canvas><b>3.41</b><span></span><span></span></div></div>
+  <p>把分界值叫作<strong>阈值</strong>。达到它就猜细，低于它就猜粗。这个能作出预测的规则就是一个小模型，阈值是它可以调整的参数。每错一张记 1 分，答对记 0 分，平均扣分叫<strong>损失</strong>，越低越好。</p>
+  <div class="ops" id="limits"><button>1.00</button><button>2.00</button><button>3.00</button></div>
+  <p id="loss" role="status"></p>
+  <div class="ops"><button id="fit">用四张图选阈值</button><button id="retrain">从头再练</button></div>
+  <p id="fit-note" role="status">先试一个阈值，再让电脑比较三个候选值。它能把哪张图改对？</p>
+</div>
+<details><summary>不操作时，跟着一张图手算一次</summary>
+<p>规则是水平对比度达到阈值就猜细，否则猜粗。第三张训练图的数为 2.80，标签为细。阈值从 3 调到 2，这张图就由猜粗改为猜细。四张训练图的错误数从 1 降到 0。测试时固定阈值 2，第一张测试图的数为 1.49，电脑猜粗，实际是细。这张错图会记在表的右上角。</p>
+</details>
+<h3 id="basics-换两张图看看哪里猜错了">换两张图，看看哪里猜错了</h3>
+<p>刚才用来挑分界值的四张图叫<strong>训练集</strong>。现在固定规则，用另外两张从未参与挑选的图做<strong>测试集</strong>。先按规则算出预测，再揭开标签。若看过测试答案又反复改规则，就需要另找新图来公平评价。</p>
+<div class="primer">
+  <p id="test-first"><a href="#limits">先回到四张训练图，点「用四张图选阈值」</a>，固定好规则再来。</p>
+  <div id="exam" hidden>
+    <div class="grains" id="held"><div data-class="0" data-value="1.49"><canvas width="64" height="64" data-gray="iouRmaS0xMGqkH9rUklljZyTjpOXmKG4z9O+opSQgmRGPUxhd6Pj///72L+0trSdipq5vKWZsub/7J9bRUlKQp+amKCvvsO1m4V3Z1JLY4WTkZKYmpeaqb3Fu6aak4RtWFNaYHCb2f/72sC2tLSum4yWq6yZkKfT7dKRW0pNTkm3raSntb2znYd4b2dbWGl9hYSGjI6MjZamtLaqm5CCeHd7d2lpjcPf0a6coaqsppqQkJWRgn2PscGqe1pRVVteuK6lpKqljndsaGdoam53fHhuZ2lvdX2KmaqzqpaDen+To5h3Znynvq6OgY2epqeimY+If3RxfpKYhmxfX2h5hpyYk5WYimtTTlJYZHN+gHpsV0dIU2BvgZSmsaiPenWEo7epgGdzk6SZg3yLoLC4tqmZjoZ+fIOKg3Npa3KCmq58enqDjoZmSD9CSlpvfn5xWkI3QVJfanmMoKqgiXl7jaazpINwepCYkYiLm7DBy8a2qaShmZaYknxnZG57j6zAZWRmdpKbgl1KRktYa3h1YEIsMU1ncW5wf5KbkYB7hZSho5aDfouZmJGRmaSzwMbAt7e+wLmzsJx1V1ZmepSxw1dYW26Tq5lyWFRcaHZ8c1UvGy1Ye4J0Zml6h4R8fYaQlpWMg4eXpKCXlZOQk52kpam2yNLQy8KibUdIYoCgucRSU1doiZ2LZlBUZnmHinxaMiE5aI6WgGNWXnJ/f3p3e4WMiICBk6WonpF8Zl9rfYuUnrDDzs/EoGhCR2iOrsDEU1RWYXR6ZEY6RmB8j5OFaExEXYmssppwTkZbc3lpVllwh4l8cn6XpaGOa0c6TG2Dg3l/lqy0rZNsUlh2mbTBw1VUUlRZVkY2NEFZd42Sh3Ztcomqw8SqeUcwP1tjTDA0W4SRgWtoe5GZjGxJPFBzhXlhXG6Di4eAd3F3iJ6xwcpWUEU7Oj0/QUNIWXaOkoeCiZeksry5n245HilGUTscH0yCnpZ6Y2FvfX5xXldleoF0Yl5ocnJtcoCNkpefrcHSXk84JSIuQU5PTVp7mJyRkJ6opZ6enoxjNR0lQFBCJyVLgaivl3BVUFZfZmtxdnh1cnJ3fYF7cHOFlJiXmaO0xHNbOyQeLURQTUpdhaapmpeioo54eIaGbEgwL0NXVkQ+VoOtwK6BVj86QVRre3ptaXSDkJqinY6GiI2MiIaNlp2QdVM6MDhITUZIY46rqJOJjYZrVFt2iIBmTEJOZm9jWGSFrMO5jmBDODtPboN9aWV6k6a3w7+unJOPiX10d3t8q5R2Xk9NU1FITWqOnI90ZGJeTUFPb4aIe2dcaoSPgW1tgqK8uphvVUtKXX+Yj3RsgqO+09vRvq6pqZ+IdXeAhLenkXtpY2RgWFptf3tkSjs8QUBCVG+Agn52dISfq5uCdn6Ys7mjgm1kY3KVr6WFd4ux1ezr2MS9w8m9nYeOp7iypZSBb2lvdXVzc21bQzIyPUpQV2Rzenp5d3eFoLKtmYWEmbW+rZOEf32Fn7awlYeawen/+N7JxczSw6SUqNLwm5GGd2NbaoSVkHxkUUZIV2dxdHd9goJ/eW9ocIqntKuZkaC5wbGakZGPj5urraGesNDx//zewbW1tquVj67h/3d1d3JdT1+FoZx8Yl1oeoyTkI2PlJiZlINqV1p0l6+yp56ktr6xn5eYlY2MkpmgrsDS5fLqyKGJhYiEenuZy+9YYG90YlBdgZuScmBui6Kono+Lk5+qsaySbVJSaYeeqKihorG9vLGoo5uKenV7jqm7wcjTzah2WFVeYl9hdZavXGNub2JZaYeWhWdfd5mpoYt8fYuesby2m3VcWml7iJKZmZyvxc7IvraokHVlZ32aqqqvvruRWT1CTlJPTVFaYoiCdmZcZYCXlXpdW3WPl4p2bnaGm7C7s5p/cHF4fHyAhomSqsbSy8K/tp+Cbmt7kp6fp7m2iFJCUl5bUkk9MCm9qIVmYHmZo45oTFFqfoF4bm13h560vLCYh4WLjIWAfnx7g5qxubS0vL6wmIN3eoqYoq++tYlcWHB8dGZWQi0g1ryTcnKRrKeEWkNOaXd2cW90f5Grwsi2m4yQl5SNjo+EdXN/j5ieqrrCuqiQeXB7k6y/xraPbm2BioR8c2ZXTca0loGGoLGnh2RTYHiAe3d7hZOowtXTvJ6NkJeXmqesmHlnZ3KFnLC+wbiokXlrdJGyx8e0lX99h4qIi5Wen5uim5GMk6Gpo5F8cHqLkI6Qmaazw9La0LabjZCdqbXCwaV/Zl5mgKG4vbernY9/c3OIpri1pZSPk5aQiZGpx9jZgoSIj5eeoJ2Vi4iSnJ+irsDO0tHNxrmmlYyRpLzJybiaf29mZ3uar7CkmJKQh3RjZ3uMj4mKmq6wnomHnsDW2m50gIyXnp+clZSerLCpqbrT49/NtaKYlZOOj5+2va2SfXd5dm90h5iakYuQl45tRTZBU2BoeZu8v6B8bHePnZ1ZZneFkZmalZGctcbArKGsxNfXw6KHgYuUkouOmJaDbmZwgYV7dHqEiYqQnaaXazcaGis/UGqVvL+cb1JNVVVNTF1xf4mQjIKDncHQwaaVl6e6xb+mjIOKko+FfHdxZl5fboaUkIeDg4eRoKyrmXJEJR4oOElmkre8n3NQPjcsH1lkcX2JkIVzdZS5w7KckY+TnK68uKWRiISDfXNnYGFjZnGLpKqmnpSQmKOkmYh1XkpAQEZTb5Strpp9ZFNGOC1+d3J8kZuMdG+Ho6mdlpaTiYSSr8K2mHxvcHd3b2t0fXt+lbLCxb6sm5aVinlvcHNwZ2BhbYSYmIp6dHV1b2ZfnodzfZmllHhue46Uk5qimoNweJ2+uZd0YWR1h42Qm6OblaS/09zVu5+PhnptZ21+h4B4fY6hoIRgTllzhoqIh6iKcHmWoI1xZGx+jZqpsaKAZGqSt7eZd2NjeJq0wcrLvrO4yNrk2byfjoeDf3Zzf4uHg5GsvrKGVT5MaX6Ij5epiWlofYRyWEtUboulubylfWBmjbKymHtpZXehzOj19Onb0M3T1822opWRlJKBbm97f4WdvtLIoXVgZG5xepClsZBoVVdZSzcwP1+DobSzmXNbY4Sio453Z2Bulsv1/////+TKv765r6SblZGFaU5MXnKFoMDV072kmJOFcXOTs7mZbk09Ny8lJjxbdYeTkXxkW2R4iop8a2BcZYW14v/////bsJydpKahmY59XzskKkdogZiuvsC4tby6oX5zja6qknBSPjczLjNKYWlnZ2RfYm54e3lzaWBdYGqAoMHa6/DdsoZ0fpOenpmNckgkGChJaHh/ho+Skp61w7GKcXuShXlqXVNRTkVHWmxqWUxJVXKSno93ZVpWXGl5ipyorLC1rZBtXmuElp+jm3xSNzdMZnZzZV5hZmp4k6qmhmdibllcYWVpb2xcVWd8fGhTTF6HsLyjfGBTUFlsgJKenJCKlaCXfGVjcIOWp6aMa11ofIuMfGNRUVphZW9+gnFYTVAzQ1ptfoyHbmBwi5ODa2BvlbrCp39hUkxSY3eJl5WHg5i1u6B5W1NhfZeejHZzhJehn5F6ZWJudW1eWV5gV0xJFy9QcI6jnXtkbomWjnxzf5y0s5h0W0xCQ1Fjd4yVkJKsztrAi1Y9RmJ7hHpvcoWZqK2omYeAh46CZE9WZ2xkXQohQ2mQqqN+X2B1hYeCgYqdqJx9Xko9MS88Um2KnJ+lvNvn06BmRkpda25sbXSEm6+6u7GgkpKXkHZhaYCIgnwTJD9ih6Cce1pTY3eDio6Rl5eFZ0w8MCYmNE1tjZ+ip7rV5t+6im9tcm9tdICIkaO2wcK3pJONkZGDd4CSmZeXN0NXb4aXln9iV2J5i5WXkouEdV5LPTMvNUdfe5KblZSivdfezK6dlot8eomZnZ2msrm1ppOFhIqOioSJlp+kqGh1hY+SkY1/amBqf46TkIZ5b2dfVk1HSVZthJimpJOGjqbBzsm8tauVf32PoKKeoKWlmoh6d36IkI+Jh5CfrLSRorCrloFzaWBebH6DfHNpX1lZXmFjZGt7kqi4wb2olZWls7avq6ykjHFsfJCZmJiZk4NybG95hY6Ng32GnLK/obO/sYxkSUBFVGl1bVtNRkNFTVtqeISOmqm2w83Qx7u3urWjj4aMjXtgVF51iI+QkYp4amhscHd+f3VsdpKwwpaotaiATSYbKkZgZVI6LSwyPEpacIibpqqqqrLA0Nrd29K/n3xqb3pxV0VIYHmFh4d+a19gYV5haW1nX2V+nK5/lKilgEgZCho5TkoyHRokNUZVY3WLnKKflIyQobnT5ObaxaaAZml4dFtEQlhyfHlxYVBKTUtGTV5qaF1ZZnqFbYakqoZKGQgVLj0yGQoSK0hgb3d8gomJgHJpbX2Wtc7Wz8GtjnNygIBsV1NhcXJkUT0zOkI8N0Zid3hqW1lcXWF9n6R+QhQHEig2LRQHFjhdeIeKhYB+e29cUFJec5Ctvr63rZh9dYGKhn13d3VoVT8uMURPRj5Oa4GHfm5hVk5YcY2MZS8LBBEpPTolGShLa3+Jjo2JiIZ3XklBQ09pjaiuqKCPdmhyhpWbloh3Z1lOSFJmbV5RWGd0gIaCdGJUTWBxbEwkDAscNUlMQT1NZnR3e4WOkJCPg2tTPy4rRHKVmo6Cd2VZYnqQnJiIdWpscniBioRtWlNQUmB2gnljUTdGU08+KiAmOEpUWFlidYJ9b258i46JhoJ3aU8qGDFliYVuYmJfWmFzgoqHe21ncYWVnZyJa1JEOTM/WW1qUTkcKDM4Oz9DTFhcWVhid46WiXZygJCOgXp9gX5kOCI6aoV4XVRibW1ucnV4d3BiWFxwhpKRfmBIPDYwNkpfXkMmFRgeKkFaaGxqYVVSYHmSnpuPiY+amIh/hYyIb0s5S2+Dd2BbbX+DfHNucHNuXUY6RFlqcmtWRURJSEpVZWVMMC0lIS1LbXx3aFpRU2BzhpikpJiTnaSclJaWinRcTlRoenxwaXKAhHtvbXZ+eGA+JiQzR1ldVU9YZWpqb3p7aFFOQjY4UG14bl9ZXGRscXaGmp6NgpSvtq6lmox+cmZdYnWGhXlxcW5lYGd7i4huSi4kLkRaZmVlcH6GiYuQjn1rZlxLQk5kbWhlbnyFg3hweYuOenOSwNLCqJSKiYqDdXF+kpaFb19QQ0FRbomSg2hNPkNac4KDgYaQn6akm415anZwXk9Xa3h9h5mkoJKBdXqJi319o9blx5uAfIiXnpyXlpiRe2JNNyUjNFR2j5WHbFZYb4uanJeVobjEtph6YlOFgnJkcYygrLrFvaSLfXmDk5ePlLjg4bR9YWV8mLPHybWWdVhDNiYYGSg/XoCZmX1fX3eQnqCcnrLS38SVak09jY2AdomsxdPf38WafHR6i52inKLA29CbYUhTcpe/5O3Mkls3KCQdFxwoNk5zl56BYF52jJeamaC84u/OlmVGNQ==" aria-label="合成纹理样本 1"></canvas><b>1.49</b><span></span><span></span></div><div data-class="1" data-value="0.66"><canvas width="64" height="64" data-gray="dnx7cGZsd3VhTEpcdYiYqbSzqaOln4RgUFRaWl5obWtqcoKOkIyNm7LH0c/AqJKHhIWRqLmymoZ9d3Jydn1/fHJ6fnp2e4N+a1lXaIOYpa6xrKOeoJyGZ1ldZWludHNraHGCkJWVlqGzwcXBtaKRiYeIlKu7t6GLfnh4fIGEhYNye4WJiImKhHhsanmUrbe1raObl5eUhG9kaHF5fn94bmpygI6Xm56ns7m0q6OblZSVlZururmoj3x2fISHiImJe4OOlZSOiIOBgIGMpsHJv6+hl5KRjYN2b3F4gIWGgXl1d3yEjZaep7GxppqXmqCoqqajqLG0qZB5cnuDgoGFiYWMlJmWjYSCiJGXorjQ1sq4qZ6Zl5SOhoB8fYSMkpKOh4B5dXmFk6GqqqCWl6GstbexqKWoraeSeXJ6f3l1fISGio2Oi4eFiZOeqLPC0NLIvLKsqqyrpp+Ui4aLlqKopJeHdmlnc4aXoaGalZqnsba1saynpamomIF3enlwbHN8fX16d3h/ipWepa65wcK8sqyssbjBxb+yoZSNjpmrtrGfinZmXmd6i5SUkI+Xpa6uq62xrqioqqGPg352amVsdHJwa2hteoyZnqKrt7qypJeRlqS4ytLLuqeZj4uTpbKwoIx6amBib36Egn+Bi5qjoaCotbatpqinnZKIeGdgZW1sbGpqbniDjI+Uoa6zqpiGen2RsMnUzr6vo5WJiZSgoZeLf3RpZm55fXp1dn+Mk5OWpLS4raGeoaCaj3tlWl1jcHJ0dXRxcHJ4g5Kiq6eYhHJxiK7L1M/FvrWijH+Bh4mHhIF9eXh+iIqCeXV5gYeLkp6qrKOWj5KWlox4Y1ZUV3x9fnx0ZFhYZHeJmaSlnIl1coqxzdTOysrErpB7dHV2d3uAiJCYn6OglYd8en2DipKZnJuVi4OCh4qEdWVYUlGFhIF4aFNER1pyiJehpJyMeXWKrcXJwsDGxK+RfXZ1c3J2gZOouL26saWWh359g42UlpSSj4mAe36CgXpvY1lSg4J6aVVBOEFZdIuaoZ+Wh3lzgp6wsaqrtLaljoGBg393d4SctcTFvrewpJKCfIOOlZSQj5CNhX9/hYiGfnFhVXh2bFhENzdGXniNmp2Win92cnyQnZ2YnaqtnoyGjJGLfXmHnq+1sa6vsamUgHiCj5OOiIeKjImGiZCWlo59aFdtaFxLPjo/TWF3iZSTiH15eHd9i5aXl6CusaKQi4+Ti317i5yhm5WYo6umkn13gY6MgXd2fICBg42apKWciXJhZV1OQj5ARU5bbX+Lin52eX5/gouUl5qjr7GlloyLioN5fpCalImHkJ+oo5F/eoKJg3NnZmtubnSGnayvp5aBcWFWRj0/Rk1RWWh7iYd7dHuDg4GFjI6NkJmgnpSGfnt2dICTmI6HjJqmqqOThH6AgntuZWFgXFlgeJarsKqdjX9hV0hARVNfZmt1hI6IeXN7hIF5eHx8dnN5iJGKeGplY2h6kZiRj5ehpqaekYN7e3x6c2xlXVNNVGyKnaOim4+EZFxPSVBjd4OIjJGQhHRveoN+cmxtbGVfZXeFfmhUTExYc5Kfm5aYmZeUkIZ7dXV6fXpyaGBZVFhofImQlZSKfmNdVFFZbIKQlpSPh3tvbnqFgHJoZWVhXWJyfnZeRzw9T3KYqKCUjYiFhIJ8dXJ0en98dG9tbGlnbHJ4go2Qh3tgXFhaYm99iY6Lgnt1cXR+h4R3a2ZmaGhue4R7ZE5AP1B0l6SZioF/gIB9enh4eX1+e3l8gYN+dnBtb3qLk42BYV9hZ21wdX6DgXp2eYCFiYyIfXJucnl9g46WjnpkVFBcdY6Vi4B+goWDfnt9gIF/e3p/iY+Mg3ZsZWVyh5aXkWNlbHNzbm93fn97eoWUm5mTiX12eYWPk5egpqCOfG9qb3uGiIF+gYiJg3x6foSFgHh3f4qLg3ZoXldYZoCWoKJiaXN4cmlqdH2AfHyLoKqkl4h5dICTn6Kjp6qjlomCgIKFhoSAfoOIhn94eH2DhH11cnqCgXdqXFJLTV98mKqyYWt3eGxiZXF9gHt6h5ymoZOCcm59k6KnpqWhm5GKiYyOjYqGgYCEhn92c3V4enl1b293gIN/cl9ORUhegKC3xGVweXZmWl5sd3p0cXuMl5WJemtodYqcpaSbko2JhoiPlJKMhoKChoZ8cG1wb2tpam1zfouVlYZqUURIXoKlwtNud3xzYVRWYWlpZGRvgpCRhnRlYm2AlaGdjYB9fn2AipGQiYOBhYyNgXFrbGliYmt5hpGdp6iVc1ZJTWGAosLWdXt8c2JWU1ZWVFRdb4eZm453Yl1ne5GeloFycHFwdH+Ji4aCg4mTl4x6bmtpZm6Bl6Soqq6rlXJYUVlqgJu3yXN2dnFoYFpUTUxVZ4CXp6iZfmZeaX6Tm494aWltbnF8h4yKh4mPl5uTgHFra3KFn7a+uK6poIlrWFhldYWWqLRxbmxsbm5pYFlbaX+VpaypnIZybXeIl5iKdWpveoCFjZSWko6NjZCRiXhrZ2x7lK6+wbennJB6YFNZanqFj5idgXVqaHB4e3l2eYWWpKmlnJKJg4WNlZiTh3l1gJKfpaemoJiRioN+e3NnX2JtgJSip6aglYuBbFRKVWl6gYSJjKCMdWlseIWNkJGXoamom4qAgo6boJ6Xj4iEhpOmtbq2raKZkoh7cGljXFphbnuEg358fHx7dWJKQlFrfYGAhYy0n4FrZW+BjpOSk5mgnox0Z3GLo6ulmZCMjZKcqrW3r6KYlJONgHFoZmVjZGlubWVcWl9nb3BgSURYdYiLipKfqZh9ZVtidIOHgXx/h4ZzWEpYepytq6GVjo2Rl52hn5aKhIeQk4t+dnh7dWlhX1xXUk9RWmZsYlJRZ4OUlpajs4d+bl1VW2x6eW1hYGptXEAzQmePqK6nmYuGiI2OjId+c251g5CSjIiOkoZwXVhaXVxWUVVgaGRcX3OLmZqYorFmZ2RdWFxqdXBgUU5YX1E6Lz5iiqWspJSFfoGIi4iAdWhgYnCBj5SXnZ+QdV9aYmxtY1paYWdlX2FziJWTi4qPVl5mZmBfZ25oWUxKU1pTRkNTdJapppiJfnuBi5KRiHdlWFVeb4KRmp6bjXZlZXF6d2xkZGhoY1tban2IgnRpZlNhb3FpYF9gXFNMTFJZW11ldo+lqp2Je3Z5go+Zm5F6YlJNUl5vgYyOiX5xa3KAg3txbW9vamJbXmp4e3FhVlJWZ3l8cWNZVlRRT09VYGt2g5Gdo56Ne3JxdX+Nm6GVe2FRS0xRXWx3eXVwa2x4g4R7dXV2c2xnanWBhX1tX1tdX3KFh3ppXVtdXlpWW2p6h5GXl5CGe3NxcXR7ip6nnH9kVlFOT1ZibHBxbmpqcHZ4d3p9e3ZydYOVn5uMfHR2e3OGlpOAbWVqdHZsX15sfIaNkYx9cW90eXt7f42ksKSGa2BeXFxgaXJ5fXt0a2VjZW16goF+f4eXp6ylmpKPkZOMm6SZf2pmdYeLe2RbY296hY2Ke29zgYuMiYiVqrWoinFpa29ydXqCio+NhHRjVlVhdIKFh4yTnKGgm5qcnJmWoainlXdgYHWNk4FnV1hjcYKSlIh/hZSdnJOQm620pYt1b3R8gYSIjpWYlY1+allSWmt6gYeNkpSRi4iOlpiTjq+soYprVlhviZOGbVlWYXSKnKKclpmhpJ2SkJ2srZ2HdnJ2fYKGi5GWlZCJgXRlXF1mb3R5f4WIhX15f4mPkI+1q5mBZlNVa4WTjXtoYm6EmqitrKimpJ6RhIOSoJ+PfXN0eX1/gomRk46Hg4N+cmlobGtnZ2pxd3h0bnB7iJOZtaiUgGxdXG2CkJOLfnqGm6qvsLGwqqKWhnZxfImJfW9qc4CGhIKHkJONhYSIhnpxdHhwYllXWl5jZF5da4GSm66gjX90a2lxfIWMjouMmKitqKWpq6iglIV0aWlydW1gXW2EkIuDhIyRjomKjYh7c3uBdmFQSklMUVJKSFp1h4yej392c3FxdHNxdHt/hpGcm5KQmaGinJOJfG5maWxjVFBifo2Ifn2FjI2KiouFeHWBiHpgTklMUVROPjlLZHFwi31uaGpwdndrXVpgZ213gIB7foyZm5SNiYV7cnFvY1FJVm59e3Z2fIKDgH5/enJ1hIp5XU1PXWhpWUE2QlRaVX5yZWFlcHx8a1RLUFVYYGlsbniKlpOHf4GFhYOAeWpZTU9caGtsbnFzc25sb29tdISGcVZKVGp9fmpOP0NMTUl7cWVhZXGAhHNaS0pKS1JbYmp7j5mQe29zfYWIh31wYlVNT1RZXWFjZGNeX2dsb3mEfmdPSFRrgoh4Xk1KTVFTgHVpZGVufYZ/alVHQEBIU11rgJWfk3loaHF6gIB5cWhaTEVGSEpOU1lcW19qdH2Ii3xkU09VZXmEfWlYUVRfaYp9b2hlaHKBh31nUEJCS1ZhcISXn5V+amRob3Z5dnNrXEtCQUA9PERTX2FlcX+OmZaBa2JgXmFseHhqXFdca3iWiHhtZWBldYeLfGZXV19mbnmGkZWMemhgY2x3fn98cV9OSUpHPTY/VmhrbXiJmqOdiXhzc25oaW9vZlxaYW55mY19b2NYVmN5iYd7c3V5ent/hYeCd2pfXGRzg46PiHpnWlldWEtBTGZ6e3mCk6GnoZOFgIB9d3FuamNdXWRscoqDdmdaTUZNYneDhoiNjIZ/foB8cmVbVlppfpCal42BdG1ucGpcU196jYuFiZeipqSdkomGhYF5b2dhX2JobG5nZmBWS0A3OkxkeYiUmZOEd3N2c2hcVFNbbYKQlI+HgX5+fXlxY1tmfpCOhoaOl5yhopuOhIB9d21jXV5kam1uQUZHQj02LzFDXneLmJqOempmaWliWVNTXG19g4J+eXh+g4F5bmFZX3F/gHl1eICKlJqWiHdubnBsY1taX2VqbDM2NjM0NTM3SmZ/jpeUhXBhXl9fW1ZTV2Jxe3t4c21rcXt9d21hWVpiaWtnYWJreYOHg3ZkWl9qbWddWFhaW1tAOzIuMjk9QlNtgo+Tjn9rX1xZVVJSV2NygYeFfnZqYGJvenpyaWNhYF9fW1RXZXR5dm9lV09XZGpnXldTTkdAWEw8NDhBR0pSZHeHjox/bmRgWlRSVWFzh5Walo1/bV1canl9eHNxbmllYVpVXG97eG1kXlVPUltfXlpYVUs8MG5gT0dKUlROSlFieIiMhXlvaWNdXGBsfpCbn5yViHVkYGx6fXl2d3d3dXBnY21/hntrYV1XUE1OUFFUW11SPzF+c2ZiZ21nVkZEU2uBjY6Hf3hvaGVnb3uIj5CPj4l8cGtxen56dnV7h5CNg36Fj4x8aV5aVU1GQkFET2BnW0U1hn92dn6Dd11FP01mfo6VkoyEeW1oZ2tzfIB/gISFgHhydHp+e3VyfJSnqJ2Vl5iOe2hcVlFJQTo3O0xkbmBGMw==" aria-label="合成纹理样本 107"></canvas><b>0.66</b><span></span><span></span></div></div>
+    <p id="question"></p>
+    <div class="ops" id="classify"><button>猜细</button><button>猜粗</button></div>
+    <p id="verdict" role="status"></p>
+    <div id="tally" hidden>
+      <p>把第 1 张测试图放进表格。先选真实类别所在的行，再找预测所在的列，点两者交叉处的 0。</p>
+      <div id="confusion"><span>真实 ↓</span><b>预测细</b><b>预测粗</b><b>真细</b><button aria-label="真细，预测细">0</button><button aria-label="真细，预测粗">0</button><b>真粗</b><button aria-label="真粗，预测细">0</button><button aria-label="真粗，预测粗">0</button></div>
+      <p id="tally-note" role="status"></p>
+    </div>
+  </div>
+</div>
+<p><strong>一张错图怎样变成表里的一个数？</strong> 这张按真实类别分行、按预测类别分列的表叫<strong>混淆矩阵</strong>。每张图只记一次，左上和右下是答对的图。第 00 章把题量扩大到 200 张，用 150 张训练、50 张测试。用默认设置运行时，两套模型在同一批测试图上分别答对 23 张和 40 张，准确率分别为 23 ÷ 50 = 46% 和 40 ÷ 50 = 80%。这里只演示一个特征的分界规则，第 00 章会换用支持向量机（SVM），让它综合多个特征。</p>
+<p><strong>换成视频能随便分图吗？</strong> 同一患者的相邻帧可能几乎一样。分到两边，模型就有机会靠记住熟悉的外观得分，这叫数据泄漏。若要考查对新患者的表现，应先按患者分组，再整组划分。</p>
+<div class="pathway">
+  <a href="#ch00">开始第 00 章 · 读第一张成绩单 →</a>
+  <p>想写第一份报告，按 <a href="#ch00">00 运行</a> → <a href="#ch01">01 查标注</a> → <a href="#ch02">02 比纹理</a> → <a href="#ch07">07 查改判</a> 学。想继续研究暗区，完成基础安装后选 <a href="#ch03">03 切面分类</a>、<a href="#ch04">04 分割</a>，或走 <a href="#ch05">05 画框</a> → <a href="#ch06">06 视频检测</a>。</p>
+</div>
+<details id="basics-回声为什么有明暗颗粒和阴影"><summary>回声为什么有明暗、颗粒和阴影？</summary>
 <ul>
 <li><strong>边界。</strong> 声波遇到声阻抗（介质对声波传播的一种特性）不同的两种组织，会有一部分反射。入射方向也会影响有多少回声能返回探头。转动探头，同一条边界的亮度可能改变。</li>
 <li><strong>散斑。</strong> 很多细小结构散射的声波相互叠加，有些地方增强，有些地方抵消，形成颗粒状的明暗起伏。一个亮点可能来自多个散射体。公开版读图题用合成图练习计算，真实超声中的散斑还受成像条件影响。</li>
@@ -531,7 +744,6 @@ details pre { margin: 0; border-radius: 0 0 4px 4px; }
 <li><strong>检测</strong>问目标大致在哪里。输出可以是一个或多个矩形框。</li>
 <li><strong>分割</strong>问哪些像素属于目标。输出是一张预测掩膜，可以与参考掩膜逐格比较。</li>
 </ul>
-<p>假设参考标了 4 格，模型也画了 4 格，只有 3 格重合。模型漏了 1 格，又多画了 1 格。Dice（重叠系数）是 2 × 3 ÷ (4 + 4) = 0.75，IoU（交并比）是 3 ÷ (4 + 4 − 3) = 0.60。两者都在衡量区域重合程度。模型画得准不准，与判断疾病是什么，属于不同的问题。</p>
 </details><details id="basics-原理来源与延伸阅读"><summary>原理来源与延伸阅读</summary>
 <ul>
 <li><a href="https://ucb-bioe.github.io/textbook/chapters/01_measuring/04_sound_ultrasound.html">加州大学伯克利分校生物工程教材 · 声波与超声</a>介绍往返时间、声速与深度的关系。</li>
@@ -558,7 +770,7 @@ details pre { margin: 0; border-radius: 0 0 4px 4px; }
 <section class="guide" id="own"><h2>真实影像练习</h2><p>完整教学包内的 <code>data</code> 目录提供原始影像与标注。先按各章说明装好依赖，再选择对应练习。没有 data 文件夹时，请直接做各章的「零基础实验」。</p><p><a href="#ch00-真实影像练习">打开图集</a> · <a href="#ch01-真实影像练习">核对原图</a> · <a href="#ch02-真实影像练习">提取纹理</a> · <a href="#ch03-真实影像练习">比较切面</a> · <a href="#ch04-真实影像练习">检查轮廓</a> · <a href="#ch05-真实影像练习">核对框</a> · <a href="#ch06-真实影像练习">测视频</a> · <a href="#ch07-真实影像练习">做报告</a></p><p>已有自己的数据？根据手里的标注格式选一项。</p><ul><li>一张灰度图和一张二值掩膜：先<a href="#ch01">叠图检查</a>。</li><li>标了横切或纵切的一批图片：查看<a href="#ch03">分类清单和患者分组规则</a>。</li><li>图像搭配二值掩膜或 Labelme 多边形：查看<a href="#ch04">分割清单与标签设置</a>。</li><li>图片与逐图的框坐标 TXT：查看<a href="#ch05">坐标约定和预览命令</a>。</li><li>一段能解码的视频：查看<a href="#ch06">自有视频入口</a>，先处理前几十帧。</li></ul>
 <p>原创代码按<a href="https://github.com/Hitxiaowu/med-ultrasound-lab/blob/main/LICENSE">代码许可</a>使用。用于收费产品或服务时，须在用户可查阅的页面或随附文档中单独标明出处。</p>
 <p>原创讲义和示意图采用 <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>。署名后可以非商业使用、改编和分享。商业使用须另获权利人授权。第三方材料按原授权使用。</p></section><section class="chapter" id="ch00"><h2>00 · 在 CPU 上跑出第一张图</h2>
-<p>第一次接触超声？先看<a href="#basics">医学影像基础</a>，弄懂亮点的位置、灰度和纹理，再来跑代码。已经有 Python 的 Windows 用户可以直接走下面的快捷路线。</p>
+<p>先导课 C 的两张考题变成了 50 张。先认出一张「真细、猜粗」的图应该记在哪一格，再去看程序的成绩单。 <a href="#basics-c--电脑怎样从例子中学习">回看先导练习</a></p>
 <p><strong>先准备</strong>　一台 Windows 电脑，首次安装依赖时能联网。把压缩包解压到较短的可写目录，例如 <code>C:\course</code>。不要在压缩包预览窗口里运行命令。</p>
 <p><strong>完成标志</strong>　终端出现 150 个训练样本和 50 个测试样本，打开结果图能看到两张混淆矩阵。所用样本由脚本现场生成。</p>
 <p><a href="#ch00-零基础实验">零基础实验</a> · <a href="#ch00-真实影像练习">真实影像练习</a> · <a href="#ch00-科研进阶">科研进阶</a></p>
@@ -619,7 +831,9 @@ python --version
 <pre><code class="language-powershell">&amp; .\.venv\Scripts\python.exe lessons/01_texture_svm/demo.py
 Invoke-Item outputs/texture_svm.png
 </code></pre>
-<p><strong>打开图后先看这里。</strong> 左侧四幅图是测试集的合成纹理。右侧两张表叫混淆矩阵，行表示真实类别，列表示模型的判断。每张表四个格子的数值加起来应为 50，每张测试图贡献一次预测。用默认参数运行时，本项目验收环境得到 46% 和 80%。从第二张矩阵里找到一个误判的格子，把它的行名和列名记下来，第 02 章会用到。</p>
+<p><strong>打开图后先看这里。</strong> 左侧四幅图是测试集的合成纹理。右侧两张表叫混淆矩阵，行表示真实类别，列表示模型的判断。每张表四个格子的数值加起来应为 50，每张测试图贡献一次预测。用默认参数运行时，本项目验收环境得到 46% 和 80%。先找第二张表右上角的数字。它记录的是哪种错误？</p>
+<details><summary>核对一张错图的去向，再算两次准确率</summary><p>沿着行找 Actual（真实类别）里的 Fine（细），沿着列找 Predicted（预测类别）里的 Coarse（粗），交叉处的 4 说明有 4 张细颗粒被猜成粗颗粒。第一张表答对 12 + 11 = 23 张，第二张答对 21 + 19 = 40 张。分别除以 50 得到 46% 和 80%。再读左下角的数，判断另一种误判减少了几张。</p></details>
+<p>想继续基础路线，去<a href="#ch01">第 01 章核对暗区标注</a>。已经熟悉掩膜，可以<a href="#ch02-怎么读结果">直接比较两套特征</a>。</p>
 <p>如果找不到依赖文件，回到第一步定位项目根目录。如果提示找不到模块，运行下方命令核对解释器，再用上方同一路径安装依赖。</p>
 <pre><code class="language-powershell">&amp; .\.venv\Scripts\python.exe -c "import sys; print(sys.executable)"
 </code></pre>
@@ -693,6 +907,7 @@ Invoke-Item outputs/real/look/gallery.png
 <p><strong>想一想。</strong> 两次实验的测试图各有 50 张，能说明它们用了相同的图吗？</p>
 <details><summary>展开核对思路</summary><p>数量相同只说明考题数相同。还要核对样本编号与划分规则。第 07 章的预测表给每张图记录了编号和折号，可以逐行核对。</p></details>
 <p>下一步进入 <a href="#ch01">01 · 检查图像与标注</a>。想先完成一份小作品，可以学完 <a href="#ch02">02 · 纹理分类</a> 后直接进入 <a href="#ch07">07 · 对照实验与报告</a>。</p><p class="back"><a href="#top">返回手册目录 ↑</a></p></section><section class="chapter" id="ch01"><h2>01 · 将标注叠到原图上</h2>
+<p>回到先导课 B 的同一幅暗椭圆。原图里的 40 是亮度，掩膜里的 1 表示属于目标。两张图的行列必须一一对应。 <a href="#basics-b--图上的一个点在电脑里是什么">回看先导练习</a></p>
 <p><strong>先准备</strong>　完成<a href="#ch00">第 00 章</a>的基础安装。在项目根目录打开 PowerShell。</p>
 <p><strong>完成标志</strong>　打开 <code>outputs/roi.png</code>，能说明金色轮廓圈住了哪些像素，并复算前景占比。</p>
 <p><a href="#ch01-零基础实验">零基础实验</a> · <a href="#ch01-真实影像练习">真实影像练习</a> · <a href="#ch01-科研进阶">科研进阶</a></p>
@@ -823,6 +1038,7 @@ def main():
 if __name__ == "__main__":
     main()
 </pre></details><p class="back"><a href="#top">返回手册目录 ↑</a></p></section><section class="chapter" id="ch02"><h2>02 · 从灰度统计到纹理分类</h2>
+<p>先导课 C 只看左右邻居的明暗变化。现在给两套模型相同的考题，比较加入纹理后哪种误判减少得更多。 <a href="#basics-c--电脑怎样从例子中学习">回看先导练习</a></p>
 <p><strong>先准备</strong>　完成<a href="#ch00">第 00 章</a>。如果已经生成 <code>texture_svm.png</code>，可直接看图。</p>
 <p><strong>完成标志</strong>　复算两组准确率，指出减少最多的一类误判，并用四个像素解释原因。</p>
 <p><a href="#ch02-零基础实验">零基础实验</a> · <a href="#ch02-真实影像练习">真实影像练习</a> · <a href="#ch02-科研进阶">科研进阶</a></p>
@@ -929,6 +1145,7 @@ Invoke-Item outputs/texture_seed7.png
 <p>如果看到 S0、S1 文件名，你打开的是完整包读图题。请用上方真实影像练习里的特征表核对。合成题的编号是 198 和 18。</p>
 <p>如果没有弹出绘图窗口，直接打开 outputs 中的 PNG。如果相同代码得到了不同分数，先核对 seed 和训练、测试样本数，再记录 Python 与依赖版本。可以进一步固定同一份数据，单独改变训练集划分，观察误判数量对划分的敏感程度。</p>
 <p>想完成第一份作品，直接进入<a href="#ch07">第 07 章</a>。想学如何让模型自己提取特征，进入<a href="#ch03">第 03 章</a>。</p><p class="back"><a href="#top">返回手册目录 ↑</a></p></section><section class="chapter" id="ch03"><h2>03 · 用 CNN 学习超声切面分类流程</h2>
+<p>先回想圆柱换个切面会发生什么。这里换成一组合成形状，卷积神经网络（CNN）从图中学习区别。同组的近似图要放在同一侧，避免提前见过考题。 <a href="#basics-同一根管子为什么有时像圆有时像两条线">回看先导练习</a></p>
 <p><strong>先准备</strong>　先完成<a href="#ch00">基础安装</a>。本章第一行安装 CPU 版 PyTorch，已装好可跳过该行。</p>
 <p><strong>完成标志</strong>　用 <code>predictions.csv</code> 重算测试集答对的张数，找出一张误判并说出真实标签与预测标签。</p>
 <p><a href="#ch03-零基础实验">零基础实验</a> · <a href="#ch03-真实影像练习">真实影像练习</a> · <a href="#ch03-科研进阶">科研进阶</a></p>
@@ -1038,6 +1255,7 @@ images/c02.png,longi,P003,test
 </tbody>
 </table></div>
 <p>下一步进入 <a href="#ch04">04 · U-Net 分割</a>，从判断整张图的类别进阶到逐像素预测。</p><p class="back"><a href="#top">返回手册目录 ↑</a></p></section><section class="chapter" id="ch04"><h2>04 · 用 U-Net 给灰度图逐像素标注</h2>
+<p>还记得补了漏格却没满分吗？这次换一批合成图，预测由真正训练的分割网络 U-Net 给出。先在叠图上找蓝色漏画和橙色多画，再读分数。 <a href="#basics-找错--电脑把暗区画偏了">回看先导练习</a></p>
 <p><strong>先准备</strong>　完成<a href="#ch00">基础安装</a>，再执行<a href="#ch03-零基础实验">第 03 章</a>的 PyTorch 安装行。学过第 01 章的掩膜就能跟上。</p>
 <p><strong>完成标志</strong>　在 <code>metrics.csv</code> 中找到最低 Dice 的一行，回到 <code>review.png</code> 指出漏画和多画的位置。</p>
 <p><a href="#ch04-零基础实验">零基础实验</a> · <a href="#ch04-真实影像练习">真实影像练习</a> · <a href="#ch04-科研进阶">科研进阶</a></p>
@@ -1379,6 +1597,7 @@ def main():
 if __name__ == "__main__":
     main()
 </pre></details><p class="back"><a href="#top">返回手册目录 ↑</a></p></section><section class="chapter" id="ch05"><h2>05 · 从分割轮廓到目标框</h2>
+<p>试着给暗椭圆画一个刚好包住它的矩形。四角会含有背景，矩形仍可能正确。这里比的是框的位置，不能沿用逐像素的对错标准。 <a href="#basics-b--图上的一个点在电脑里是什么">回看先导练习</a></p>
 <p><strong>先准备</strong>　完成<a href="#ch00">第 00 章</a>的基础安装。在项目根目录打开 PowerShell。无需安装 PyTorch。</p>
 <p><strong>完成标志</strong>　对照 <code>counts.csv</code> 和 <code>boxes.csv</code>，解释为什么同一处定位偏差会同时增加误检和漏检。</p>
 <p><a href="#ch05-零基础实验">零基础实验</a> · <a href="#ch05-真实影像练习">真实影像练习</a> · <a href="#ch05-科研进阶">科研进阶</a></p>
@@ -1478,6 +1697,7 @@ Invoke-Item outputs/real/detection/reference.png
 </tbody>
 </table></div>
 <p>下一步进入 <a href="#ch06">06 · 视频处理与耗时分析</a>，复用本章检测器，比较整段视频的速度与逐帧检测质量。</p><p class="back"><a href="#top">返回手册目录 ↑</a></p></section><section class="chapter" id="ch06"><h2>06 · 让检测器处理视频，量一量时间花在哪里</h2>
+<p>视频由连续的单张图组成，每张叫一帧。想象探头移动时，目标可能只在几帧中出现。这里用合成视频检验缩小画面后是否更快、是否漏掉目标。 <a href="#basics-同一根管子为什么有时像圆有时像两条线">回看先导练习</a></p>
 <p><strong>先准备</strong>　完成<a href="#ch00">基础安装</a>，读过<a href="#ch05">第 05 章的匹配规则</a>更容易看懂结果。下面第一行安装 OpenCV。</p>
 <p><strong>完成标志</strong>　核对两种方案各处理了多少帧，用 <code>runs.csv</code> 算出整段加速倍数，同时报告漏检数。</p>
 <p><a href="#ch06-零基础实验">零基础实验</a> · <a href="#ch06-真实影像练习">真实影像练习</a> · <a href="#ch06-科研进阶">科研进阶</a></p>
@@ -1645,6 +1865,7 @@ Invoke-Item outputs/video_repeat4/comparison.png
 </table></div>
 <p>现在进入 <a href="#ch07">07 · 结课项目</a>，用同一批图做两次预测，追踪误判的变化，完成自己的实验报告。也可以<a href="#top">返回项目首页</a>。</p><p class="back"><a href="#top">返回手册目录 ↑</a></p></section><section class="chapter" id="ch07"><h2>07 · 结课项目：加入纹理后，哪些图改判了？</h2>
 <p>想象一下，你向同学展示了一个分数更高的模型。他指着一张图问，“那它在这张图上也更准吗？”今天的任务是用两份逐图预测回答他。</p>
+<p>先导课 C 把每张图记进一个格子。现在反过来，从总分回到逐图记录，找出一张加了纹理反而由对变错的图。 <a href="#basics-c--电脑怎样从例子中学习">回看先导练习</a></p>
 <p><strong>先准备</strong>　本章只需 <a href="#ch00">00 的基础环境</a> 与 <a href="#ch02">02 的纹理知识</a>。你会交出一份能离线打开的网页报告、一份逐图预测表，以及自己写下的三句话。先预测一下，增加特征后，原本分对的图会不会被分错？</p>
 <p><strong>完成标志</strong>　从预测表复算净多答对的张数，指出一例由对变错的样本，并写出结论适用范围。</p>
 <p><a href="#ch07-零基础实验">零基础实验</a> · <a href="#ch07-真实影像练习">真实影像练习</a> · <a href="#ch07-科研进阶">科研进阶</a></p>
@@ -1768,7 +1989,7 @@ Invoke-Item outputs/project/real-7/report.html
 <p><a href="#ch02">回到纹理分类</a> · <a href="#top">返回项目首页</a></p><p class="back"><a href="#top">返回手册目录 ↑</a></p></section><section class="guide" id="feedback">
   <h2>哪一步让你停下来了？</h2>
   <p>遇到打不开、看不懂或运行报错，都可以<a href="https://github.com/Hitxiaowu/med-ultrasound-lab/issues/new?template=course-feedback.yml">在 GitHub 提交反馈</a>。公开留言需要登录。也可以直接把下面几行发给邀请你试用的人。</p>
-  <pre><code>手册版本：v0.12，在线 / 离线
+  <pre><code>手册版本：v0.13，在线 / 离线
 设备和浏览器：
 我在第几章或哪个实验：
 我刚才做了什么：
@@ -1836,7 +2057,14 @@ Invoke-Item outputs/project/real-7/report.html
     context.fillRect(162, y - 15, 30, 30);
   }
 
-  function update() {
+  // 分步展示发射与接收，箭头分开放置以便辨认往返方向。
+  const trip = document.getElementById("echo-trip");
+  const note = document.getElementById("trip-note");
+  let phase = 0;
+  function update(reset = true) {
+    if (reset) phase = 0;
+    note.hidden = !phase;
+    trip.textContent = ["分步看往返", "看回声返回", "回到读数"][phase];
     // 1,540 米/秒相当于每微秒 0.154 厘米，往返路程除以二。
     const depth = 0.154 * Number(time.value) / 2;
     const gray = Math.round(255 * Number(strength.value) / 100);
@@ -1846,7 +2074,27 @@ Invoke-Item outputs/project/real-7/report.html
     strength.setAttribute("aria-valuetext", strength.value + "%");
     reading.textContent = "深度约 " + depth.toFixed(2) + " 厘米，亮点灰度 " + gray + " / 255。";
     draw(depth, gray);
+    if (phase) {
+      const y = 38 + depth * 28;
+      const x = phase === 1 ? 161 : 193;
+      const end = phase === 1 ? y : 38;
+      const tail = phase === 1 ? 38 : y;
+      const delta = phase === 1 ? -7 : 7;
+      context.beginPath();
+      context.moveTo(x, tail);
+      context.lineTo(x, end);
+      context.lineTo(x-4, end+delta);
+      context.moveTo(x, end);
+      context.lineTo(x+4, end+delta);
+      context.strokeStyle = "#ffca76";
+      context.lineWidth = 2;
+      context.stroke();
+      note.textContent = phase === 1 ?
+        "① 探头发出声波。到达反射点用时 " + time.value/2 + " 微秒。" :
+        "② 一部分声波沿原路返回，又用 " + time.value/2 + " 微秒。探头计到的 " + time.value + " 微秒包含两程。";
+    }
   }
+  trip.addEventListener("click", () => { phase = (phase + 1) % 3; update(false); });
   time.addEventListener("input", update);
   strength.addEventListener("input", update);
   document.getElementById("echo-double").addEventListener("click", () => {
@@ -1860,6 +2108,458 @@ Invoke-Item outputs/project/real-7/report.html
   });
   update();
   demo.hidden = false;
+})();
+(() => {
+  "use strict";
+  const el = id => document.getElementById(id);
+  const say = (id, text) => { el(id).textContent = text; };
+  const click = (id, fn) => el(id).addEventListener("click", fn);
+  function choose(id, index) {
+    el(id).querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-pressed", i === index));
+  }
+  function buttons(id, fn) {
+    el(id).querySelectorAll("button").forEach((b, i) => b.onclick = () => fn(i));
+  }
+  const decode = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  const gray = decode("hG2Ljl1ogXl+cI2MgJKGcIVujX57c5N8d3mIhYaGo3h2cYmSfXBwiouIc4KAgo2CioCDiWZ5d3R6mHCPYnmBiIuMeXeNe2lrb4eBineBiXmGc3h4aod3f4eGin13fWJmaG6Fb3iVeItve255jWGGg3RmgHWCf5p6bYKClo2Fl2p0b3hniXtlbYSNoLCGblqDcXd0fJGBfG1idn6dgY92am5yo3GNb46FfH5zhndqaYGZgXyDlYJ4kYaZgmpnm5x7eJdsb4l4fnyEloCJW31wam95jmh/dnmPh5V8cnqCgWyAgqmecHlldISTcnNafGx1b31gZaJobJ2waniEnG16i4Z4fGd6eoJ1ho+BhH9+coR9opmFcWuTg4ZhjoZrdoN/eX16gZdTeoGDeGCEnGSNeX1seZSInJKGnIaMeX9yj2qMe5KLnYtkfWp1mIlybX9qc4SSiVeDf4WaW3SIY5eFjXWMkIKCg3B8fIWPbHyXcnCCjX6VjY2IpntcmnaAlWNpY3GGh4NmV392hoqBi4KHcnuBjHeHenyMXGhlVnOLeYGRlX2VgHB0ZW94jJtnhWyGfF+OdHVsc4V7hISUeGWQeJGFfISfoX+BkHCEfoNwY1trdnmfkW6Ed3mBiXiQa36qgpaAiH17cYVwiZCEeYZ5jl94XGWVjXJkTHWnhXWGZHmAfYuEiXKNmm5vlXuWd5eAgpl4bnaGY4l1klVxYXCCe3p7gW2KiYWIg6F9eXFsaW99hH9xjYt7c4eBZX2Cb4FllZN6hFVqeWyKoGpwgplpgp1iaHd1jIJgh3STc3OHi4Vhh2yCZoVwaIqCc5Z2foJzhnV3lWxVmal3XXl5e2uIh2SKoYF4e4hggXede5priINvgZJ4YX5ueHxhYoZ1UouCcmeMhKaFhHuMiJN1dnaLl3Z3g3qOWHBxVm1uepF6bH2QbW6Heol+imx+emljiXhsfJFXZG6Xg4tqa4V/h3uDgIuMYliPkmxef46ch3dvfnltoZyRboyJhZOJiomEX390aJqblYKVfoFrhX9ofXycjX6Cf3pre3Fph4RffI+Qj35va4OEk5B7aHiBenSCdXODd4KCanWWalpefn58klCEmGp3cW54lp14nn6bfICEtIxyjnd1jX6CfoOFXYltZX1/coxnd3R9gmyKf11cfXp8fYGOa2prgpN2U2FvdHd+eI9yb4ZjhH97mXOhemh/a3GEh3OOkZaHlV54b4B0e557hXp/foWRmoOIanyOjIGNhpKCeINMhEBghYZqcZV1pH6FmYBtfH1meXGNfnl8gYhtbJB3ZYWFZIGKhIhmg3h1jJeclHyEi4CAjHxxdoh9g4l3ioRolnVhbGx+eXiIg4OEiFp3WH59j5KBdYZ0fY50i4ltjol/cG90h22FaHp/p2aWgIR/hXuWdpFyfGuFlnx6anliboGUrXOWgXuFfn92ZmOIeXN9i4BykpiGjpKRiIiGa4lmcJSMl3lqeX9/kXeDbYV9cXl6eZt8eVpueXKVe5N+fnx9m1ZbdH6JhXePj4COgnSJf32WVGVpd3lkbW+nnHZ3al17bHxicICEhGeMcIh9ZniEiHuXjnmKnp9obpdrZ3WEe3JycW6kgox1enFQZl5XaZR8k4SKboaKc4eHdGppf4NwfoeImJNsmnSPfnZeemOOl3CCcXKKfJt1jn+Ldnx7b4iIh5eWd4NzfnOZg3mRWFuLfoFnfZ+LgHZ2WYGLYnJpbX5aiIp5U2ySTndpi3KEh5x6hGSRcHR9Y4GOgmJ7il1rjIKEnYWIq3lwhIV0bKSDcY17eYdng56Fd3R2eXeNYIx3hGqUko1ji4RifYOHgIKWkkx4el9/kmuDbnKWdIVdnYd6h2WRd3l1c4mBiH2GdqNikpRuo46NfXl5hJWAbYuNiIp4bW5hgXt1S2iQcoNllXqCpJd4c3eGe3aWe6R+m4ONcW6Fjn5nZmVff5B9Vnp6oWR2moWGf4KKb4xmgoByfXJrd2qCaYlpc3KTg3mFWXyff36GjFtggHGTeFxnTnl6do+RelmHhoKOaZ9timBtl3iLgXuUeV9vhoRicXN3ZXJxiot6dn9vaW1yaYCJYn15g31kZ32OV4OReoZxe2FVjWx1ZWV6cIOFgoGYa3yQkmR3lIWAeXaCeHx+cYauXoJwhn2KkYCQVZiDj2hvf3yBj1+NfXlkhVSIY357kXpxdJKGdnlig1+Jf6Vqe5uRcYB9gXF7YX+EeWGNg3B4Y2t0knKIdIF6jHRiZXRnhHWlX4BpdH9VgZ11gY56c1aIe2t/c3SHZo5lcZ2Qfm10fn17fHlkdIxleW9/dpaFZohvc4J0jG9ycnOPh5qja35pb3Jra3poi22sdX5nmpCCZoBqlop+U2yIkZBigo5gfYF4XXd3enN1fIR3dX5chXx9jVtbgXx/dYiMhXhZipGHbYiLl255iX1pg4Z+gHiWbXJ9i2NmWn1pdohygHeIhXF6joNliGqUjoF/eYh2gItzcmhqXYmblWGJlXV+WoFqgGKGjm9pWHhzYoR1anOPh3qHaX1/dIRvhYZLkUlyjndkao5ckHtoc2uLiV92bpJlmHxpcW9nfmhXdl5wbW6efYFecYBrjGh4cn9yeHhwhYB7dYp4d36ZZopcgJeFf3N9eG94gG9vZYOGgI1+g4J7c6J1cYSAZI97aZCHZ5qHfJd/fHGGhHxvfntmY4ZQgHSSdId1fol0jWuBjIedb2Vrh4V+aYlnkK2ChnRdcmpkmYGDd3mNfIV5dmRbeH1mfH1YbYODaX+OiXt0coSAh36KfoqLb12WgV9wiXdzlGpvgIOFjICFeH1+gImGfW59fH+ic4OOfqR2gm92gIuCknt3qoNwcGyMdn57iW5qgIaCbohwc2ySh4aRrF9wcm5qd2iCfYSFhnaggF1rX3x6dJ6GiWxrfX9deXx5bnN5foaOd3SDhnWJjZKabXx8enFjfm99bmmAf4ahgYRqZpdsant6bXeRbmSMhHFhb3uQanuHU45ogoCOhVRvfnmEiYZ4XXSDaYeLfkhmnHNakXyPgYSCiKOMYYSPkHWQjKhvc3d0bU11gnSdfJKAioGTfYSCd4Oid4ORj3xThVaVf41tYoB7dH2rio6KlXlZeYpreXCWiYeHe39oV3+BkZeXa3aEp5WPdW2JaXh6l3ZThXB9eneJYnOIcmGHj3tbiGCBbWh0eXGGdIyBcG1ggXZTc2yXX2OPk29xhlRcd5Z0fY+gcnubYo1qfXhra4CNen2Fa4iKqHV0iYpzdYVudX2NcVxbZmV5aHBvdJKHfHR0gYZsfFl/iXebbX97enp+ipN8inCJb46helZykYWAjYSQi5aCi3dymX+JfnJ8lIVfeJp4XZyHe3WOc4+FgH55jm1ghoaEg3aJe3N2nl6EX3p0WIJ1WIqUlYJ9kpiPbH+DXYSih5V/eoJua5GTa4x6goSNfZSBhm6ghIhgbpGBW41ylHp/kGxreIplX4pxdVxwe4tumHBwln9yeZOUbnt9a3t8j5B2eIdyhnpra5R5l3OApGpbkW17coBreINqcHZjdH51d3twh5R0hHeCloRdg5B4jHBifl53kVtmanp1k4yEfoJtimmKkH95gkuBenuIemh5fX1+jWl+kV5/cnVseZtmaGWZdHt1a3ilk22HbV2Nj410eYiCdWB9jmeGgYiKcGByi3JwXZmKiYyFd3l0qIV0g2qVcISOgn18e3J0lXpuc46HhXeFcXeMimttfZlbgGRwdXRye3JiiYiKYYCHant5m5xfpmyMjGqEeYV/kH14joWIcGpycYmMeZSTf22Wen12bGKGbq9pZoSVfIVccGlbfVVlcm2CgIqIj3uAhH51dm2CenBwZ4x9bYlyY41ydHyPfGeFc5t7VYGclppqi29/ZnBwi4mAZHZvio+Nbk1dk3Rvl5F8dnl/loKIj2eIdlFXaoR9fpxme4BvfGCTcJ57jXp7cX2BbnlxonqWeIBldH+Wf5OGl3qkc25no4l2kIecYXdzWY12iKN1dH2McXCNgVhmlYJueHuIZG2AeYVmgY6DfXltepB5bHN+dYOEipOMa2x6c2h0c3B2j36lfnZ7f4KebYp/YIiRbHteZo1zaH9yc4hnbH6MkHCLbppoknCdhWpyiI16fIh9ZW1/kJeIgIhweG1mgX6HhH+FeoJvgYZwfHByaJGNhJ14r3d/dIGJeZl/gGyCeXFuqHdib3qEhIdwgWxxa2eNh4x8iF2KfoaCamJvhYdkam91ZGNtfWd5jWV4jHRxj3aOgnWDgIxxfHqHaYyDZI+hjJN8X1t/cWt6hWJzlGmKc4SNh4pnjmx/f4OBbGSKfo56Y4t1gXCXbHV9aICWcoJMenVtjXV4dFpoi1dudJiIcZFujGSNdGl3gHKEcYWCenN9hJ6Li6+Eg4dqc3KGeH2NiXhvjohgdX6IioCFfG92e3pbdHx2d4NoX3WImIhid39+hGt8goltdU1wcml+elR+a4Nle3aAfXZhYnF7cIV2anZ/gJtveoJ6cmByaV1taYWFa3ZbcoGJboxhZYeXg3pVWH11aHx9i32Pe3mNaqqBgYSbiF+SdXxlhHB8dpuce3x0jXVzi3F6YIech5Nsf2t3iHxjZGODnpJak4tgdY2EZIVWd457coqLkYmNh398d2Zqdn+TeoyNd4V2kYVmfZd4goRpg2NwjYF1gnp7hm57dWBrlYFkYHmVd5GBg2SLdYltfoF4gXZwloxuhG5mjF6KdneChG2HfWV4kpeHZoOJh4iBeXBagH6EZIaefHqAnWl+bXF6kZmCdKVzcVySi6Njk3yIXpOIeoVtcXJbiY9ugHaAcGuMeZ17a4+Fh49veHdkdpF+Y2CXeW92YZN0knuTf4mHhYB2m2t6e4FzgHdfe2hdfYODhFpjnGmFb3xwhH1zaX9mgqeRh3lZZJBtbnhoZnprbm2DdneFeHaChnh8bWyHgoJ/e4aKinmSfoV/f26Gq3R8c3KVb3JfbV2FqnReim6QdnB3h3Zyd2WBXHOHgIR5joqCiodzZIKEjWprgnlagVtqkZlmdXuZcnKVdIdhd15oiXp1bXZ/i05sfXiBf3Vxdo5ueX2VdYqPeXd1dol+fmdqn3dtkn+EeHV3Y3l/mnxSeamJbIRuY3R8Wmd6c4FlhmaWXWiBln+EemlyZmSBZ4Bkf3KSgI9te2lzdm5lYlJohV9jmW+AhYVgdl+kX2hoYZGjcmRUdnVvfoGAdWeFeomIYmJtaIeAjYF+j4J7k3x1bIaPeZBZeXluo3lze1hti29skJGDcnZsaWhwaWB+fpdvf392h4eAdnRjbHBngo5rf2l1boRvi3ZvZX6Jf6CSdXSCbI6AfoaXfXiUinR6fYBjYGtpb4V3fWVyhIRufZ96bnd7d3lhand3cHd7iXiBcYSAiYaEeH6Mb299gWx5eFR2d3eSZWxNcnNxjYl7dIt6bF1yh6F7bWaDXIOIgXaEfW2ZdIdRkJN6g4Nvg2xwjYpubW+GaYCHeIt1dmmLbYB5aHCRfWl/d7V/c5JbfJx4XHOTgGxucICRjIJjY4Njdn9naHiCjIR7bWhxgYBWbY57YqJ5gIF0bp6LiIRpkGx/Xld/bFiDnpF1eomNdHp/g3d4kY6Cl3OVg7FlboGAm26JjYZpko+EfX54hXpraG19eX2Cb5N1coJabIpcjZNzf41yiG5ybH+Nd2RngJmAc4d2c2mST4dyc5ZubneBcl9rj3uBdW6WdnKMbXB6en6df1F/enp+eXmEcGqtbntgfGpyi4KDXJlllIuDa3xyenVXjXhxcIBqU4GCdmZ7YWhtiHRym4B/c3BVioF3d4ZfcGaYiVRgd3Jjm3+CboZzdYRelX2PZ2pmfntyaGR5cm6UeI9wfnhdkneGbXdrjn+AkY2GYW5ohnxidmB5XYKAmohyh2Jpf1V5aHtngXqRemx1Y4CDo291cH2AeYxvioN5dKNsf22YiW6CfnGGgH15gX16b5ZogXSXam1pf2JxVX5xYIxjh26VhmhqhHV3j217iod3dVxnf3d7i2V1fW2SiX6YYHmAan9nhYt+WmmDekyPfGyKbm6AmJWAgYdkhG1/doJ7RXyEgXiVf4GLgGpQcYZzh3yPdIGCk1xyiJR+dIaIc3+OmoZ6eIN3fGePZnJ7m3JucJVJaKiDZnh6iJiAcIdtaFtfamV/ZURncW+Tb4h5eGt4bHx1aYqAcnx4anpvaV5zg22kiI+HmWxOcoN8fpCAh2lnlXtvb25tY2B2b4x+fm13f4V4jHmHcVp+hoOAc2uDgHCMam+ViHN+fEtqeHN9jHRnf3R3dJ9Tc3lsiYd4dXd3eHZ+hmRnW4h9gmGYb3yIaHB8qn6Vjn9oi2CUfUxzhHWFa2N4enOOa396X2N5m4NcRIZ4jWp/iHJyeYJ5inFim29veHpyeXh8UZl2g2JxbpJvhm5xdY9ZY1hma15sV2iNgHxoX2Z4iIiEbHl0dpxbdY5gbnB1XoOEgmp6anOee2V8YmVncYmDgmZwfm50gHN9lHaNgmBma2p3g45+cVZ6eXydjoZpcHdsgX9mjXtceH6Kc4d8Y2GMjX6Si4VploJybn1dhWl/cHRsdpmRf3mHjGt4WoycelWDam6EfXFue3Jmc392YYpKcW57g4xtg3xcmWGAgH5xh154b22Ai3OGemp0dG2AfV5dgGt+hmNhlX9yaXBliGyLcmdyTHd2h1mNh454imCFbF1meWt/WlWQiGd5ioB7i2x5eHRyenlnhmh1dH9ViG2NcXiZdI55gHqHbWhuenWFj2hsYJt+gWJ5gXSLoGlnapSKdnlriHJ0g3Z1eYaVg4Z1bYR8YXN3cJKBkH16aXl5YnBzgIFvgXZIcYtce5RseWOUd3qQhGpugW5VeGCUfGltWWaKn4V3cWicdp2QW21td3isZn2DeXtne4F+gpGJemVvdX1waWRcdWBocmJ/hW9xgmxrjYiDiFeQf4p/eXR/c4deb5tudGp+bHWHbYaGinuwin5qd5GWkoZjgWNffYGIgYJod19WhWyHi26DbVl7cXGaX39oiH5/aGyIl4FpfqJ6kWx4g39ra4mNkpd7c4+FaGeBdniLhY9YfYRfbWp5lJtrgYJ/f36Vi2aGiH6MfHx7VndtZJGBeG9+iWp4h1h4cXZwe5lzfZpvl3mXhX53bnqIeHN0iY1tbX+SjGN0aXSUYF1qfYOAjVuNc4VieHyMXXlmgYaOb4iPXIOJdGSIZHV4hG5teomfX35mimhtbnd+gXhihXeMbF14jnt1aZZnbIJZjoOIgnZmdmiBhpF/iHNwgHJ9ZmmDh2iEb3mQhoaZbGhsdFB1b4Z+boKFa3BSZmx6aHBje4B/eV5ucXF6kYZohINrh3ZggHx0eGyDeHt+ZWlTgmR7f4Nkd5WViX5nhXaCbnV7fIFuYZSjgGJrgY9kdnyHcl6Di3d/cGqKf4GSZm97b4Z1Z3l7iH+AfnVsfXOVj4N+d2N0enyAiGxskYVxdnZ5gKN7g1twjX8thJlWkkmIeFCAjH6CcViElotWXmpdeX9ghYJvdVdyeHt/fHR9iXZ9dW2Bb395c3JvXH98h2+YcmlnW5KPgmmXcnOQg518cW5Zc4yCeGd8iX97a4dDf6RedHhwioB7hniue3tbb4xhU3mPeXJYgINai4WLgoOBh1lfbHZ/fouMaXxqdX4+oYJumXJ6cJR2e42Cd4ujfXp7jm5zXmRvd5aBaWyPi3lxi2d/n3xrf3BghItzcWd1bmeYgIKHhXF8c39+cWF6dFiAiKNxb2V7e2p1Vohrd2Buc3iAkISIkIJ3iYqDX2pzhXeLjoyMZoBuXHOOgJp7oXt4YotvbY6Mi3J3d4WSfpmHdIaVmox4dIKUf4B5cnV6lXR5aYSPk3uCdYF9eXqAc3SVpmNiaHaHgnuBbHR3XWRlhXyCWV+DSY1ZhmmKrlGEWX90emiFX41xYJN3mI1qdnqSf3t0d454cW5uYGuRdIROgXVwe29UiHxyZ198k3tge3eGgkWBZ190f1yEhXhpZ4leinV2W3WCYYB5bYZSfZOQfnJtcoFqhJx3YWGFd4dvhnVrcWOZdoNuZnSKb2l6gJR+g4RkZ2VhhX15TJtoml9qUn5lZWCFhJZse2Jyb3+JiGmJd3JsbpV9e3OhjmtzdHpsf5BhZG9wmomIc3NfhYCNdHV6h1+Ed2ZUdZCUfpl3iHBvbFWNbWpkdJabW3JmiHxteW+TgYNKdpuOWHJjlXxreEtleIZXcYlfe3mVdHWGYXRwdYaBa3qRaXp0dlyPaoltbYyIe4Ryd2yHbJFyeIR4cneHbHV4hnaWdXN0YWZui3dvjJKNaW+We3OEiG57h2R4ZGduf3JseGR/i3Z0flWArHV1hJOIU4GjgmR8YoxneWlukXluZFhieYhukmtzZYibWXGNX4GMeYGVmHZuaIhgc3lvfKN1cIl7kHpzWVxYfmCNeHNpgmpnjH1zgnh+aZtuknSFhItpipdzeG5xlGZnk4KbcHpselmDfXZxaIRjgJuRXm5/dmB+d5hzi2JmhIpneGB0hXBzZGyVeGZyXGaOdZd2d4JKe3aQiGSMc2h6dJF9e4aKhI+Beox2eJSTd2+QhX1yfXdseXxxh42IcoR4YoN6o5CDe3pmWmh2U25zc2xxlIJudndqaohwZXZ5VnaGf52MkKeEeohueWx+bGt+dVZeZGh+e4mEiYF7iod+jU9ycouSXo9jZHNyXYKDiXB2d5RHZ3dlc3VseIJzb3R3Wn9vjYGLZnFia4yQZG92gVlcf1Zwen51cYV8bHh+lIWMbW5zdWaNhnKCe4NgdHaCbExldniUgXh2im11ZI9+a3WAc25sfXFvYHh0cXqEg4BzbWVtd2p5ZluFb2lkfo5wc4lYmKBJdWtycIV1Z3SAY1uZbHVwgJWBXV9wclqFZJCWc35igm5kcm9xh2qUYJJmd29xhZCLcHpqZmNve1Z2kYptX39QinOWWod1cWCBgpWIbWZgkGqQgH1ygndxg3RpgXZ/b2KUkYZwco5xbJd2lV+AmndyY4lqdWKRi3ZjkXFkWWxebIRxfWt4mHF9XJFviXWBgm+JaoRwfW94ZHt3bXZ5bHRmn4l7i1VLcF9zeoZjfXd9bo51lWmDdnGBcklDjIyXdmFwd2aTnX92YZF4cn9teV6JdYpzdGKEaG53eVpzhHBzeXVldohlcF+HdWh4YmVeZY5qf2iEZXd4noFtgptbaHNwcWGPXnOIdmZgc2p6X4V5eo9vam1zdWlUbX15i5iEjoSUloeDc3ZxgWpzT5Rzfo98j2KfiXqPY3KPV4CAmFySbW9iZH5kg2tibnxyd4OJcWV4f15nanNqgltccXNebHBweWuQf2l4eYtsg3eQjHpyf3OTeHBvYoBpiWB5ilKZb3mAg3uHf5R/mIZYo22Qd4hrgXKRfoZSdX16h3B3i1CAcWd8i4h0hYV1a2yFdmVahW18jGB2dH2MYICIc3R+fICAZoeKel10emNwXoF5Wnx1f3BpaW13eXNvcKFpba5+X4VnhnNvkoCHfm+Bi3mVhXp7eWF1em98d4SCeV+VdHVxbpGOfnWBeHN8b3t6gWyDZ21tZIhma4xtc2WFhYN/d21ojINqd3FjeW9mXVxwdWeBdYBzaXhhf2aGcIhja32Kk3eVcYlmfU5jfmB9hm5mbmZ0eHGTao5ld4qJb4B9bYGWfoCCXX5lbJtyaopmb4t3XH9vkGyIlGhzfWh7cnJ3d3lsbXR1b3xXanFoknd5bnZic2ZyS2OPhI2Ogm9linehcJh0jZNlbmVhgnN3gFeMcH+BjnRSd3pleXBfgm1vbot2eG9+jYGCgV9nc2pkVl9ydWl4b4lzgnpedWF0an1fdoCGaXd5kF1npnFWbEd6hGZuhlhgcmlxYXpzf3l6XX5wc4hqjY+DZVGIeGmKZ29/Y3SJeouJdk5jg1xwfI9sa3V8c4hoeH5vhHmDeXxra4uBZXlObIZ0eENvfH6GcnNfc2FXZJBxem1YhlFtdXpqV2hpaYZhe3mGdINzfVxJfH1+bY9ufYCTcWtdkH1+q3xgc2Vvb2xekXtyg357gniBg3lykG59fWxocG5da3uMf0qBbX52c3R2jXaIhoFYiW6CZWKYZol4b3VgdmRvhnpdhHZtgnNilXV0b4ptW2qMhHGNgnFze2h2e1lzcYdWb26GdZSBb3pwhF9ofotQjXNWQ1x1dYFsY292emiFa2dtiHRqhpp5i4drdmBya29pcX90Vmlcen56aHpuYoKEhmuKbYFtck1xd2+UYmxmbIePamlijIl0XmB5f1NwkXKPgWNxdGZlj2WIbnV/bH9TfUxyhIBgYmp5U3Z7cX96bVV4Zmx+jnV/XXp1i21yiHRjoWN1fHpzc3JjmnKAcHBuW3NvimFsZo5nf4ZzXl6EYHx3fH5mZYJrR4FkfY12hniRY3WBcolumZp6f4phX4t6cnZNcmmFhn98XICAi5pZb2l4dnKHY2Rkb2F1c2iEdYhydWx1gm9+aIJshHePYlxrXl6AdW1va5JpX4NymG2EiG1pgn9eYkqAcXNZY21qeH+cdYhnWXBadmhUk2xahWmIaWx7gIN0f4J5c12Adm6LXZF1e29Zc3uBclBbmGOOZnKAaJF3fXGBkHOTa4N+Y3l2Z3x4dHR0b3hro15sbZhffXp7iopueVZ3aHJZfFh4YGeJf4mQaI9cgm1lgIWFeXh+en95hFpzXnqRbXeCUmx7RGWIhnyEeX9wd2uLj41uZYt/e2t9Y4CNkYFeeZpndI2An2lkimFydIeAfW6KuoF3X2pybHWUi3NhjHRYgYdMZ3OCbWeCbX9iXoJ6hWxojFuLjIRqZ3JfZYCAY4F9j3+HfYZfc3VxfYB8cmmIe2RyWHZybJBigZqIdWJebmppcHR+YGpzcpV5Wnx/c2GTY4F5gJJ/bIhreF9kdntYfmeLb2J2ZYt1cn9kX3xiYoN+YGtmk4Ruf15qd31zeXZycG55fHhhZHyOeG55Yot4anJsi3J4f2h4elt5dHd2eYxhb4B9faSAiHBkcIF8fHFvcoGDZIJqfXKQbnh/ZnRxbG6Ia396XX5dgGx1X3eFZ2t9fUyXfoFzVoFrfnF5aIRhm5uRi3SJc1uPiHVga1aFWnpnXXlvg2BoTFCUmHdncIRseXVrbHpkfW13jXKFV212llRzjmhxe3iQfYxvaHFhfW9qfmKCbYlugHiBd1mGc4KBaGWAcIVyhnx6bnmJdH52d5KJdnhpcnqDgmKFc2SMjnmBgo2BXpeHbGN9cHqBa2J7bHdecYF/Z2F1fnxseo54WXiYX3VxdniIdotzb2lWeph9gW5xhpeOg3V4aFxidnBcdG9hb29qhVRTdXZ8bGV1bY9vdJ9yfoCBenh3a3qXiXqDZnCFjmhtmnaUeHlwhYxjb4RzbIaIbXhgZnd1ZGljfVNkVXxWdZGRVnpkYXOKf2mBT2hndnFycnV+d3B7g2t0iGKTXm9kmmxsbnZvcjl2dYaLcYJigmtgcYx4jmiGanh4gHlohJJrVX1vcn5tcHOOdWBgd2Faf4Buenh/f0hxfW51gXaOiHNxRG9eeHeAjHSbeV5rbn9lcHJtgoCIb4ldXWB1iWptcX5sbF5riXZoimuNjHZbnHtvhYGLaXpggHR5cnBmgo5rfnx1W15nUI17dE9WdZZpg2x2iW9pjXWHaY15fHdsdW2FcVtYV39hend0fHdHb3yQkV1vWo6Ge3eMiYh8b4GCcW6IkWhwen1rlHx9km1zX3FbgXxwc4FheIBWgFhyYY1hWHdtW31TY2uCiodyS3uNiXxga5VcYYRtYI58bmGXdIyEbGyNjVR+cmN5XWxnbHNjj32TcmuSa3GBX4B+ioSKc2aYWlx+kHiFUmxVglpffYZyfn5xYn5/hHphgHRsb2mDXGNvkIZYi4tgSnOHj2aST25tiIqFXYN9WFGGcV9xe3NalIVvb3phel5zYWGQdXhSanx4UHh7imlOY2KBRm2NdYRYWY12dmF2YYijfGlJWI9jbn+NcW11aWp7d5h8iGJ9aHuAdZ2MiIGSXItja36JYWt2cYOve2heb2R8fGyWaHJ/g4p7hmmEhI5YZYJHfYZqbWJrbGlocG+UbXpqaldZYHeGVmtdcIZtc418Z3dme31dd3J9gnxvhGVePnNme1NpfGN7a3R+hHZmbH9jcW5yY1V9hVZ6h35tZHZ4dnFie3x4dpFqimiHiW+QfGVuh4RicnhsnHhziG6FWGyGj2dlfmpwg2tTXnRUb1yQmWJ4ZG+TbG9khzxsc2mDiFyYXIp2a21zd2RwZ19mYG17dpVOfHSCgHF3Z35UgXRscHGKq4lqf39kXnOCWWh+dYxcnFpRc2Fzc3Fme2+HcWRXcV5dfVaMd3NigXRod1dYYXp0hmR+cmR6c2l1cnFtXnVmY3CAd2tqf0uBVFxrmZCAelR3a2Z3bINTdWVteWF3cGlscWd0b2qPe212YmxuX3trbmqmaVFZgYtoioFxb3eDe2hxlniDfXl2g4B4aHpzb6FahGV2oGRodGWDa39dVXBZjlpie2palmNwcIB8Zm5wgGCWZ3RgXmVjbWOAZmRthXdyW2Bein1lamZlfG+XiYp/bX5uj3t4dpFbk3FcZ1h/YneHaG9ebZ+Bb2lzdm19Y2N6YIBzVXZXf2+ThmJRZ1+TdIRvcXOHeWKPb2xEfnV1bWptfH9whHJrd114WWJRcY9yf5x7Z2l0aWqEhVhmbH6HomxtfmhxbUd2cYl0Xm9QX35vg1JwbIR/f45timJhgFp9dYZzdXxoaHxzbXKPbGxXc3+CdYSAhoSOcV1/gY6JlX53XHlqd3R7coNFd4iTgJB2dHxzZmthfHRtanyBYF6EXH2Pj4CAmkxsgm6Jc3Zva2p4ZoR/hmBXc6WJanuAXItxcnSHZ1Z5UW6IfYV+nGl6bIRykWqLfnN9eHpwaG5Xgl5wfoJVcnt0imVRgWpWcYhem2V1X3RxWqNra4SSh193U4NYZnN7b42Afl+QZpGWfIU/cIaDX25IelOHiGt8cHhgflhUcXB4aJR2d3eFfXuAVFVycH10fV5zXHpTeVptgndXaFpWdX17fXNvYWxdZXVxp1xxW21tgmxwbFtobXR9b29WfGeAinBic3luan18bVd7Znd2U3V8fnVSiXpfZnd/a4FVYlBkjZZ3aG97WWmMYWZzeGl1fpVxc41qXXeGeXJbcoheb21nd3t7Y1d4a5KTlWN9goBtiXN1WX5ve3d2coFwWn1lXWJ4ck9th2xwhYGFRJF+nWZVc29+hnJvfG9thYmGcE9xZnFoc2JdiGNzg4OBeICLelRqf2mPcnWGcHaCWm6BdIxYVoCCcHqAZWd2gl9wb3pzaohqblhnfHh9fJZmV2FnYnWIjXyXbVeFVGZ8cXBfc4RzZV5lenllTXpkf2ZidpuAdXlVYEiQjXp1WW+RdWlVinJVY11xd2qAdIVtp2lkYm9WeFN2XG19mmFwZ2RngWuZemJtZYFXXGl/iIp8coFgVHpicnV3g4F2a3VpcKB2e2eEgIB3hYl4cYJkZ3JVgWNrb3RtcnJrZoVPcGt6WmtxhXlfa4JfcnNsoWx7ZnyCaXJkX4RpSpFlb49wcF5XcHl4a3NUe3aUc2NybXpzXVd3inSBhHdldod8f2tvcXKHS3NxW35mbZKEfXlwlYBmW3xyWnpufHpofmpraoZuipFmQYVtZGlsiXWJe25sfIGEbnZ9bF9lb36IXGltgGprW3twaG6GYmSIdH56cm2Bh4VfiW1mcIF8boF1aWd6cVuBa45bcGdiapF1ZVRWamhvTHGEjlNlZHVej3RxjnJ6ZltomH53YoJcWGmUk2tnV3R2gIJvfGd8ant5dIBYYG5abGyJdYR4aXV/h3BXVW1LkX1oYIRgYWZ0fYeEc4RnVGdlaGJrfZBVXWWAb2Z/g3Jld29uaoJ3hIl6aoR6n3h+d3FueHuGeGttXI9pg3d4cWVikHSGimx6c19vfWptcJZTe25obn5/doWIgGl7e2VYUHR4XoR1iXlgen5pWnRihmyQTnWLY3BsZ3ddcXtvYoR/YV1ifHeAbWOCaXZYaYRmgEtpcJBffoVmbHVZa4h7cHR8gGmNiX5kYW10VHuIfGdleHB6fYVfdmxxgYOKenBuVYlte35dY413aHCFglmOg3BehHpabqdzZmGQgYp3iGR1d4p4aHNWS4BsboCKe5N7d3Zcg0loc2VrkoVnal1+blF0eoNxbJRyf2l+WmpeaIhof4xyg3t0f5JnYmGDhmlOZ3xxdWmEeHx1e3pjeYCGeWJla3ZwX19PPXCakWJ1WVxebm93fm1zYFtZfW1TcV2PaH6FYnR8dHhcfGp4gn54fX6McnWCalx7b157i1eER2ySbXR/VXRzkl1sY2GFc2lpaWpdbmxldXZpcJeWYGNghGt2lHJ+e2iEZIloamBia0luaYB5Zmpui2RmX1l3doiEm3FuXH50fV94dnRmhpVffkF9UmlcboBTbGmNeV5qjX5ibm5pVWeKbHB0mHKFaG5yZW+BOnJ+ZIVzb1BseJB8hV5wh2OCf3dsYZB9eGtzdXl/ZVl0VG1pepRRmW54WoNzcVFzgG6GhWeNc3N0c0VvW46NgW5hZ5NmSoSMjoSHc09zfXBvYmGRknJ3YX2QWHp7e46Vbn5zZ3Z9dmNqamR3eYNjaIxvcm+FhoVyY5OAaoppiotifH+eZYpyXXByYHeCdmlvcnaFdlpodYWIkHR/WXlgcaV3Y3lpYpaEeGttjHc9m3V4hHp/a113imdlh2prQkctP0xMXGdiV0U9SFJWUkZVXVdHOjlmdntaaXZjeW1mc3ljbnplVlhrW2yOWm2WeWxveY9pZVp0WmpihGl5V3Rda5eCcKhihlhuW3ZzbYRod4BZZXN9im5sY3dtbXB7aGV5PmhehmpocWhrdGpqYF5zd1l/f4J3fJdsYFiPkGJlbIZcUJZ3eW56WGNzS2xrbGhhU3RtWnNtak19XXNka4V7hXd4U2xuhml2dYVvgFVWS399gWZocIqOf3eIbWtvYW9fWVFgLGgtMz1eS0M6MFtVX04bMlBBPjVYT1A9SzFFHS1CmlNcdZB1fmxpc2Z+VoFyblZhhm52Y3Fac3h3Ymx7bm2SYYRefX5pXVBne19zWW5ecGldZmJbhGtMZ4Fli2N6g3laYoZkgmp0WmdjdXN5aWJ1YIRvbHlwVV+Dc1V3aGNeglBjc4x7Y4tadnpifWl9UndqhXGHem9/f3lKYYlcgH1lT2iVY2Rghm1niXtiXYVyV1NeXE9fYmqObW96bXh2c6CBX3g6TzA1TVhQVk5KP1VZRkViR0lQRjlOR2dVPVRNXj5LRkg4UU5dR0B/ZISEh3hpc3hoiHtikXNfY4uQg4iGe3d7fmV+im5seWZbhWpyZ4eAbV1re3VzdX5xeWGdbXV7anJxYnlVj398VGSJuIaDemOCX11cgnBzcV5mZ1lpX3t8W2yRYHhzhHZqcnNwW4aDX2xtXVFma1l0hX9vUn10eJJjQF95clxZa1x6amZkdnJ1dHBgZWqUWmpzbINsbX+QiW9wcnRjgUtGMkgnPT5MZ1FgUlpnOzpTR0tDPWM0U1AsOTxRQUYub0hQPjxoJ0wzQDw2SEZscFqLZ21ncIebfoSOdYx/dHdSdldWdF5xdHRigHB5XW6EgmRoYGZZb3xkcG2DZ2djXnpvcoeIVXx1aXdUinpiZ1RsaVt+h3FseXFfZmx1cXVXfHGcanahdHBgi114aW5ZiGxchmh3f3lMfW9rb1Z0Wmx0g2OKgWpeWHZkhWVidWVxgnNzdFR4dIB7bYJsdWx5a42TgItXWUFIRCtbbF1ZSzlIa0E/Wls5Qj5IWjlZSW5MRVFBKENDLEYkQUtJQEU6R0g4S0tEcEVsamB9ZWdoYFNpgHSLfnqRb3Jxi3Fme2N6eG57WHRponRnWYdrY3d8fHF0dXd4hHJjbn5TU4GLW3NqbHZbXmxuXn5qanZvf2FZa3JcWXRkWIFmhHF2bURdb3dScF51cH2DeX9roVxogH15fE2MbYZOdWd6dndfcG55gnNbc52NPnKBbmlsel2FcGGEVmdnlWVMZ3h+bV9KOGJAPEAxP0NTQDErSkg9P01eOUhXOkZGMEpHUDNHXmpcM04+TDoqQVNMTkpOUEJIZElHSG1pdGhuY3N7bU97c2B+WYJwSnRqZ2RvaFGGbWRefltzZ2heZnF1Y2+AVHFhX3VnXIeAUFh7bIp7dl95W4d4Y36XbXppcldwcY9SbIZsbmJhUWZgcmNoaXBnXnKDc2ZuTm5qYWRpgYNhaGh+c3J6ZohwYm2FaYFmY3xifnZib2d2kWp6cXFuYnZsYYJybYdRhjhKPDddZkNMR2QjTToeQGY7VFtGSSk6VkhNSWw/YkljMkpASVtNWzs4R0ZDNltAX0dRUDhNZ0tWUnZ0en1ZdW1qh2RZflhQgHN5aVlcbFt2aXRzd3lrdHRHe3N6W2tefVlhemZhgIF9f21tZXNnaXuFd49kUX1jbFJhV2lqcoV8VXtyb3B0ZG2EZF9vXVNqiXBzTHhyZXNzXnaFbGFtf1t6ZXRnZ4pYeI58Wlpjc3RbYWJtkmBgXXtwYWpjdZ56b2VZfXxohUdTS0M2RFU+TjRUTDJCVjE0RWs7T0s8ST9AKkZWR1lQRTw+LUJJY084LkNUQk9DUitiM1RCREJLTlheTGNyg3hnc3lwd39wPo1rYl1rZ2RleZN+g2pyd2Vpf4NxXGtYcnVsdHd1XGx3i2x6f22EhYh4mGaUfYdrf4hebUxtYm2ijVh5fmpzdVlec3JkY25/b4xkc2p6Y5FTjXJ5h39kepBhlHdpYWxPaWxefWxlanZxZHJvXWt6emx8X2BsiXNrimuWZ19tbDhyS04+PFcqM0JdQE1GXCtTQ1Y4RkQ1MDxIOUAmQFdSRUo4YmlJcjoxOkJtQTc3WVc+JjNjUkdmZ0VGPEEtLSlYVZFkjmpVhohhamFucmpRZnxsamBmiF18cXRkanBndniVdVCEbZKJZ3xmcHyDf3GaalVYiW9zZ2hjeG53dmlXVqOJh2RwYllmhn5fan1mcXd2dGVmXVVuflh0fVFrjHlQe2N8ZG9ncGZsXHhzVIFtc311hGuBcnh3hXxoZW9jXkxVkmWQd28sRmZgSjI2N1xiSUFgNUdONzs6XmZIQTxGPERNP0NDQD5TKGFIUFI6NjRCUjxQHj9aQzg7EjVYPD4eKlpQMDtFMSRDenp/VXFrbmxlPIR1V3hoaWN5Yl2DbW18ZGh1VnRjfnl3VG5cb0hWhHZqYF1zaoptcVhqc2lodYpyg3qCZWxseX1yfmZ/gXtyfGBzdVl4WmhwY3FxYnljlm5cX4NpWH5oe390mFJia5aOhWJkYWKJa259U3Bda2Zlc3NsdmF7bGdia49uMlU+SjtbPF00QV1IbEFKZiwqOFMqUE9oV0xdTz4yPEVJIUJGT2FJNidRN1RdK09cVyI3ME5NGEBTSEg/NEVGUFFHWD8teHJ4Wo58a2CCXZZljWyKY3B9e4JncYVkeWxzcWJrcm6KgXRjYpFecXZqX2JmY4ZvZ3F7an9ag29vZFtTY3pfVWBpaW2BhZFUYXtofnOKgYFobmpWiHxphWVQgFpsc3Z+eXlidFaKV2lZY3Bmg3NnbYR/XGR3dV18YIV4XGZmcmxcWE9KR0o7SHBZQDwVV1M8LTJNRFFHVkxTIjA/WGVDOyRUPHg5aVI0SVJBVFNPRTFESCVIRC9AQGZJV0MlUTpAM0dXVWBjIzEnemRnbHZWWm+Eb2JLgGNcUldfa1tya5VScnJecXxxh0phiH95hE99gWScc0p2Y4N5ZYl/YW14aWpwXUlzTl5RU3Zra1lkdW59f2tQYm1iXXCYZ29ZhH59hmhqjHpJd2V+dlJ0c3V5iXZvg5V/c3Zzb5Rig21WbGZ5cV6Igopzbns7R0IsRz5BS1s3Pzg3O0JPSzNbVTZaS0JLRU5IPyNOP1JNP1ZJSENiOUAwUTs9PEYwH00hVGBCW0VgPR1EYk48S1ZEcjxWUjk+gHJ1U3p0bnVoZWtnlH9fkmhwfk5rZXN1bm2BdHByjnJmT1dnbWZ1ZWB6hlxzT1ZlgmJhcHBikWtxaHeEi2KCeH9tbH9/iXJtRVNoXH1ZZmeDZXdyfn1uUmtvdGKCb19nkHqBXWNjcmxnaWFsglV1hmxmf15uXU9sWW+CjnCATD4kYTNcTjRKaV88OUdCWVEoTUJFSVlVOEQ9KENkKERESjQtLVs0PGk4S1dWLjlKZjg8TE9QNjxJWkFEM2VHV0VGKyBaRkgwNldiZHpybY5nhHVvhnRthoSDLXZybnlzemqIfHh3g4BtgHKPgmSWS3pjj3NhamNqaWJzdl5TdHh7eIqAnKRRSW93bXtqY2VrfWZqeGuCX1t0dmCFj2SIRoFgf15tYWuObZNoiFNqZolyS1hdf3xqZXtbdnVqdXB3WHmAdHltfkYxUylJPj1IOU1GOltIT11cTj8sSFdLClNUQFVPOVovREI3SltaUSguR0Q8ZUZOVUZxNTo1X1I7NlxLXURNSjpCME1SVVBCX1RcXUJLfFtbWW1pVnFtg5F2Y3pva2BnbHx3jnp2aV1lY0NdinVodU1zhG1RaIRzV5dZa11dZ3mFaF13d3NzbXBrgZRxbnNje3Znfm9edHJ/fW1mbnV3dG1/Y5l7W3J8aFVdeFFWeGtjZlV3YWV0amJNdXBmXW93cIp6bXtvb4Q1RVlKPiceaEo6SjQ/NCwhKVY0TVVFP0c9WWRdID1ETCcnWzsrMks2STQnXUs/PF1OWDpFSztDOksuTkpBTD45Tk48OkE7XkpFNVE6OVJLRGxxaXFQPl5zOGBOapBrbX1va352c2xpfmmDXYd2Xndjb2ZsfndbXHN0Y4l8ZGJraYR/b3p8b3V5d2FjaWJVenRXamtxXFd3VGppbHKJU31DhkuYaISBZ2hgfGdgd19pcGNmiGtoa3ZddXNQjYdhW3JWhWaKYGyEaUlXOy8rTktWQCwcdU1GSSw3Yk83Lzs/Z0EwQ0kuS1lHNzsoQkk1ZVImJjNfU2BEQS9KQUBgQlspcj5QUzxSUzg4RUJcUENOITpJV0hdUzxsdWeIW3R7aWVtfGZcgnV/e5OBYnZlZlZpd21bVJJ0YHaTeT+bT2tbYnNLbYJgV2xoZFp3eFxecF5xh21ZdWtrdnpvbZGCfHBdgXBkal6AenFtYkpWYV9zfGyGYWxtgXBwUl+BS4V2YWCOhmxwY3BibY1sXFdwYXIoUDJFPmFHZU1cQEpZU00+QVdbOjc1UjRSTTtfK2BJIV9UPTQpbTQuSCgzVUw9RDxDNzo6OFZRNDBBaTJBRUI8WExSTlNfW2tZOVJQZTNNOE1qdlZ7cXGPZ3RwcZRvZI5pU2FZT2htgnl4X32GdXVYgIxzZGtnaHlzf3RfZWRrjI98cFdyYYpTdF9ueX9te2Jyf3NlaX9bXnhmVYVbamNpX3pwfmOSTVOMdnR1d3NdfHmGjHNZjFxzaWZ7cnZga2FqbI1pSoV1QTw0ZUUmSVhGNDM0XkInSkY8MjJWSExISTxAWFwvQFJkYjZZRVVRLk1VQ0ApT0c0PkY6RCZbRDEaVU1HUlJHPz1LW0JdSkptYGA2aUJAH0kxSzCMd5RciE9xY2ZlXlhmcIFzglVmenRffmVgdm5lZFxngHJ+dmNSXmJhfn6TYYmJanaDbWtjRm9iW3VVe3ZnbFl6cXJ2Y1R+eWR0g4FkVFdohmFjY2RtWIBrmFqJhWZnXl5tblKUaW9jaWdtbXtxeW1xaX9za2pCREM6UFJiOU8jUiszSTk3O1A0Qz1RUiRVOUc0Sm9GPEArXEkyMkRTMFZCNDxhLDdURzZUVUk5PEgtWmA/SlhlXiY+TDtiXzZBN0BAVDQXKDI4R1tZXltkY3ldZ2R7a39abWRZbItfa1dVYGZnalFjdlZncmBzVH10boFoY4WNYmx/bHh7ZHVtWV1ifX56dXRydHVVYFyAiUiIb352hnFWa3ZqeGxjW2dxTGBLY4JZeZ6GcHxWU250gGRxcGtsX3JxZnl/eVxvXkU0WVFXVT88YUAsVEZdR0NdKTk0HlI6U0pOPDZFU0I3L0c6Qj88SE1lUF41KENST1gYWUkpUEZKVEsqQShOWy44NDxKPE5VVjBbXF5BNjMxQ1JZZW1rYnpzcHN4eF98cmZxc4BbhG5lZFxQeY9SXXpse2xjaUVafYKFdUdihImEaVdtbohxbm50eGFbhFGJTWN+bVd0bmlibGOWaWdki1FzaVVfcl5xinBUX2hncHKKbVmBgnFpeGlKd3yGYXFxbm9ucXqCYGo8OShDS0BDSls8L0FjL05XG0pNPjg5PT47PVcuJVhAPEFHOkwzPh1XQE5LTENKMy9BN1tJNz5FQkhEKx49TT1YQlpXVS9DWEhMK2Q2IT0ZMW89K0M0fF5yWpl2a2hkYGCKZElZfWlrgWB4YndmaXt6amWId2Zifm9qb3NsgYJ2hG15fn59eI5kamlnS4RbcFV3X1lwYWNwel9cbXaGW2eBjlxgc2NgcYdXhmNziHJoeWp2aXtVXFVsU2FahlxXcYlrbIN8dGN1VjhbWUoiLjdALj9hSkcxJy4mREkyRVxkUEBPWiFcOjo9SDA+TEdJPU9VVEpTUnBXQTM+PUs3VysnQDQtODZDODpDVFxFR0BLSVkjP0lCMy1QNiVRS0Fda4FRUmJsZHh/cnZxbVdbVmpxVG5eW2Jad2p7ZWaNUYOJemeFZ2FmY12AYGxUbVlZa390dWtnemN7gl5hY1Rlg1uDZZBhal1hg3V+VnhcVnFwbXl7hliGjWZQVWWPbWJhVntrkHd7aFpeVXxmfW9oWXJpUjZNXkdQTGNJTkI1LlgxT0pSOjVJPi5kNTI+WB5WM0c3ZEU3PURGSkMrPU03TkM/VyU3WGJpQ0pQWEhSSkszPTouJjs+RExGPjNRQTs/Njo5Pk5JXYGOdnZke2FUh1d0XoCCdoJtk3ldbmpoUHNVQmdgXjheamJzhHV+f1t0fWVfdlNaYXRwfl1cdV9iTXGHW35rTl1cZ3OMVGRdV25sTW1YbYJ0b2NtdnRrcFZgeHtuhXVoWIV5i5FWVjx8d25Xa296cXhqgHcuWldKR18nVzpVRC06VD84OE1gHnJGTDtCRjA1VihKPDJkMi8/NUJFRkA2TUA6W0BVV1hOQkE+HU9GUEBOKy4YQDUzSDsqbkIwNz8/WEFiO0pUV1k+bEJpf3xriWZgZFl3cXdla0dzblpraIpaclpjcWlscmR7Z2tycHdydGdaVFCKR4FegEdohXhnS1aEZmtxVnNlcWJRZXdzbXtpbWR8cWNTf19tlHqHY35tco5nbF17Y31QdWF5bGNmXnpaaHKIbGhxSVhmYCdRR0Q2Q0s+SjVEVldZR0M6Iys/QFpYNlA6TlBXOlMiWEJCHztZO05DVEUyQ11LQGhWUEdPTx1JPzo/KCNXShk4UT1XVCtAOiopNDdHVEtPPkxAO2JETHNoVFpce4GIUVVUgnNtcGtZdWlYdmVwantwXXJydX5id09qZ4Vpdk5mXpZhbW5RY3NuRWJ9doFbgmuHbEl6ZGVTh2OHZVyCa2tWZHNWY2VthWdgm2VpZmdtfHN+fm9yf1mWY2ZXWHySYnJwfZKGaHVNQi80VVc+RlYlOmRHL0RTF0U8JkNAQTwxKTZQRkEwPE5KOhU2OjI7UEFTKD0hOzBYSVM7MTBGYUk7P0FkV0ZER0o7NFNCUl5LSHhFLz1cLDVVPUBUNilUdnBgWGd/XmFYZnKQcGt7eGKTa3B1coZieW99aGZ4cl6DeGtkcndRcndEb3h2emZaTX54gGB5Ul1ud4hoXVxgkXl/aGx4Y2dgZGxecXBpXm1jbH5WkWpzX39qZWJnc29rYF9kc3d5bHJpTmhlWmJuWGBcJj8uNT4xS1lQUyo+SlBfVFFuQz1FMkMkOUBSVTFlREYmN1NFQ0YpQFpUQFwsMWFLPUE0RkVCLkY5MVdnY009QEk6WB89TzM+TFssKjIoKTFXPEIxdoxdiXJscnKLdHVkelttnUFwcGhobWdvY45ndWB8eHNaX4hfd1x9YFtgYnNtWWtYd3prcIlpXHVYaGFfZ3t+e3FnQ3JFS2lwZIZzZ4OGdF5iU2taZnBKVmNrY2dfU2JoZm1zd2FRgXJbcH6JcH1Xa2Zxh0YxLF1KSTxGMUgtOzYKPDI+QV9HR0pQSUZOGGVcRSlWNkosZylDHUE6VTpVMD09SkhORk0ySF0lSk1aTkNJNTsrW0kyRlVSMgxIMkxSVF9WX1laQSuWbIBifEJkanN+WXeAk3dkVot4a1BcdnFKdlGCb2R8cYJtbmdwiGN2XEhvcmpScXBcVGd3clxueldsglZ/h2dlfWhDanN4XGd8alGAaH5TaXRqV0OFb397dWZ0hG2MUlB8XY6ChnpcT4VShndqc3Nog4NuN1cfSU4zUkE4Ui9QH0ZCOEhAU0tJRjk8RT5UQ0gpUTcvXU1SSUA8TlRAZD4pJCQ6PU1BUEJBN1knRj5OQUE9WUFjRkI/SzdEQUdHSENcSG1CUTVZNXNnc2deZ4VzVX5ceHV2i112gWBfZnFTdVOBdIx3Zl5va39bjoFoil5vVYtPU2CCe219aXKHZ15zeG18aG1xcIZxZnR8eHdRQYFya3eMg3tcXkJ2fn92aGFdaFqJVWhKcGtlW2tiaYxudGNea5ZmcV08XpNLXTsZLkhFQThROEZEOzI6YVRSNClUUEM7KFBVNTRWNl8/OkI6VFBTRDlBOlpSPzFbQz9bODw9K0Y0NzU3M0U+Qmk+S01ARkFENzlBH1pmRExTKlE6kmh6aJBif3Zyb2A/fWN/cX95QXVlf3V1ZltkTGFSU210amJbZl1qUXdhcXpxeUhjfnSKiHBnW2NkYVtyiHtlfHFqaWd2bV5ecHJlV4B8SYFnbn6HfG9TSHqCXWZhYX1uZ5hSdFlobXlmZGZYdXByamd/fFlHWDo9VU88Lz01Xk40LzM3PlQwaDEpXVc+R0hDKxcyYGA8MEVISxZ2VD01UklCST9ITUdGWCYzQTQ6Vz4iOkJBSkk+LDk2PExITzpaTENLNR02TUJoXEmDZ2NfgHpaf2hgZl1UeGd1cHRIXHRVcVNrhnhLeYqac1Ryhmh8XHFAW2tlVWJwaWx3ZYJai31kZm51fVRyR2eDUk9ugnBKTmxWbW5iiXV/emhnZXZfiF5uZ2OPY2Vfa2lXY3V8a2tkYltQX3pjZWSAW0U/QkVBTkBeQSRLR0E8HR9cN1ElL0w/SkA9NSxYWy8uO0Y9SUA/ajhcWUkgQThBLk1RVDouRl5CSDw4TD9HSUZKMjFAQDhFUFVYKi08Qjw3O0kqkmt8YXRseWeFUXttWYyKR212coSBb5F6ZWGAXWRmcWdUfmSNcIB1gXRufZVmeGpza0Zne116bmd6dnF8bk5kTHV5enN7T2hSZIZ9dmdZbX1xT2xKeF5VeHRukHVfc2WAb3FSa2lZZnJqUmZibmxjY2t7b4J+WlhbLUtVWDNLQmApMyFDZ0BCSj5GRzI/TVBWRkZNNjU+K0dSNEg2L2MvK0RFTGIzNlxQTjZTTkM2QlwuMzY5QFFIQUVLJFIyOUY/SUM7WkxFTDSPWGxlZWNdflZ7dWRzaFhYdXVuZGdlTWtza4hZX21uSnVuRmhdY1RxiG9Gb2dYcHlfTkhfaGFfdHJteF9XYWBHYX14c2yDWFp9al9zY1xbb26EZWWDe2xPXFhrYYVPVm5zPk1mgYpjZ1x1hH9qXGqCY0tkZUtESWApTFBJLy5CQjdWOSA8SEZGWS05Wh8/VVVLTC5XLC1HOERHXkc2TDJQQUciGideLUw1PD9cSkdWNVJPTz05MTIwRjxHSC4uPDMxXSZiRVFPS4ZYZ1xNX4pnjI2dipJwbm9qbXdiU3BeYGhkfWd+bmltVHB4e1NQYYJuXVFeXXp7WHd1VmlwbU1sdYVeYWZva3RXcV1nh1JlVGx8bWiAb3h2OWhXXINjilJXd2RvaGdlbXWFZmNhg3ZKSVxuaXNngndrfU5obHQjO0dIVE0/SzxCTT9GUExVZ0w4SUhKWSNaX0lKPEBMS0xKT00uTl8/WTA/NVdcPlRcP0JMMUJkN05JPUReSUxbOy5eQk8zRi1BNTE7GSxNRi5zW3ZoZGiVXW53WU9gd2RmeVxoUG9ud1ZnVGaDZFNeTlR1UW9qYW5aeF5jYXZzPW5MZGhkcnZdXGlPYYBQZGCMYGFYam5bem54ZG5mgmxqYmFueF5sbXBNWlJqWmFVY1Z2cmxkR2JdbnRvf2Bfe2xliXNmXoBtanVPSU9HSTNeK0UpPjZCRS8/VykxTkFCUTI3NTpWIysoVzU6JDtORD4lOkIvS083TD5TYi1NVi82Nj06PE4fL0tJLklWPy5OXTFAUkIiRy8qTH5bb3Nsb3BsXVtoZ3F8b1xEXFNdbmuJcop2fGNXYmlfWXFYUFZmWWZ0c15TYHV5cH6HYYNle3ZIWVVLeI1leINtaWVyeHFxaE55VHR2Vl+NaFV3XElyWm9cdWw9cGSBcHZdXGljgGdVW3pmZntaQ1ttZU97bHBwU0RPU0xIIj8vVVMvP0RPIxpAFEJJVDVCSitPRDVCPU05QzUvQjBNSTJDMiQ1PkhCTy85Wx84LTw4SkQpNT9MaUsuPkI3RxlJNz1YKkRNQiSAZmBkY1VsX3VyhWZcUI91XoaAUl1nV2h1Um59cGhed1VtanxfYVRxYltccldYeWd6Y2lsgYB9X1l2gX1pdXZsbGtcXV1ObGh2f4CBXFF5gYRxR29zfoF5X1hyXIJMc29mWUZgYHxccVNxQ41nOl1aXmNeW1V3fmVpVkBDO0ZELVM8XEZhU0MzM0hCNU1ATS9QSFNQPjxdOkw5HypGS0ZTRjJJQjVHQDU8V1dCQCdcUUwYQD1LNztKMjVCVk1RQFkiYWRHTT48X2hzcItrUIVUYG5wUVxQdH1UenleR1dfg2dYbFNyWFtvh45XX3J9RGthSFJfanpveWpdZnV7Z1lvcX5dXnZiYX5SjF54Z21kd2NfiGldUIlfjHBrbI9EbWRla2RsaFNvdWCJgHd3aXyEd19oc3doX4RXWVJZfn9ocWlVj1ZFMDszQUQ5JmNDRzgkPTlLTkxQXkZSRx88MEMxSVBTWiIqcVBDPz4eMj0zNWo7RENJN1RGKT08O0hKSEVAGkxHLkRKU0hETzpGNHxOd2l5XGpqcFd0SV5Od3BxgmRzamd/jGJ3bm9tYyyDXWVlXG1oXWtoeVJbdV5aX2dnZVd2f0hOeoRFd4RahGZuXHp3hoFonYByWE9QWYBxXmZkdlpvblqEZFh3anBVdo5Tb1uWfm1UWHVRUmlrb2F4WnNsc31hXUxGZmdWWllOKTdGNDE5UVMyRj8uOilSWTg0UVMsPD4yRTM1PSUcTjJjYDZmTzQTSj9GOys3Szk5JUAsTjI6Yzk3SSBUUEgFOilSUUUqWDqHbXFhgXOBbGhzgXprSXZQaWdRb41jdpF3Xm1xgX06WmdXKlxpYFhpbmGAalpWZXxbc2qLb111dmJVcmpPbV5PYn59eW1zalZZXoB7VmliZl+AaGxsV2p6gVVPaXtvdFFfQ2ZEf4NrT2+IcX1gWmdIj2t3YU6BVW5waltmWHZyaDViKCQ9OlFJP0dHYkMzQhI+UUlDSVFXRjkXT0dBM086Pj1GK0gyM00uTUAiVkRFUFhCSUU5JEJWSCxRORtQLl1SO0ZoT0JwanJZTGRpblB0WnN4YliDd2uBal5XZ3aAaX1lW1JgU4twZ4ZSZopmknZ/f2hgZlhnaIVzkURUYoJnT2RUUYpia2dkWmNugHhTeXBea3JpcFqKR3Juc1x8ZlRWak2HeoeFYlk7YYZaZV9vfk5RgXVkhVF4Z3NAZHVnfn1Ydldpc1p2YDRKMC9QQCVNNyYUTjApSUwxTmFVUkQ3PUYpMSZCQDNMLDJLTjFCMTtBSERDLEVISjJOKDc6KTlCHzcgYUJAQkhPJFRTPWYzU3F9dWeJeWGNVk9hW2J2aGhpQU5iWmSAZ1JbhYJyTm1vaV5iXVV/d2Nub5B3dmlhgHNacHZFWW5HSmRxcYNpYlJhdHVscX5pf1xnYHVXYkhyfXd2dnRydF1laWJNU2x3aJdYcH56c3pphH5ZbU6CbH9mSJVqV3uLZWZsVVyGZlpgehxCaGBIVFQ8TlwoSERAPkJDUUY7MDZCMk5FUTMwUUA7SkkpVTdbJ0M7HEkdOVE1L0w6N1QqNk0pXDpNTTs2PUotKldbbmVlgGdiY19dX4R0YnlNf36OeW9+XWFnf1lYbHRcc398bmaFaHiJdldTY3RwjW9iVXxoTmhXYWhZYFtcV2BZcmt8iHNvdHBpZ1Z2Z4B3XX08iVFwb3tiQ2JkRWlVc2SJY29kTGR1cmNPc292Y0txaH9oZ29eXWZYZIl5bYJakmCKikqBYzRHLUYuQVREOEcmLzZLRUc9MFcyRTxHM1BVT0A2bi1NQz1BNUVDa1BHSF0tOx1HTC1WMjhAWS9DS0dISzRaPDpVXW1bk49mcWhiamdObGdtZmJ3cX9wZHJGi2yNWVVubm1rXU5tUlBhb4p4gHNuklFhYndXdXJ2dYJncVtXhlpzcXxLd2ddY3l0ZVRVdFJllW90VVN1Y3tqpF9uWntxWWSBflFhiGZse1NZZH57dWd8Z3N5hmhjf4FgVn5NTGVpVWtsX4pve09Pb4csQCkxQTUnJx1GSEguT0o+OzJBWVE5RytKL0lwNG9GMTBmRjQ6RT1DXCpIPDVQJRVBOycgXkU+Y09cKSlIb31Mc3h3YXBaY1ZbY19bUYlfbUp/amBgdjVZZWWSYniGc1xSdINxfJR2VWh/Y4FmbWJqa0xgU2FaeXlxUmZRZXN4cH1sY3Z3Xm5iRW9RbU1bYHxeVW1kdVZrkWNqS1lvYnJuUXlSWmuCVmpqcntgeH6GcGpfTmNpZXFPZIl4cm5hSW8+YmdgjIZ5WIhyLT5OM0BDKzksTC5CJiopOEBDHzoxRjk8MVsnNj85MB4yLVpkPCVKLTQzNTcnMU89PxdNMlBANCFidXaGa35fdF1faVJtYkVfYXZsgHBeZmFwaF1nb1ZtTHpwg1R7d2RhVVBaUoJOam9tb3dgaWJ9i1NFcXmJdH+DgHZRZ2xmZoJadWxYVUpvZllHbmRbV2NvYVNmeWhoYlhXS3tvaGxtW2JfknhqfnxQY2dxY2VfeU9gSFZsbWJ6fmZrX3JThnpTWm5hcGGBZ5BxJmFQREgpHjxURFpUPVFXPDk/FEJJP0M8G1k3M1ROQkopPFMyLD4/SCYSTSszGE5DQkIaLDUwOGt4TmdzV2RvZ3NpYlNraVZxfVxbWkuJX1hUYFt/Uk1wZWNxaWZPS1tVbEhfZGZuYVx8Yn9iZ2VrYGmBeXlQU2t0Xlt/c3lfXndiXFdedk1yW2NkY2JfXX1nZVxgXHRaQWhiXXY4gnlcX29wXEuLd2lqcXNDYV9kdEhQW2l1g2J1c3BmYFVUbWZgcmNXYnVVamZaYkw/Jk87M1ErMB5TXSAvPjQ8O0QsQCo2HzYzTTw/PBkbN0I5Ljk3SkkzPEJEWTxRKTIZaXI7anFwUnRncWVtemNsfGVUcn99cz9cXWiEVI1gWnV3clpvVVllWXldY1h4W3p5X2dfcGRgaExmcml3YF9UYIhrXVZMWXRgV1hyZVxhjHuASWRccHlsWFtxc2lpZ2tzcWdmZVlZcFp0ZnVxdV5uc0yEjXd0cWFld1ZVYHJYY2VVPVVrb29xXFhtY3ZtfF95iWdvV3Z6XnFrQ0pFOktPMz0fR1E4Pzk2QS85LUdBNT05UDVHMUpOT1ZCUlgqMiNPIx4qH0EqSmZnR1plYWF7i2FQY2pmcYxJXoFedHF8h2xJW4xPbzxQdmdgWUVyYk1ncGNpZ1toc3h0W3FuW19yfkiCempibVxkTkmOaGpmWWFoY1pvam1yY2OAVkZwXFR1ZFGHS2VGa1t0Zn1fS2piR1RagXJgbkRdbWldZmxmdWxvg3SEW0tkY39TZW1oY2x5gGdYgFSFfYByQlVsW2FxY1J1b2JIPlM/UxxENi5QSxpJRjAuITc5SkEqQDgsIUdERjA/JSw9QSEqNk1ZaWtia09bf4B1eUdWYY9hc21sZlI4fFxHbm1zeVdXYXRDaXZ1cng4gmx9UkmFV2Fvc3lqVHJzR348eFxyb2ZuZXKLUDBfXmBXdU9ucWxudmdgbnB1SWNUcHJhWnBkfoR3aoVqXltaZm5OXmpxZmpRV2VvalhigG9jVVpma3BtYF2JXVBKYHZcf2Z5WVpobmNrcE5gXV5tXkRiVG90QVlsTnN4Yy8VSl5bOSpKOkRBPk5OMywSNipDNjhKQzpZSTU2SkApS3t6gImEbGNHZm9nRmFxVWlteYNgaWpxb34+bW5iQGVag2xZQ3ByYnBgeHdKTol2UUtqU2FlZXmFXlNtgl91WGZSZmRwhGBEY2tqY39oZFlIbGpUZWNbWG1iXFdkdmlia31uanFjaV5MbGxhd1pIWkxsWXd2Vlhvd0RrQV14mWJRXWdaVl9tY1daX1VacWJId21OYFhxYGVjTX5xWWl2Z4CXZFxVQHtgdXhUVoQ7MSo5Vkg/V1RCazhPNUs4RGVMRC8/K3V1Y4KAaHBcYVReZEpwd2Y4Yk5cfz1YdFpZiGx2bml7hkllZV93aod5fVJYWnxVVlOVY29SdkhVWWpYgG5ad19cdTxyWlqHXXZrbGJhgHZdVFx3em9Kcnxph09xVHhwhG5fXWFdfXtMZmdYbX51fVlmWWprdnxxV09vf2VMiW5pUmZxblplW4J1XVJqXV9SVGhhkHBSTGxffGpEVFptVGhPZmx/alh/Y3NbZ1hrc11cbFhMbGRjb3FjU1twPlxYcGJydWB2aGpAVVZgaGhrWnGEYFpaZ11ITXd7gWpVXkxMam+HZE9kYV1sUWhxfmt3XmB9Tl95YmFhaHh1ZnhrdFSDaTeCZl9bbVdcXGFddGpscGRUhHWBd14+UXBkXztlU1l0VFZpdF9+UE1LSWtVTWxzd3RWam5daFBbbH95cWdkTVdYb3VyemdVZVlxX2RxWXZPa2RzTktyX2RadWtqUm5VWk5jeGleZ2dnaFRnSG9TeTyCSlFrcGF1WF9gXEVlY3hQW3pqb21thGdUcFxkbFddblx2VVWGS2WFZXxxZWNBYGlpj2pweW9kZF9tY3BUaIBihWhkZ2BEdItub2J5ZWpLXGx1dUtMb1l1SmRlblREaG53X3NufGRIZGduS2B0ZGCGU3p3YmVlaFteX2BgP2dcRV9fe1xxfVtkg2lsXnFlRl9RZ1ZtZlBdcHlWU4ZlZ1lpgmp3ZlRaUml6aGBYa1BSdWBgYnJoWVliamVjZmVYeF1nQmJTVY5penR2YoF0ZmpjZmRsg1F5X3tgbGJIg1VnU05iW1FlTGdjO1xtU25tVGVzVmJ5V21TYm08XGxpXFJwYG5sXndbeXx3YpFoaWVSe1t1eW9ZXzhjc2FbYHpkhVtpXohoiV5/Z3NQa1NqS2R4b1BFboBViWVES3JnflFnZWNeX2hqaXlRRnZVX1taTFtwZW5ddFxBanJbeVdwg2ZhY4FsiWpaW2ZCXV1phmZEVWlngXV1YXhWdWBMb31egElRYl9aZ1xfalpjWlBygndrWmB3Pl9xUmxrTGZabHBsZmpRZFd3cXGCX1xfSktwTVNjXnRmV3VxTWlZWIVnYWZ0WVxwS3ZKYUpTe3d5TFNrcVdbUoFdZmZ4VXlPeUhjgXFsU1h8bXRmYHJpYk11bFt5aWl0cGpih1hyZG16YG9pWnpxXnhXZF1yXXJvXoRYTXNAfmZMVUlrTm1gXW1veFpkWmhYXl5qZW1jW2hVbmBoaIBrZllyYEthaFdjZGR6Todkb2dHU1x2TVZobWxUSm59X1Fda2F9dGhEWVtYaGhIcmVrcVh6Yn5WfVWQVXdfcWRSNY9mM2pwWVlkeWZ+eGFKYW5mcHNuYG6LS22EUXZ4THFgZF97Y11dX1JdZ2x5aV1UamNjaW5pYldac15OeFVlbWU7a3tyQYlOUnJsZlt7ZEp6aHhujV9lcWByM2NjYlZ0XGhkbX1oc2dcYmBuZldhS2Flg3tTaGhhYl6EXWo6c3lTXGxlbGCEWZJ6c1N0b0BNa2Jcd1VdWm1HXEdfcXFYbmF8YjJ0XWBqTGZua1p1VFpial95amZpcWlGd2dwXkU+VG17alNXfE6IhIlrX2t0WVJgV3paZnV6aGtTdnpFgllvZmNhVG1gTlNPXG1YdWJgZXxNgXVkeV9pW3VYZHB2V3FUQFhzZFtlZW9JY2dNTV5lZVtaXmp6P29jbXlYdU9nYGVUbH9UaHNfe11iU2Zkb1lZbHxvhG5tcH55UnJpYUZKXktecFpmUmltTFdPbWdjYmpqXFljYYdeaWx8Vntij2pPYXtmY3FeYVSCT2dsZE9TbVdBa1VvYWBlUVZgUXBfTFtmXWtujXhIXmBuVFtPWltfUHVsTGVKe4BjVlldYnx1dWdRV2VQaXJubUV7SmJvak9SaW1Ra0tvVWZjeGhaaolxY1ZacFVkfWdSiYJtemBxXU2QTGlpbWNjZ2xkY06HbWhaU3Nib01/dGNscU2BbFhRdWhsZVNtYWSMc3SSa2ZZXEFxT3NjZmN8eWRVdFNKbXlda11wd2BTS3RRanFcYXVWVWB6f2JYdkhoY3p8VGdaX29eZ3R+aWZRf2xmZWpxc39ognZjSGZ/V2VndF1VbldFg3SEc3BqYW1bUl56T09uXWx1bFl6cWVkal9IcXA9bYJRY2GAd1Vqi1lkbVqCXExbb1Zpbk9aanBbZ19wbV5sXWxsjF5iWVJcb3FpX1xUW057g0NpaWhadWt2WE1rVHZAXFleaGtvcWGIe19hXmpTVj9ddmFiaVNkc2l0eW9YXoVpZ1VicGRbX3hvbWtQaHZfdG1yZXNLZHBpdmFbSF9tcUx4U2Jaa2Vvg2tabIVvdElqX1hjZllnYXBoanRtZEBtVGJqeoNUTWloT2RuT1NZYHBeZYpUWW91a4NpQmVae3RJe3ReYntCa3Zib2ZWVnBZSmZbT2VxZFJsdYl8U3JoUGmEeFNkbEZHZmdFanZgZW5rR1RdVX1vUWB3WXJ7eGd5W45od15sbVRUYHZEXXpPeVBUYYNZRkxzTXhlY2lWZk97UmtSW12WY1ZcSmGDaXNUYGdXam5tYXZfXnxRR1VqeViCZGJVhWFNjWpxgG50ZXBjY2ZdbGxyboZ1YGt8U4ZWc2RjTXNOS3eCWHVxYnphbE5Pd21hhIRrS2JVZVRPPWY9Xm9XUWJWZ1JiXmN/Z2xZZ19kb1tdW1tnXX2RWml1X1OBb2l8cWNTW3hvYIJhdGeEcGRhY1dMaVtaYmRkgW+HXHFdWohXPlhBU1VkQXhEYV5xaXhdW2p1cWlnY2qGX11caj9hclpnh2k9S19WZV53UWBnaWY6ZWFycGdpendoiFlPY105WGliVmRlcFhyUVuAUlhOVWZvY15OV0lwcWNrcmV7Ul1bbkt8bYFjWm91V0FEaH5NX12Eimtzck5vUmB3ZXZ5RT53eGhqc3JedF1oZ1VXiVRqbWJvaVVsWoFrV2lUaGBVVY1lXFlrWVFjY1xUXVtZaIl6hFqAZ3RrXnBsRWFyaGtXaGJgWHNpaIZreGhdUWc2aGlgYk57XVNsZV1bY3prY3JkamZtXFBzfVFmW3JnnF59f2xkZWN2VGBeRnJ1WHVIZGFlZWJdYXpZiVhnbV57bGB6UlptcWlhX3ZnVFN9V2h6bFZSg1FaaV9tSmBvb1lSZ015ZldRWElsVWpsdGd2e2hpWlJ5bW9Zf19VWX5QVpRzV1FHZXB9Q01hk3JpTj9kYV9dVlN7VF5ib1V0WWB/U290aGGHY2ddZnReP2xRcGNzU1pdSnZHdmpgaWlcaHBTaTZCbVxVYlxSR0JwXHNcaWFkZFtOcH5/WVZZYGJSSmQnYVNwdXVdUFVoR3tda0VTQ3RgbWRrXV9hamqTf0VgXHleaztJhmRSZ1FeSlVcdmtuYnFUVmpeY2B4eVhFV1Rxc1FWSmVicGttSVhzWkdxWXVjXnpNe1hmZlxWXVKEW3d0aWFmbWVIRH02Zl9mUGlmkmV6SXRnZ2iAZ1ZYcWtJbFFqVV5afWp4lGR8V3hVY2xvTVRtXUtiYWZsa1Zcc1pcSWJpQVFLcEJib2ZbaXVhPXZqYkFeVE5gWltvZ1pYW15tUXttNGR0aVxiZnBLWH9jfZVaTl51eIlia1c4Yk9uQ1ZnaWKCfVd+gWFjYlhZeWpZU1ZgclRyZmV0cUtQX2l6ZIBXWl1VdjRadl11iGR3jGpicndiWoBed2eCVFRxT2V9RGp3YlNeVGReWmt+aHp+WWdbSWlRa0hmSG5cWnZdZV9rdHFbd1NWYHRPcmJbdVWKYGV9ZndBW2l1cG51az57VGhmY1BCUnFKVGpRWWRnUWVpTWZWZW9gcnByanVpRlVfYWlVhWFiV1FgY2F/YGFwYGxNTWVfVWVmVlpmUVhsYlpTUWCFbExuVmJYhU9oV29neG9XlGxZZm1ta3NxVIaEcGNjXV89fHZGcmJfa0ViZGRLanRpX5BTcGeFaW1rUFRec2ZfekFMOHdhc2F0YGlnaH9HYWZjXFl8YYxrXmxkeU9EaXFnbmtJZ3llTF1sgUFpU2tsXm12YEx7cWxXc4VgZFBWUGVdaVNgUmZHZV5mRm5dZkNNXHprZVNQZ25mgFdlRmZ7UXF7Vmp9ZnBEbGtMUmxddWdjX2dwa1t3bWlka0NmfmZkWGtfeFRbWIFfWT9Ta2tXWIKQdn2AiF1TgVJRUWBASlhOdGJsal9zal1Ga01pZEtnZWZlV2xXUG5ybV9Be0FshmVnaWaKVFJdgFhqdG90emdaZVyNWWpJZF1ubnp5YVJUZ2VnWXtJWFBfd11kbl1pZk9aaHh4hmpbYWBbaWpOdUNedm1chFtAakRUbVpsT3FFeVp8VINSRGN3cHZwVG9kVmVhellZVoJXeFBrZnd0Y1l+VztCR2yIP1VjfFVsXo5kaGNbck5AX3BYZU10bWJlSktga2xcb3pgZ15gZX9ycFpTaXd/OIxpcURecE4xaGF6X2FudFZyWWJtcGdQQl9yamZiZ1FvcFxpRWVgd19xWzteZWVlWVxPQGBVdD1nhl9iaWtbUW1CcFtiWXpmXVxfi0x0bHxtYnNmb3pkW1dqU1xSa1VMT1haZl9oam9CT2tmc0haXWVjamB5f09jcGxbZkdiSWtPZWdjV152W2JZc2NVYl55YUpqgHZPXWFhaFxSck9UT2xkcVRMWl9lRWpTV3Y9Z2dUWneDdIJWR2FvQlJUaGZVZU5bTF9UbWFegGhbWE5hZ0FLWU9iZWBrWGFRZ2NNX2FnZ1Vva1VOV0lldnpPb2M5XFp2U2tgSVh8X3FwWkxOemREcENUY41wWmJxel5eVG1zQVtNZE1LdV9haXJbW1t0YV1ogWNdg3h2WVhDcmNDdlxeSGpqYVuOTVVuUU91bGplVl1gcGlSb0VcTlODSVRqWmR6bVpfa2xiaGhgV25mPlNZXnaYOGdjXmtkW2JraWVYkWhuWWVlQVVVV09ieWRNUFtJZ3lYY1pXZVZURmN0bntWcE9ufWp+V19SYmZiWVlnX05BV0pTWl9Wh0x2X1ZsWlSAPF1leVuPbjlJZk5rWk1RcD9zdFxKa1lIglJIZmB7W1tnZWVmZFpwW295VopVVmtpY29mhWFTWGpqZVN0gmKAcIdqZHBaaHhvYWVubm5nVFZpcG1WX05KY3ljgl9iUVxNR05jVVloR2NwcWpgV2B9Zl9rYmVdWnJAaVlBUWFjbm9HaG5lakBQeV2HTHxXcFxja1dvXWQ0XHdtcGJ+ZlZwcWxaZnlpSFdWVD2BUlRAcGBbXGtZP0tKZnF6RWxXk3l+b2haV1RsfFtVSGV2d3loY3dOWn5PYWxjdXtpeVJfioJMYWRod4FidGxhRHNsaFGDZE5LbW1ZaW1kVXJwa1NLY3Fza1pUYWF0WVuEfFJ6TlpcYGxjbFpoY0pqY1VaWl1/hTNqcl5xfUpkg0xfWnN2ZGJEeVtfcmRya2VmTl9zUlVSZHlqPGxaal9SYFpmUk5udGtWVFVwU3BsdnNqSGtjW3heWHRaV05TVWxQQWZWYXdie2ByWGNRU11KZFxlS21+eoFiW2ldQ29dSFhdYWF4S15Sdlhbc3h6RWlmYGJ3c3BliFpGXWJ3WGlIc2JchXNPX5CDcUJ4VnhVaVZbbEuJUE9sd1xPUVBmYGhnb1pVZGBlVWxNWnROc0lGSGNtd3ZwU1NueVB3QGhfXmJTaWJxfGNTTn58cGJvd1ZhTl97c2MzVmNdYWVYYV5VgFk7f1JwVWtgcl1WZVpAV5JCZV2ATmNsXlRgXFxxaGpmcXdcb0s7gFtlTEtVbFhbVHVwWWxdW2BsUmmLZGFfaUV+clZhV2ZiZU9ZdFg0XopvV2BsQ1JofFl7VCdtam1tZFxdWVpCTF47P1tfXDh7SFNLd2hZWGRMZ1hqaVc+XUhiXFdLdVmJYWdhZ3N0Q29pYX5/cFhNbng+c1xCaXBbT35VdUdoZ3B6U2pKSVdofYBbZnFuXmJfXVtfWk1vaYFnWlZhalxIVGFtR2VkWVdUY3R1TV07Ymt7Qk5jRWRrS2NMeGRWTGd4U1lUe0B2Wl9bZVRzc1BsW2F7VXBoXWdlTVZPXHdqSFxlbVZMYGplUn5fZFVzamZNc21yYV9eh1dMWlh2Sldkdm18Zl1vSURxZHFSdmxgZGZSWmZZSGZvc2pvcWI9dFFNTotoT1VhamVRZlZyYlRsZ1lta3VtXURkZmEtbFFsflxoYWpiWFF8aG9ncVFiaXeOaFVMUVMvVW1iXEVyaWA7WGhgZGxja1JMaGxpY1tkZ2iNUZdLZ0xmcWFxWT5rYVhZZ1NndYN4Y2VaWG9bZ1B4W3NUVHdWRk9vbVNWbHdfam+FTVVYblxmYmBiclBeTGRdc2BZXH5GVmFWaV9lYl9KY0JVaXWIWVJpgHpPXm9wallqcFF3cVRwbm97YGY0c3J3UHFyVXJoRGpTRGdfeGNuaXJRZF5rZVZbfERsdWqCcGdYZ2xgVExkR1g3b3RigHdpXlpqXmprXHNcYVBchVFoWDtqV2ZxZGZRbF0+bnN5hW1pc1FEWHZVaGpkSmZZfXNafmZEX3xSX0lMUktWfmBtc01SbVVsfUdaXVdWWGBjcGBzVkxbaG95ZW13U12Pb2lvSVVPZ1piW0RvQlRKUWR1RldCVmFtPGlQS2FrXk5eVGpycWBzT35PPndUYk+If3picV9zWXtYWlhjWmhYbnphhnOEX0RUVlA7ckFwhVNnWW5MXnNfRHVKYWpii21damRhZFlkWEB0V2NTVE5wdGFXQ25VTWFaRklmVWliclJka1VzRFJDU11uXVZGS2VvWXRQWVt6YkFwf1xRb4FuRG1nUHZndk5nUWR5SElwYHRSYWxjQpBkSWVncXBcQ2hEdVNrVVhSbFVtVlxhY1BsW2lgallSZ1h5YUlWT3JtX2Veb2lsXVVrenN7Y09Rd0B5U4FfbIhaWlRPWlZLXGhRXXhIgVRjdntoVFNWgFllTkxgWlxHX3pRbyVSP3VvTmV0d1k6UW2EX1aJZ0tecV9tRUhTW2ZrilNbVHJzWINUcXlJajFuTWltc29hWV5NXFtSQkoqWmYyZF5MWHJPYWZScWdbiHFDWYpPYXVrbWxgUmdZV3lZfWRdQYRgOXBfUHA0VFtuhlxnjmBoS4FUZGRhWGR+hl1YUo1ic2yFW01/b2d6aHpkb2laXFlkWGdnY2NWW0NeT2FUPYZceFd9TGNNjFtuZ19od2tiaYBZQE1OUVFfZGRTcWl7blp2ZG1sXmFdUTtUY3JtW1RdTzxFd39sX0hdam5rdIFZjz1SY2ldV4VWTnxucmNIYUZka3JebFBwa1JocmFRYmlRTmhthGtLgnE9TlduN11tL2xuUUxRMlpjS3BhZFlsdVlsbWd8U1hSbFtUfH5aSH9nZ2FSWGtYZ2BNe2plaUFXRWJlYnNGUmZkSXR6Z0ZiZVt2XYNtZG95b15UTDZiWVpxXoBWT0psc1VNeUdxVmZyaFp3ZJ5CQnBfbU1gZ1ZjSGZ4Skl0SW5gWHhvZDtsTVxggFtHeGxseX1QSG5bXUxpZl1IdGRyPGBTYG9mYGBFUHNXc21uZVhdajt0V15eX0liaTxJbmtkVGtLXUlcTmxnVnJPX1VsanVhLVh6Wj9naFNbUWhgS19TeG5dYXBcbHhXe3ZjWGNbUmhOWVpIalt1W1hQYGBsYINnTk1oTmlub1BvZVVdZ1RkeHBhY1ZXRWNrXlBgdm5fgo1XW2tQbmFmVVI9eG9rZThSW01CT2Bgb4JrXH5EPFBtYkxTSkp6XX1QaGNuZHBpTWxdUmtvV1lIQVttVXdcXFpwT11WVmBdcV9pYndaWmxaaIdPeVd2a2ldW1NfXGJHX3RvX4tVXkZYfVlFbmZtWk5caF5mVmZfU2FYaW5oQ09UUVZva1hpZV5zVGBNTkhOYFpaWn1MSlFeaGpvXVh7MGBmf0NYSEBcbXNWalxoc1xxSmpxb0tbZGdhd0lbQmpomHBlY1phZD5iYX1dUmRgXUlcVVtrVFtoWotjSlFPUWhMWXJWakJZUGRNgkNybmRgf4lbYlZLZ2NEZ2RVVGZ6ZmxRWGlIY2deZGBUS111cFlZWFhkcYVRamhZTmSDZFJcTF9rUydjVlJSZlhvb1pWYVxBf2tXPlxVXjpXWFtbYHlWT0FWR29db3hQWXViaHBuZnZeaFxwU0JqTUx0b1kraGpoZ1xYTFNkZWxHQ1hNYkhzUXpoTYJjYl5naFBbYWlpYlVVS2lUXGNfX09jWV1yZ1VcelpfamJYUl9qdUZ9Wm5SQ0hZaF9bcl9klF9TZ2tkYXh2XVRmVG5mjHhMVj46YUp7clpZeHxPTVpmVmaAR1dHUVpSaGFkWltZW2Y+ZFBZRFljZ0tmclZfPFBjb1SMZEl0SWRPR29afE1EVpBtaGlWjWZlb0lQWm9IXVtEVmhFd2ZkX0xTZVNiT2ZnQ2BFP1SObHZpYm5UZ3NqdGJ7W4NoWEpRTl1JdWBgS1E5ekZId2VhZG9gRGtmcklSZU43Ym5caGVfYXVObEpRc0pah3BSVVx1TkxrQk9dXkdlaFN7ZE16VmJWaVZXXFZxSV5gXG9FaElWSFlVemNmTGt6bUhXYFWKVl5UYnZgW0xzXFs3XFg/b1V/d1J2elVNOmVOZlVRVUhVUl5gTHFceGJfVmlfbXpSaWhmV1dUVFBdUWZfYVpfWmxXZUhqVU9LSlZ4UzllS2xXWnNpSUxAi1ByVUxfWWxsVEZKN1peS0leVFtYY1VWPl1gW39hXGeCYzlmTz57d09PYU9cUldGbHNdXmlefEhtXEuFh1tmVllLSX5eX1FiRVFKdEJKO09Wb1tXY1eHVGVsVGFWY2BcS35oQ1dEa15eUFlscG1EW2NSQkh4Sl9cXFlsX1RfSWZTVGdXWHJOZ25yg1NQbG5RZoxgbnmJYnNRXlY+Q2VmTHlLYldgbWtqaEhxTFxYZFZbekheS2pSX0h0X2BsSVRhQEJQS1hna31eYV5kZW5uZ3hfVFZcTFRLZGRAU31pZlNjXlFWVkVIW1BZQ2yBcHFpY2BPamlWZ1JTa2VaWGE/UUlecWZVUlGAX2E6Sl1WYGBoPktcU1lgUWFnX2o5VG1PTVxeVX1jT0ZlToNlaGJxNUpweEk/YWZhXT9YWlU9aG1RW1ZWZmdwcFuOeFNgPF97jVxkaIBNi1lKWFBlQmBpd2l2VGU4XGRmQ1daV2paYFZwcVmOUW9Oa2pNXH5QZWRdQGxecWJfZE14V1h0YlplaFxuSGJraDhcSXRXcklkXo1ycYBjXFpjL15iW0RbRHxZO1ptYU5SWVZIXUducE1SV11iZmV4X0hCemdhZWFlWHBVTkFac1ZGY1N4cEhbUUpdbFxVOFNnR3RUYVdKZVRQNXRecWhxVEdrYFZqY2lMbl5wbmpcanFoYWpVeEFeV1NjS4JHTkxhb2d3UGlZYnFBgFtCUl9SO19RaUuEZmFoP1V8WF1Wd1lIiUZcT1JMVG49c3BmYGJ2QGpRbFNqQ0FcdmdnbFdoVFhaVFxZUltgS2VVYVJvbkxndk1PakdQTGpSWVFxT0ZFaWtzSFqHWFRdZ2ZTVFlRSXxXWFhcZVZxaFpScFtIb1FsM1dxXmhOZF5igHRra05WREhPXUldW0p4R3E3W0lSfFhLZlhgTk9Qa1pMYF9nVVxlTG1eS0tcVGpZY09ddFtUT112Rl1AV2JDVmNgY01jU2o2WF90X2Fkc1dGQmlhWVNgYWZLP05GRng3ZW1uYnR8WGVzT1lTZT12Zmc1THdaQGFpZltxUWdgW1dYXlhqVHhUbW5gX1FVYV1xVldBaGdub2tsaGo+S0hzUFNdSGQ5SWFIc15xY11MbWWBa1diZXF0W0k+SlN3d25yUURMO0pVYGBSZ1JeS3BeaUlgZztxSGF8bkRack9XV2dDaFNdWmhddm5QdWNgbExGXlOBUF5hckxCdV9rbG9XUjtMXlFKXnRcSnNQd1lfeEZLWFuKTkdNYWZRXn5eY31RUFVUPl9hWmFiR2JnQnZISmFmamdUX1hgXlVXPmtiNmtcTUxRTVB6Y4BhZ05aXGhcY2NYVlJwWGNabztiSGRbRGNhWVtgcVhuXXNZUkpdUHVOUWdxam9cXH96aXBsSVx3aVx3Y2pkZmhzdVVjc1tHTk9VUG9Yc0pXX2txVG5BbEZlcGxBVmlpYjhydWBhZnZhWmRdXT9mcW5tXGBxbHZSUldNR2VkYWNEVVheRE1Wb2JvW11mWlNEU2tyUD9tXkYoTVVJaU9dhV9bW2hmTFZSWHxnXHJgQXlaN0JwQnReaVlmYlxLYz5tYGUwSlRoTYhYTFpNSW5mZnNlS2lKVVxaPkxdU3BzSl54W1ZsWHNTVWpfXzxXbFBpYVp0V1hZXmpEbF5mhlRIYGNsVE9DRlZbgEBjUWFUb25bdWp1XG1QToJKVj1PTFJiZkxPb3pyQXF8QG9hV19kcXBDUl94L1NDRm5UNVqAPmZ4XH5SdnFcREw1Z2VeW3RiU1+AZ1ZcZVZUXHdqVmtdY2E5KWFOQU9sY2pkTWpnW15qUG9mXXdHVVFjcUyVUWNdXU9vTj9KdXI7aztcSGxmbVhZQ0ttY15yR2lJdmZtUYJ/ZHFYR2pNc29hYG5hVkNtY4xbYmJoTFtrV2peZHBZRFhPOVtgbklecFNmeD1hcFd0Z3tnfGJFUm5uV3tXZWRGW4VNZ0lNRW1OclRfZEFgY3BMT2h1U0hXS2NKbWBuMz9zUERZYVplYmF0XFxqZk1bZFNURSxWX0p0S2xkgmZEb3o+Z2tZM1dTdltVUmJdT2FTMGhmYFVbalJrQ19dbk1PRVNhPlVnW15DW11aX1dVS21IX3tvZWFaTVhmY2pxWmA8g1VoVVVYRzJwZk1kalFjbkRmY3xmVVd/VmZYb3BcVlU/Xl5PPWBiY0xjWWtMcHZeY2pLVGB/SHhZXHF/ZHBNU0VUZmB6f1pRcHJkaGZMSFxZYVpAOWlRWVNNTG5YZ2pial10am1NYT10UlRFXFh7a1RANktGYlpdTF9EW2tWZDs5Ym5YgURRX2RSSmdeVmVaWllOTVNdPGxdSnhdRndzTVdUPGJrZ11sSXtPUVJRWVheTl9KaWhcUWJNXVqJRy9RP1BGTUptW29dbFd3ZE9nXVleaThWaGBJNHlZdmpPMlRcZElfX21XZGFrTihYWElDUlpeNT5vWVxGXFZSQ01+VmpZV1FzY09WbyxiZU9fZUdrYVpeaIRnamB9Qz9fZzBcWWlkPUpPaWNSX0p/Zmp0bl1Zcl1Pfkw/bVBke0VcdWhZhVtjeG1zTXFfUGBffGNPS1tFUFhVaE8yP1xSR31qW2BXR25qOmBiV4B+VlhWUkxlfXZpMzxueGVXc2lvPGJ6ZWxdXnRRT1RcQWhZazhrc2Nda3JlZnhpTnJaXV5selx5X3RfVH1SUUdydmJLXFdKVGVSYT55VWtfY0lPT1xzY01dW1ZcaVBWbWRydEVhU0hPV1dSXIY/b1xVOmlEanpGcFw4SF9jQV1qbVVjbmprXlphT29CU1tkZ3VdUFpXZUpZeF9KVjZbeEhDUWx5ZEZceldeYEJtazpFS2hPY1ldZGBbYV9YVHxUc1BqelZQVFthW1V9WFFqanR9Ylc7TF9IQV1pWGtmb4GIaFRdd010WWBORVdyUHdSSmBnX153XVRJcVVWbn9gWVxUVlZrWnNaVnFcWlx1YXFYbmBrbExdbG9xXnZRQldwSUM/aENlVk9LX09cY2ZsX0pkZ1lXhkZkblZZVVxrWJFUc2VedUFjUFRUS0BiW1dpY1eQbYVVYEdWUo9QWENlTGs9WjxTV1JTbIFiTV1Wa2FBbmx1U2FIW2JRYV5Uc1heQ2RTbEVjNmZZYlFLVF9lYUx7YVFjYFlXbHk5cFxgcy5pcVBEdz5jbWJlV2NPUlxBZTFiY05HVWZhSV1gX0tea2Vjd15NTV9DVmNvQV1aXF5bc3GAW1VLU2hqZ1BQfU10Yk9HUGNMdlhnZndUXURdb1+DZFJjQ05HXFtwWkp2KVxfW2RdZFFDW0pPb3ZvbF1tYn1MZ0ZnPkdGYGKFWmleZ15uSjJjPXJSSolbWGhpb0VlV0xcPWtXU1lZb0lVWEleT0NkdlxaWVNvXTZwbGYsW2piX2tecF5dalVJW2Vra1pYUWA/XIxCXmJkS2RSQ2tnS1JRP2hpVltdX0RkR2dJRVtaXUxfYG9eUURBYWlMYFhoajVtYFJTXFNLT0pyXIJiZUlYXVBTYmNFYGVRUGMwW3cvaWVDZGxHT1xsUltQXG1dVVtOSnB3PWVqR1NSfHdMQ2hlcEloT2ZbfGNWXlpIfHZYZ35wVlo+aHBxZ2FKYVFkTmRyYmFreVlkdWc5T2hVdHtRSlVUdUpoc2liWHtXa1g8VlhZUGZoVlZJX3NzUX1VSkRJYVdQTUlMbHp7Z1NQaFdifF+CSGNgSml1gWI7Y2hXX1NZbHNFUkB6ajlaVk5tbGBQUFxTW2VBTlt2aVtiWW1icURNYGOEPFtaX3lqQHV1YEBZY2w9Tm51Ym9ja15jRmdGZ1RhS1NhaG5IQkpJdnJKeHE/Sj9aW1s5Q2BmOUVsRltFaTlWa2VTT1dFWVpUbEk+Ul1ZWUhKU1FuYFJuY0QkRWVqP2Zmc2tyY2NVaURYZHNTa1dsTWdZR1hxSkJiPnV1bVt3clJzS1g8XVZTWFFccUlqX2FaT2JkTURcaGxvYVZbRk9aVlxDR2hNT1xLbkVbTl5SWnBPT1V0WXBYb2JkQkBtbYRCY0lOUmFQW2luZ2NYUWRJXUlaSVRPTVkyPGldT2tQUU57X15jO1FjW4BSa2ldYFY5YWJlXGtMdEpZZlJoVV1YUYFNNE1dVGxsVT5FWkBVc2FcSV5WX2dqXWRSbkxXcFNEVHM0XVBYVWtcbHFbVWFlR19WU09QcFRuXUdeRmVXaXM9U0Z/U0SBTj9HXVtMUlxxYFFXaHdIblU/PHFzUVc8aFpAXkNkSGBQMmxsUl9iY3hiVWJTSW9kO09nQE6IVW10S19+YoNQeVtVZllZYzxNZ2thX2FrQlJZXjdFWmxTT2RValdIc3BKYVVlTGlvS1xvSk9mWEBVeH5QS1N5aXRsREpPUk9RZl1vX09eQTNmbFxURG5jYFtTSF9RU3haMVJKWEJiVlNdWVhXWmBeblFfhFpbRU5ZZGZgaEljW11USkZgY1haTmNbVGllQFtKXSVeZllHfG5RVjliQ2ZsWUhwWlxLXldEcXhsaXhJSFNfVUlaWWlbOmF1W2tSZE5WVmJMQWJiXGpXX1RWYIFnZGgyYGpcWkpTTGt0e0xPTklJUmlObHJfb0NRXl5zSVFZUklSVnNJaHBSX2RhXE9mVFtdaXtOW0F0W1VbXE5vZWhPTlhoY01mSk9dRkp1coFiZVhUaXJoTGFNVXZGf2RSXE9RXFVLV0RFRXdhZVtjbmF2WmRmSls7WFVUU2NLemRNZWtgSYBlRV5WWkZbTFRhUlVoS09FTFxlTGVcQ11uOnxQPl1oVV9+Xo1wW19VXmRTQ3FrQl1sak5rWmFLEk1jV2VtVVM1QENkVVFPTWpcazVjUlVxVGNJWz9ZYW1MUU9WSjVIWVhkaFM/YVpWb2JcXWlOS1ZGWVxZVHZqWVxyUEpeYWJoTkJQZEo5XVE9W1R3XGRaUFJtZ0FFRmw9aGFdUm5cQkY+b3JtWEJISVlyclI0Rm5eVFNNRn13TDxdV2VoRnBUZFVqMmZMW29MSlRTSFxdYkxKWFZWTmBKWFVZbkQxUEYneGNlVWFTaF1ZW3NdSGBiV1lIXEVWT2t0RlpVYlxTXFZ1TF5jYVVxNkdlS0pSTWVpW2xCW3FrclBqU2RwTDp5YlhXNl1RW1ohYl1fV1tdX2JfeU5Ud1dqXFZrY0BdSXB4emBSX0qCbl9rUkc0W1ZjWmJoQWlTY2trXF1pQEpVQ1VUW1lsZFlUWVmFQUpIX15QaWBqbjZmRF5ZWUVrRGc="), mask = decode("AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=");
+  const W = 200, H = 160;
+  const at = (x, y) => y * W + x;
+  function bitmap(canvas, values) {
+    const ctx = canvas.getContext("2d");
+    const img = ctx.createImageData(canvas.width, canvas.height);
+    values.forEach((v, i) => img.data.set([v, v, v, 255], 4 * i));
+    ctx.putImageData(img, 0, 0);
+  }
+  const source = document.createElement("canvas");
+  source.width = W;
+  source.height = H;
+  bitmap(source, gray);
+  function base(id) {
+    const ctx = el(id).getContext("2d");
+    ctx.setTransform(2, 0, 0, 2, 0, 0);
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(source, 0, 0);
+    return ctx;
+  }
+
+  // 每一列都取自原样本。空白区用斜线区别于灰度为零的像素。
+  let timer;
+  function stop() {
+    clearInterval(timer);
+    timer = null;
+    say("play-lines", "逐列扫描");
+  }
+  function scan(n) {
+    el("lines").value = n;
+    say("count", n + " / 200");
+    const ctx = base("sweep");
+    ctx.fillStyle = "#102534";
+    ctx.fillRect(n, 0, W - n, H);
+    ctx.strokeStyle = "#1c3848";
+    ctx.beginPath();
+    for (let i = n; i < W + H; i += 10) {
+      ctx.moveTo(i, 0);
+      ctx.lineTo(Math.max(n, i-H), Math.min(H, i-n));
+    }
+    ctx.stroke();
+    ctx.fillStyle = "#55f2db";
+    ctx.fillRect(n-1, 0, 1, H);
+    if (n === W) stop();
+    if (!timer || n === 100 || n === 146) say("scan-note", n < 60 ? "还没扫到椭圆。试着向右拖动。" :
+      n < 146 ? "暗区延伸到青线，右边还有多少暂时看不出。" :
+      n < W ? "椭圆两侧都已出现。继续看右边的背景。" : "200 列拼成了完整切面。上下看深度，左右看扫描位置。");
+  }
+  el("lines").oninput = e => { stop(); scan(+e.target.value); };
+  click("play-lines", () => {
+    if (timer) { stop(); scan(+el("lines").value); return; }
+    if (+el("lines").value === W) scan(1);
+    say("play-lines", "暂停");
+    say("scan-note", "沿青线向下看，每一列都有不同深度的亮暗变化。");
+    timer = setInterval(() => scan(+el("lines").value + 1), 30);
+  });
+  for (const [id, n] of [["half",100],["full",200],["rewind",40]]) click(id, () => { stop(); scan(n); });
+  scan(40);
+
+  // 圆柱长轴为 x，半长和半径固定。两个画面使用相同的绘图比例。
+  const halfLength = 76, radius = 30;
+  const toRadians = degrees => degrees * Math.PI / 180;
+  function path(ctx, points, stroke, fill) {
+    ctx.beginPath();
+    points.forEach(([x,y], i) => i ? ctx.lineTo(x,y) : ctx.moveTo(x,y));
+    if (fill) {
+      ctx.closePath();
+      ctx.fillStyle = fill;
+      ctx.fill();
+    }
+    ctx.strokeStyle = stroke;
+    ctx.stroke();
+  }
+
+  function updateSlice() {
+    const angle = +el("slice-angle").value, turn = +el("slice-camera").value;
+    const theta = toRadians(angle);
+    const along = Math.sin(theta), across = Math.cos(theta);
+    const yaw = toRadians(29 + turn);
+    const project = ([x,y,z]) => {
+      const depth = x * Math.sin(yaw) + y * Math.cos(yaw);
+      return [200 + 2 * (x * Math.cos(yaw) - y * Math.sin(yaw)), 110 + 2 * (.42 * depth - .86 * z)];
+    };
+    const inPlane = (u,v) => [u * along, u * across, v];
+    const profile = [];
+    const extent = Math.min(radius / Math.max(across, 1e-8), halfLength / Math.max(along, 1e-8));
+    // 截面中的 u 同时受圆柱半径与两端限制。
+    for (let i = 0; i <= 64; i++) {
+      const u = extent * (2 * i / 64 - 1);
+      profile.push([u, Math.sqrt(Math.max(0, radius ** 2 - (u * across) ** 2))]);
+    }
+    const outline = profile.concat(profile.slice().reverse().map(([u,v]) => [u,-v]));
+    const main = el("cylinder").getContext("2d");
+    const face = el("section-view").getContext("2d");
+    for (const ctx of [main, face]) {
+      ctx.clearRect(0,0,400,220);
+      ctx.lineWidth = 2;
+    }
+    const ring = x => Array.from({length:65}, (_,i) => {
+      const t = 2 * Math.PI * i / 64;
+      return project([x, radius * Math.cos(t), radius * Math.sin(t)]);
+    });
+    path(main, ring(-halfLength), "#57768d", "#1a3447");
+    path(main, ring(halfLength), "#819fb6", "#263f52");
+    for (let i = 0; i < 12; i++) {
+      const t = 2 * Math.PI * i / 12;
+      const y = radius * Math.cos(t), z = radius * Math.sin(t);
+      path(main, [[-halfLength,y,z],[halfLength,y,z]].map(project), "#57768d");
+    }
+    const margin = extent + 6;
+    path(main, [[-margin,-38],[margin,-38],[margin,38],[-margin,38]]
+      .map(([u,v]) => project(inPlane(u,v))), "#438d89", "#68e1c32d");
+    path(main, outline.map(([u,v]) => project(inPlane(u,v))), "#73e9d1", "#48daba40");
+    main.lineWidth = 6;
+    path(main, [-20,20].map(u => project(inPlane(u,44))), "#ffca76");
+    face.setLineDash([5,5]);
+    path(face, [[18,110],[382,110]], "#365366");
+    path(face, [[200,25],[200,195]], "#365366");
+    face.setLineDash([]);
+    path(face, outline.map(([u,v]) => [200 + 2*u,110 - 2*v]), "#73e9d1", "#24544f");
+
+    say("angle-value", angle + "°");
+    say("camera-value", turn + "°");
+    choose("angles", [0,45,90].indexOf(angle));
+    say("plane-note", angle === 0 ? "横切时切面垂直于长轴，截出一个圆。" :
+      angle === 90 ? "纵切经过长轴，轮廓的上下两边是平行的管壁。" :
+      extent * along >= halfLength - .01 ? "切面已经碰到圆柱两端。上下轮廓逐渐接近平行。" :
+      "斜切穿过管子更长的一段，轮廓是横向拉长的椭圆。");
+  }
+  buttons("angles", i => {
+    el("slice-angle").value = [0,45,90][i];
+    updateSlice();
+  });
+  el("slice-angle").oninput = updateSlice;
+  el("slice-camera").oninput = updateSlice;
+  click("slice-reset", () => {
+    el("slice-angle").value = 0;
+    el("slice-camera").value = 0;
+    updateSlice();
+  });
+  updateSlice();
+
+  // 屏幕坐标换算成原数组的行列，放大显示不改变取值。
+  function picker(id, render) {
+    const canvas = el(id);
+    let x, y;
+    function set(a, b, check = false) {
+      x = Math.max(0, Math.min(W-1, a));
+      y = Math.max(0, Math.min(H-1, b));
+      const ctx = base(id);
+      render(ctx, x, y, check);
+      ctx.strokeStyle = "#051826";
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(x-7,y+.5); ctx.lineTo(x+8,y+.5);
+      ctx.moveTo(x+.5,y-7); ctx.lineTo(x+.5,y+8);
+      ctx.stroke();
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = "#fff";
+      ctx.stroke();
+    }
+    canvas.onclick = e => {
+      const r = canvas.getBoundingClientRect();
+      set(Math.floor(W*(e.clientX-r.left)/r.width), Math.floor(H*(e.clientY-r.top)/r.height), true);
+    };
+    canvas.onkeydown = e => {
+      const dir = {ArrowLeft:[-1,0], ArrowRight:[1,0], ArrowUp:[0,-1], ArrowDown:[0,1], Enter:[0,0]}[e.key];
+      if (!dir) return;
+      e.preventDefault();
+      const step = e.shiftKey ? 10 : 1;
+      set(x+step*dir[0], y+step*dir[1], e.key === "Enter");
+    };
+    return {set, refresh: check => set(x,y,check), right: () => set(x+1,y)};
+  }
+  const pos = (x,y) => "第 " + y + " 行、第 " + x + " 列";
+  for (let i=0; i<9; i++) el("numbers").append(document.createElement("button"));
+  const pixel = picker("inspect", (_,x,y) => {
+    const x0 = Math.max(0, Math.min(W-3,x-1)), y0 = Math.max(0, Math.min(H-3,y-1));
+    [...el("numbers").children].forEach((b,i) => {
+      const a=x0+i%3, c=y0+Math.floor(i/3), v=gray[at(a,c)];
+      b.textContent = v;
+      b.style.background = "rgb("+[v,v,v]+")";
+      b.style.color = v > 116 ? "#000" : "#fff";
+      b.setAttribute("aria-label",pos(a,c)+"，灰度 "+v);
+      b.setAttribute("aria-pressed",x===a && y===c);
+      b.onclick = () => pixel.set(a,c);
+    });
+    say("coord", pos(x,y)+"，灰度 "+gray[at(x,y)]+"。"+(x===103 && y===81 ? "向右只增加列号，行号没变。" : "点数字移动，或选中图后按方向键。"));
+  });
+  click("home-pixel", () => pixel.set(102,81));
+  click("right-pixel", pixel.right);
+  pixel.set(102,81);
+
+  const edge = i => mask[i] && (!mask[i-1] || !mask[i+1] || !mask[i-W] || !mask[i+W]);
+  let view=0;
+  const pick = picker("roi-pick", (ctx,x,y,check) => {
+    choose("views",view);
+    if (view===2) { ctx.fillStyle="#000"; ctx.fillRect(0,0,W,H); }
+    ctx.fillStyle = view===2 ? "#fff" : "#ffcd5b";
+    if (view) mask.forEach((v,i) => {
+      if (view===2 ? v : edge(i)) ctx.fillRect(i%W, Math.floor(i/W), 1, 1);
+    });
+    const v=mask[at(x,y)];
+    say("pick-note", pos(x,y)+"。"+(check || view ? (v ? "点在目标内，掩膜值为 1。" : "点在目标外，掩膜值为 0。试试中间的暗区。") : "先选一点，再打开金色轮廓。")+
+      (view===2 ? "白色代表目标，和原图亮度无关。" : ""));
+  });
+  buttons("views", i => { view=i; pick.refresh(false); });
+  click("check-pick", () => { view=1; pick.refresh(true); });
+  function resetPick() { view=0; pick.set(32,35); }
+  click("reset-pick", resetPick);
+  resetPick();
+
+  // 像素中心落在多边形内时写 1，和同一张图的参考掩膜逐格比较。
+  const vertices = [];
+  let annotation;
+  function rasterizeOutline() {
+    const result = new Uint8Array(W*H);
+    for (let y = 0; y < H; y++) {
+      for (let x = 0; x < W; x++) {
+        let inside = false;
+        for (let i = 0, last = vertices.length - 1; i < vertices.length; last = i++) {
+          const [x1,y1] = vertices[last], [x2,y2] = vertices[i];
+          if ((y1 > y + .5) === (y2 > y + .5)) continue;
+          const cross = x1 + (x2 - x1) * (y + .5 - y1) / (y2 - y1);
+          if (x + .5 < cross) inside = !inside;
+        }
+        result[at(x,y)] = Number(inside);
+      }
+    }
+    return result;
+  }
+
+  const drawing = picker("draw-roi", (ctx,x,y,check) => {
+    if (check && !annotation && vertices.length < 40 &&
+        !vertices.some(([a,b]) => a === x && b === y)) vertices.push([x,y]);
+    el("draw-apply").disabled = !!annotation || vertices.length < 3;
+    el("draw-undo").disabled = vertices.length === 0;
+    if (annotation) {
+      const counts = [0,0,0,0];
+      annotation.forEach((value,i) => {
+        const type = 2*mask[i]+value;
+        counts[type]++;
+        if (!type) return;
+        ctx.fillStyle = ["","#ff962f","#55a5ff","#39d79c"][type];
+        ctx.fillRect(i%W, Math.floor(i/W), 1, 1);
+      });
+      say("draw-note", "蓝色漏圈 "+counts[2]+" 格，橙色多圈 "+counts[1]+" 格，绿色重合 "+counts[3]+" 格。撤销上一点可继续修改。");
+      return;
+    }
+    if (vertices.length) {
+      ctx.lineWidth = 1.1;
+      path(ctx, vertices, "#ffce68");
+      ctx.fillStyle = "#ffce68";
+      vertices.forEach(([a,b]) => ctx.fillRect(a-1,b-1,3,3));
+    }
+    say("draw-note", pos(x,y)+"，已加 "+vertices.length+" 个点。"+
+      (vertices.length < 3 ? "至少需要三个点。" : vertices.length === 40 ? "可以闭合核对，或撤销后修改。" : "可以继续描边，也可以闭合核对。"));
+  });
+  click("draw-apply", () => {
+    const result = rasterizeOutline();
+    if (!result.some(Boolean)) {
+      say("draw-note", "这些点没有围出区域。撤销后换个位置加点。");
+      return;
+    }
+    annotation = result;
+    drawing.refresh(false);
+  });
+  click("draw-undo", () => {
+    annotation = undefined;
+    vertices.pop();
+    drawing.refresh(false);
+  });
+  click("draw-reset", () => {
+    annotation = undefined;
+    vertices.length = 0;
+    drawing.set(59,81);
+  });
+  drawing.set(59,81);
+
+  let dx, reveal;
+  const compare = picker("offset", (ctx,x,y,check) => {
+    choose("shift", dx>0 ? 0 : 1);
+    const kind = i => 2*mask[i]+(mask[i-dx] || 0);
+    mask.forEach((v,i) => {
+      const k = kind(i);
+      if (!k) return;
+      const color = reveal ? ["","#ff962f","#55a5ff","#39d79c"][k] :
+        edge(i) ? "#ffd465" : edge(i-dx) ? "#72edff" : "";
+      if (color) { ctx.fillStyle=color; ctx.fillRect(i%W,Math.floor(i/W),1,1); }
+    });
+    say("key", reveal ? "蓝色漏画，绿色重合，橙色多画。" : "金线是参考，青线是预测。哪一边在金线内、青线外？");
+    say("show-errors", reveal ? "只看轮廓" : "看误差叠图");
+    const reason = ["这里两边都没画。靠近椭圆边缘再试。","这里仅预测涂了，是多画。看看对侧。","找到了！这里参考为 1、预测为 0。预测向"+(dx>0?"右":"左")+"偏，漏掉了"+(dx>0?"左":"右")+"边。","两边都画了这里。往边缘再走几格。"];
+    say("offset-note", check ? reason[kind(at(x,y))] : pos(x,y)+"。请点漏画处，或选择一侧边缘。");
+  });
+  function shift(i) { dx=i ? -16 : 16; reveal=false; compare.set(102,81); }
+  buttons("shift", shift);
+  click("left-edge", () => compare.set(dx>0 ? 65 : 51,81,true));
+  click("right-edge", () => compare.set(dx>0 ? 153 : 139,81,true));
+  click("show-errors", () => { reveal=!reveal; compare.refresh(false); });
+  shift(0);
+
+  // 五格题先要求辨认两种错误，随后才显示指标和修正动作。
+  let reversed, stage;
+  function repair(reverse) {
+    reversed=reverse;
+    stage=0;
+    el("strips").replaceChildren();
+    el("fix").hidden=true;
+    say("repair-note","先点列号，找出漏画的一格。");
+    for (const label of ["参考","预测","列号"]) {
+      const name=document.createElement("b");
+      name.textContent=label;
+      el("strips").append(name);
+      for (let i=0;i<5;i++) {
+        const cell=document.createElement(label==="列号"?"button":"span");
+        const on = i !== ((label==="参考") !== reversed ? 4 : 0);
+        cell.textContent=label==="列号" ? i+1 : on ? "有" : "无";
+        if (on && label!=="列号") cell.className="painted";
+        if (label==="列号") cell.onclick=() => checkCell(i);
+        el("strips").append(cell);
+      }
+    }
+  }
+  function checkCell(i) {
+    if (stage>=2) return;
+    const miss=reversed ? 4 : 0, extra=4-miss;
+    if (i!==(stage ? extra : miss)) {
+      say("repair-note", (i===miss ? "这里漏画了。" : i===extra ? "这里是多画。" : "这一列两行都有，属于重合。")+
+        (stage ? "找参考无、预测有的一列。" : "找参考有、预测无的一列。"));
+      return;
+    }
+    stage++;
+    el("strips").children[13+i].className=stage===1?"miss":"extra";
+    say("repair-note",stage===1 ? "对，这里只在参考里有。再点多画的那一列。" :
+      "重合 3 格，漏 1 格，多 1 格。Dice（重叠系数）= 2×3 ÷ (4+4) = 0.75。IoU（交并比）= 3 ÷ 5 = 0.60。只补漏格，能满分吗？");
+    el("fix").hidden=stage!==2;
+    say("fix","只补漏画");
+  }
+  click("fix", () => {
+    const cell=el("strips").children[7+(stage===2 ? (reversed?4:0) : (reversed?0:4))];
+    cell.textContent=stage===2?"有":"无";
+    cell.classList.toggle("painted",stage===2);
+    el("strips").children[stage===2 ? (reversed?17:13) : (reversed?13:17)].className="";
+    stage++;
+    say("repair-note",stage===3 ? "仍多画 1 格！重合 4 格，预测占 5 格。Dice = 8/9 ≈ 0.89，IoU = 4/5 = 0.80。" :
+      "现在两行完全相同，Dice = 8/8 = 1，IoU = 4/4 = 1。换个方向再找一次。");
+    say("fix","去掉多画");
+    el("fix").hidden=stage===4;
+  });
+  click("reverse", () => repair(!reversed));
+  click("again", () => repair(false));
+  repair(false);
+  buttons("guess-texture", i => {
+    choose("guess-texture",i);
+    say("texture-note",i ? "对。B 的三对邻居都相差 80，A 只有中间一对不同。" : "A 的前两格相同，后两格也相同。再逐对看看 B。");
+  });
+
+  // 用独立的两张留出图测试。选阈值的函数只读训练集。
+  const names=["细","粗"], limits=[1,2,3];
+  function samples(id) {
+    return [...el(id).children].map(card => {
+      const [canvas,, actual, guess]=card.children;
+      bitmap(canvas, decode(canvas.dataset.gray));
+      return {value:+card.dataset.value,label:+card.dataset.class,actual,guess};
+    });
+  }
+  const study=samples("study"), held=samples("held");
+  const predict=(s,t) => s.value>=t ? 0 : 1;
+  const mistakes=t => study.filter(s => predict(s,t)!==s.label).length;
+  let threshold;
+  function update(t) {
+    choose("limits",limits.indexOf(t));
+    threshold=t;
+    study.forEach(s => {
+      const p=predict(s,t);
+      s.actual.textContent="标签"+names[s.label];
+      s.guess.textContent="猜"+names[p]+(p===s.label?" ✓":" ×");
+      s.guess.classList.toggle("incorrect",p!==s.label);
+    });
+    const count=mistakes(t);
+    say("loss","阈值 "+t.toFixed(2)+"，错 "+count+" 张。损失 = "+count+" ÷ 4 = "+(count/4).toFixed(2)+"。");
+  }
+  function resetTrain() {
+    update(3);
+    say("fit-note","先试一个阈值，再让电脑比较三个候选值。它能把哪张图改对？");
+    el("limits").querySelectorAll("button").forEach(b => b.disabled=false);
+    el("fit").disabled=false;
+    el("test-first").hidden=false;
+    el("exam").hidden=true;
+    el("tally").hidden=true;
+    held.forEach((s,i) => { s.actual.textContent="测试 "+(i+1); s.guess.textContent="待判断"; });
+    choose("classify",-1);
+    el("classify").querySelectorAll("button").forEach(b => b.disabled=false);
+    say("verdict","");
+    say("tally-note","");
+    el("confusion").querySelectorAll("button").forEach(b => { b.textContent="0"; b.disabled=false; });
+  }
+  buttons("limits", i => update(limits[i]));
+  click("fit", () => {
+    const old=threshold;
+    const best=limits.reduce((a,b) => mistakes(a)<=mistakes(b) ? a : b);
+    update(best);
+    say("fit-note","三个候选值分别错 "+limits.map(mistakes).join("、")+" 张。"+(old===best ? "你已经选到了损失最低的值。" :
+      "阈值从 "+old.toFixed(2)+" 调到 "+best.toFixed(2)+"，"+study.filter(s=>predict(s,old)!==predict(s,best)).map(s=>s.value.toFixed(2)+" 从猜"+names[predict(s,old)]+"改成猜"+names[predict(s,best)]).join("，")+"。")+"规则已固定。向下做测试，看看它还能全对吗？");
+    el("limits").querySelectorAll("button").forEach(b => b.disabled=true);
+    el("fit").disabled=true;
+    el("test-first").hidden=true;
+    el("exam").hidden=false;
+    say("question","阈值固定在 "+best.toFixed(2)+"。第 1 张的特征是 "+held[0].value.toFixed(2)+"，按规则电脑会猜什么？");
+  });
+  click("retrain", resetTrain);
+  buttons("classify", i => {
+    choose("classify",i);
+    if (i!==predict(held[0],threshold)) {
+      say("verdict","比较图下的数和阈值。只有达到阈值才猜细，再试一次。");
+      return;
+    }
+    held.forEach(s => {
+      s.actual.textContent="标签"+names[s.label];
+      s.guess.textContent="猜"+names[predict(s,threshold)]+(s.label===predict(s,threshold)?" ✓":" ×");
+    });
+    el("classify").querySelectorAll("button").forEach(b => b.disabled=true);
+    say("verdict","你算对了规则。第 1 张实际是细，模型却猜粗。单看水平对比度，细类和粗类的取值可能重叠。第 2 张猜粗，答对了。");
+    el("tally").hidden=false;
+  });
+  buttons("confusion", i => {
+    const index=s=>2*s.label+predict(s,threshold);
+    if (i!==index(held[0])) {
+      say("tally-note", i>=2 ? "先看标签。第 1 张是真细，请选第一行。" : "行找对了。电脑预测粗，要找预测粗那一列。");
+      return;
+    }
+    el("confusion").querySelectorAll("button").forEach((b,j) => {
+      b.textContent=held.filter(s=>index(s)===j).length;
+      b.disabled=true;
+    });
+    say("tally-note","放对了！右上角记下这张错图。第 2 张真粗、猜粗，自动记入右下角。答对 1/2 = 50%。只有两张，不能据此推断实际表现。");
+  });
+  resetTrain();
 })();
 
 </script>

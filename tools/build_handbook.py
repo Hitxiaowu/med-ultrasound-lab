@@ -4,6 +4,8 @@ Maintainer dependencies: python -m pip install Markdown beautifulsoup4
 """
 import base64
 import re
+import importlib
+import sys
 import struct
 from pathlib import Path
 from urllib.parse import unquote
@@ -12,6 +14,7 @@ import markdown
 from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 BASICS = ROOT / "docs/imaging-basics.md"
 LESSONS = [
     ("00_start", "快速开始", "在 CPU 上跑出第一张结果图"),
@@ -84,32 +87,83 @@ def add_basics(template):
     """将同一份入门讲义和回声演示嵌入两版离线手册。"""
     doc = BeautifulSoup(chapter(BASICS), "html.parser")
     doc.select_one("p.back").decompose()
-    # 从例题本身读取像素，保证示意色块与表中数字相同。
-    for row in doc.select_one("table").select("tbody tr"):
-        cell = row.find_all("td")[1]
+    # 由明确的列标题定位灰度序列，避免其他表格或列顺序影响色条。
+    header = doc.find("th", string="灰度从左到右")
+    if header is None:
+        raise ValueError("入门讲义中缺少灰度例题")
+    column = len(header.find_previous_siblings("th"))
+    for row in header.find_parent("table").select("tbody tr"):
+        cell = row.find_all("td")[column]
+        values = [int(v) for v in re.findall(r"\d+", cell.get_text())]
+        if len(values) != 4 or not all(0 <= v <= 255 for v in values):
+            raise ValueError("灰度例题需要四个有效像素")
         strip = doc.new_tag("span", attrs={"class": "pixel-strip", "aria-hidden": "true"})
-        for value in cell.get_text(strip=True).split("、"):
-            gray = int(value)
+        for gray in values:
             strip.append(doc.new_tag("span", style=f"background:rgb({gray},{gray},{gray})"))
         cell.append(strip)
-    # 主线保留声波、像素和纹理，其他主题可按需展开。
-    for heading in doc.find_all("h3"):
-        details = doc.new_tag("details", id=heading["id"])
-        heading.insert_before(details)
-        while heading.next_sibling is not None and heading.next_sibling.name != "h3":
-            details.append(heading.next_sibling.extract())
-        heading.name = "summary"
-        del heading["id"]
-        details.insert(0, heading.extract())
 
-    def asset(suffix):
-        return Path(__file__).with_name("echo-demo." + suffix).read_text(encoding="utf-8")
+    # 将主线分成独立的导航目标，只折叠延伸阅读。
+    section = doc.section
+    for heading in list(doc.find_all("h3")):
+        title = heading.get_text()
+        if title.startswith(("B ·", "找错 ·", "C ·")):
+            ident = {"B": "primer-b", "找错": "case-error", "C": "primer-c"}[title.split()[0]]
+            new = doc.new_tag("section", id=ident, attrs={"class": "chapter primer-section"})
+            section.insert_after(new)
+            for node in [heading, *heading.next_siblings]:
+                new.append(node.extract())
+            heading.name = "h2"
+            section = new
+        elif title.startswith(("回声为什么", "X 线", "看懂原图", "原理来源")):
+            details = doc.new_tag("details", id=heading["id"])
+            heading.insert_before(details)
+            while heading.next_sibling is not None and heading.next_sibling.name != "h3":
+                details.append(heading.next_sibling.extract())
+            heading.name = "summary"
+            del heading["id"]
+            details.insert(0, heading.extract())
 
-    introduction = str(doc).replace("<!-- echo-demo -->", asset("html"))
+    def asset(name):
+        return Path(__file__).with_name(name).read_text(encoding="utf-8")
+
+    introduction = str(doc).replace("<!-- echo-demo -->", asset("echo-demo.html"))
+    pieces = re.split(r"<!-- ([a-z-]+) -->", asset("primer.html"))
+    for key, fragment in zip(pieces[1::2], pieces[2::2]):
+        marker = f"<!-- {key} -->"
+        if introduction.count(marker) != 1:
+            raise ValueError(f"先导练习位置缺失或重复 {marker}")
+        introduction = introduction.replace(marker, fragment.strip())
+
+    # 两版共用第 01 章的原始像素与掩膜，独立运行时不需要联网读取图片。
+    image, mask = importlib.import_module("lessons.01_roi.inspect_roi").example()
+    def encode(array):
+        return base64.b64encode(array.tobytes()).decode("ascii")
+
+    lesson = importlib.import_module("lessons.01_texture_svm.demo")
+    samples, labels = lesson.make_dataset(42)
+
+    def grains(indices):
+        cards = []
+        for index in indices:
+            pixels = (samples[index] * 255).round().astype("uint8")
+            feature = lesson.glcm_features(pixels / 255)[0]
+            cards.append(f'<div data-class="{labels[index]}" data-value="{feature:.2f}">'
+                         f'<canvas width="64" height="64" data-gray="{encode(pixels)}" '
+                         f'aria-label="合成纹理样本 {index}"></canvas>'
+                         f'<b>{feature:.2f}</b><span></span><span></span></div>')
+        return "".join(cards)
+
+    academic = "{{LABS}}" in template
+    introduction = (introduction.replace("{{STUDY}}", grains([103, 101, 4, 2]))
+                    .replace("{{HELD}}", grains([1, 107]))
+                    .replace("{{EXTRA_QUIZ}}", '<a href="#roi-quiz">再练三道纹理题 →</a>' if academic else "")
+                    .replace("{{EXTRA_OVERLAP}}", '<a href="#lab-overlap">加练 · 拖动两块区域</a>' if academic else ""))
+    script = (asset("primer.js").replace("{{PIXELS}}", encode(image))
+              .replace("{{MASK}}", encode(mask)))
     return (template.replace("{{BASICS}}", introduction)
-            .replace("{{FEEDBACK}}", Path(__file__).with_name("feedback.html").read_text(encoding="utf-8"))
-            .replace("{{ECHO_CSS}}", asset("css"))
-            .replace("{{ECHO_JS}}", asset("js")))
+            .replace("{{FEEDBACK}}", asset("feedback.html"))
+            .replace("{{ECHO_CSS}}", asset("echo-demo.css") + asset("primer.css"))
+            .replace("{{ECHO_JS}}", asset("echo-demo.js") + script))
 
 
 def build():

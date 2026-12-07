@@ -1,0 +1,108 @@
+<!-- scan -->
+<div class="primer pair">
+  <canvas id="sweep" width="400" height="320" role="img" aria-label="由左向右揭开的合成切面"></canvas>
+  <div>
+    <label for="lines">已扫列数　<output id="count"></output></label>
+    <input id="lines" type="range" min="1" max="200" value="40">
+    <div class="ops"><button id="play-lines">逐列扫描</button><button id="half">扫到一半</button><button id="full">看全图</button><button id="rewind">重置</button></div>
+    <p id="scan-note" role="status"></p>
+  </div>
+</div>
+<!-- plane -->
+<div class="primer">
+  <div class="slice-views">
+    <figure><canvas id="cylinder" width="400" height="220" role="img" aria-label="圆柱、中心切面与探头方向"></canvas><figcaption>三维位置 · 金线表示探头方向</figcaption></figure>
+    <figure><canvas id="section-view" width="400" height="220" role="img" aria-label="沿切面正视得到的二维轮廓"></canvas><figcaption>屏幕轮廓 · 两幅图采用固定比例</figcaption></figure>
+  </div>
+  <p>先猜一猜。探头从横切转向纵切时，右图会向哪个方向变长？</p>
+  <label for="slice-angle">探头角度 <output id="angle-value" for="slice-angle"></output></label>
+  <input id="slice-angle" type="range" min="0" max="90" step="1" value="0">
+  <div class="ops" id="angles"><button>横切</button><button>斜切</button><button>纵切</button></div>
+  <label for="slice-camera">观察方向 <output id="camera-value" for="slice-camera"></output></label>
+  <input id="slice-camera" type="range" min="-36" max="36" step="1" value="0">
+  <button type="button" id="slice-reset">恢复初始视角</button>
+  <p id="plane-note" role="status"></p>
+</div>
+<!-- to-b -->
+<p class="pathway"><a href="#primer-b">B　到这张图里找一个像素 →</a></p>
+<!-- pixels -->
+<div class="primer pair">
+  <canvas id="inspect" width="400" height="320" tabindex="0" aria-label="点图或按方向键逐格移动十字"></canvas>
+  <div>
+    <div id="numbers" aria-label="选中位置附近的九个灰度值"></div>
+    <p id="coord" role="status"></p>
+    <div class="ops"><button id="home-pixel">回到中心</button><button id="right-pixel">右移一格</button></div>
+  </div>
+</div>
+<!-- layers -->
+<div class="primer pair">
+  <canvas id="roi-pick" width="400" height="320" tabindex="0" aria-label="选择目标内一点，可用方向键移动，按回车检查"></canvas>
+  <div>
+    <div class="ops" id="views"><button>原图</button><button>参考轮廓</button><button>黑白掩膜</button></div>
+    <p id="pick-note" role="status"></p>
+    <div class="ops"><button id="check-pick">核对选点</button><button id="reset-pick">重新选点</button></div>
+  </div>
+</div>
+<!-- annotate -->
+<div class="primer pair">
+  <canvas id="draw-roi" width="400" height="320" tabindex="0" aria-label="沿暗区边缘依次点取顶点。也可用方向键移动，按回车加点。"></canvas>
+  <div>
+    <p>沿暗区边缘依次点一圈，最后点「闭合并核对」。用方向键移动十字，按回车也能加点。按住 Shift（上档键）时一次移 10 格。</p>
+    <div class="ops"><button id="draw-apply">闭合并核对</button><button id="draw-undo">撤销上一点</button><button id="draw-reset">重画</button></div>
+    <p id="draw-note" role="status"></p>
+  </div>
+</div>
+<!-- to-case -->
+<p class="pathway"><a href="#case-error">试一试　找出电脑漏画的地方 →</a></p>
+<!-- compare -->
+<div class="primer pair">
+  <canvas id="offset" width="400" height="320" tabindex="0" aria-label="点出漏画区域，或按方向键移动后按回车核对"></canvas>
+  <div>
+    <div class="ops" id="shift"><button>向右偏</button><button>向左偏</button></div>
+    <p id="key"></p>
+    <div class="ops"><button id="left-edge">选左边缘</button><button id="right-edge">选右边缘</button><button id="show-errors">看误差叠图</button></div>
+    <p id="offset-note" role="status"></p>
+  </div>
+</div>
+<!-- repair -->
+<div class="primer">
+  <div id="strips"></div>
+  <p id="repair-note" role="status"></p>
+  <div class="ops"><button id="fix" hidden>只补漏画</button><button id="reverse">换个方向再试</button><button id="again">重置</button></div>
+</div>
+<!-- to-c -->
+<p class="pathway"><a href="#primer-c">C　电脑怎样自己找到判断规则？ →</a>{{EXTRA_OVERLAP}}</p>
+<!-- texture -->
+<div class="primer">
+  <div class="ops" id="guess-texture"><button>A 变化更频繁</button><button>B 变化更频繁</button></div>
+  <p id="texture-note" role="status">试着数一数，哪一行有三次跳变？</p>
+</div>
+<!-- train -->
+<div class="primer">
+  <div class="grains" id="study">{{STUDY}}</div>
+  <p>把分界值叫作<strong>阈值</strong>。达到它就猜细，低于它就猜粗。这个能作出预测的规则就是一个小模型，阈值是它可以调整的参数。每错一张记 1 分，答对记 0 分，平均扣分叫<strong>损失</strong>，越低越好。</p>
+  <div class="ops" id="limits"><button>1.00</button><button>2.00</button><button>3.00</button></div>
+  <p id="loss" role="status"></p>
+  <div class="ops"><button id="fit">用四张图选阈值</button><button id="retrain">从头再练</button></div>
+  <p id="fit-note" role="status">先试一个阈值，再让电脑比较三个候选值。它能把哪张图改对？</p>
+</div>
+<!-- test -->
+<div class="primer">
+  <p id="test-first"><a href="#limits">先回到四张训练图，点「用四张图选阈值」</a>，固定好规则再来。</p>
+  <div id="exam" hidden>
+    <div class="grains" id="held">{{HELD}}</div>
+    <p id="question"></p>
+    <div class="ops" id="classify"><button>猜细</button><button>猜粗</button></div>
+    <p id="verdict" role="status"></p>
+    <div id="tally" hidden>
+      <p>把第 1 张测试图放进表格。先选真实类别所在的行，再找预测所在的列，点两者交叉处的 0。</p>
+      <div id="confusion"><span>真实 ↓</span><b>预测细</b><b>预测粗</b><b>真细</b><button aria-label="真细，预测细">0</button><button aria-label="真细，预测粗">0</button><b>真粗</b><button aria-label="真粗，预测细">0</button><button aria-label="真粗，预测粗">0</button></div>
+      <p id="tally-note" role="status"></p>
+    </div>
+  </div>
+</div>
+<!-- routes -->
+<div class="pathway">
+  <a href="#ch00">开始第 00 章 · 读第一张成绩单 →</a>{{EXTRA_QUIZ}}
+  <p>想写第一份报告，按 <a href="#ch00">00 运行</a> → <a href="#ch01">01 查标注</a> → <a href="#ch02">02 比纹理</a> → <a href="#ch07">07 查改判</a> 学。想继续研究暗区，完成基础安装后选 <a href="#ch03">03 切面分类</a>、<a href="#ch04">04 分割</a>，或走 <a href="#ch05">05 画框</a> → <a href="#ch06">06 视频检测</a>。</p>
+</div>

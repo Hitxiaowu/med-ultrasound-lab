@@ -55,7 +55,14 @@
     context.fillRect(162, y - 15, 30, 30);
   }
 
-  function update() {
+  // 分步展示发射与接收，箭头分开放置以便辨认往返方向。
+  const trip = document.getElementById("echo-trip");
+  const note = document.getElementById("trip-note");
+  let phase = 0;
+  function update(reset = true) {
+    if (reset) phase = 0;
+    note.hidden = !phase;
+    trip.textContent = ["分步看往返", "看回声返回", "回到读数"][phase];
     // 1,540 米/秒相当于每微秒 0.154 厘米，往返路程除以二。
     const depth = 0.154 * Number(time.value) / 2;
     const gray = Math.round(255 * Number(strength.value) / 100);
@@ -65,7 +72,27 @@
     strength.setAttribute("aria-valuetext", strength.value + "%");
     reading.textContent = "深度约 " + depth.toFixed(2) + " 厘米，亮点灰度 " + gray + " / 255。";
     draw(depth, gray);
+    if (phase) {
+      const y = 38 + depth * 28;
+      const x = phase === 1 ? 161 : 193;
+      const end = phase === 1 ? y : 38;
+      const tail = phase === 1 ? 38 : y;
+      const delta = phase === 1 ? -7 : 7;
+      context.beginPath();
+      context.moveTo(x, tail);
+      context.lineTo(x, end);
+      context.lineTo(x-4, end+delta);
+      context.moveTo(x, end);
+      context.lineTo(x+4, end+delta);
+      context.strokeStyle = "#ffca76";
+      context.lineWidth = 2;
+      context.stroke();
+      note.textContent = phase === 1 ?
+        "① 探头发出声波。到达反射点用时 " + time.value/2 + " 微秒。" :
+        "② 一部分声波沿原路返回，又用 " + time.value/2 + " 微秒。探头计到的 " + time.value + " 微秒包含两程。";
+    }
   }
+  trip.addEventListener("click", () => { phase = (phase + 1) % 3; update(false); });
   time.addEventListener("input", update);
   strength.addEventListener("input", update);
   document.getElementById("echo-double").addEventListener("click", () => {
