@@ -209,7 +209,7 @@
 }
 .lab-results caption { text-align: left; margin: 0 0 4px; color: var(--muted); }
 .lab .lab-results th, .lab .lab-results td { padding: 5px; }
-.lab .lab-results tr[aria-current="true"] > * { background: var(--accent-soft); }
+.lab .lab-results tr[aria-current="true"] > * { background: var(--accent-soft); color: var(--ink); }
 @media (min-width: 650px) {
   .lab-network { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 }

@@ -63,13 +63,13 @@ def check():
             raise ValueError(f"{book}: 存在未替换的手册模板变量。")
         parser.feed(html)
         parser.close()
-        entry_points = {"basics", "primer-b", "case-error", "primer-c", "feedback", "ch00"}
+        entry_points = {"a01", "filter-intro", "basics", "primer-b", "case-error", "primer-c", "feedback", "ch00"}
         controls = {"echo-demo", "echo-time", "echo-strength", "echo-view", "echo-reading"}
-        controls.update({"echo-trip", "sweep", "angles", "inspect", "numbers", "roi-pick", "offset",
+        controls.update({"projection", "term-search", "spike", "check-a01", "check-primer-b", "check-primer-c", "echo-trip", "sweep", "angles", "inspect", "numbers", "roi-pick", "offset",
                          "slice-angle", "slice-camera", "section-view", "draw-roi", "draw-apply",
                          "strips", "fit", "held", "confusion"})
         if book.parent.name == "handbook":
-            entry_points.update({"roi-quiz", "interactive-labs", "lab-overlap", "tasks"})
+            entry_points.update({"map", "learning", "all", "roi-quiz", "interactive-labs", "lab-overlap", "tasks"})
             controls.update({"roi-continue", "save-handbook", "resume-reading"})
         repo = "https://github.com/Hitxiaowu/med-ultrasound-lab"
         for suffix in ("/archive/refs/heads/main.zip", "/issues/new?template=course-feedback.yml"):

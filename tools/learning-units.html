@@ -1,0 +1,44 @@
+<section class="chapter" id="a01">
+  <h2>A01 · 隔着表面，怎样看见里面？</h2>
+  <p>把两枚硬币分别贴在盒子的前壁和后壁，正好一前一后。用手电筒从正面照过去，墙上会有几个影子？凭影子能数清盒子里有几枚硬币吗？</p>
+  <p>相机记录进入镜头的光。医学影像设备可以测量穿过身体的射线、返回的声波等信号，再把测量值放到图中对应的位置。先用两枚圆片试试不同的观察方法。</p>
+  <div class="primer">
+    <canvas id="projection" width="760" height="344" role="img" aria-label="左侧为两枚圆片的侧向位置，右侧为正面投影或选定的一层"></canvas>
+    <div class="ops" id="projection-mode"><button>正面投影</button><button>只看前层</button><button>只看后层</button></div>
+    <label for="disk-distance">后层圆片向右移动 <output id="distance-output"></output></label>
+    <input id="disk-distance" type="range" min="0" max="100" value="0">
+    <div class="ops"><button id="separate-disks">把两枚圆片错开</button><button id="reset-disks">恢复重叠</button></div>
+    <p id="projection-reading" role="status"></p>
+  </div>
+  <p>让两枚圆片重叠，再轮流选前层与后层。一张<strong>投影</strong>把同一路径上的信息合到一起。分层观察则保留了前后位置。图中的颜色用来标记圆片，演示只解释空间关系。</p>
+  <h3>常见的四种成像方式</h3>
+  <div class="primer">
+    <div class="ops" id="modality"><button>X 线</button><button>CT</button><button>MRI</button><button>超声</button></div>
+    <p id="modality-reading" role="status"></p>
+  </div>
+  <details><summary>深入一步 · 为什么切换层面能分开它们？</summary>
+    <p>设两枚圆片分别在深度 2 和 5。正面投影只告诉你它们在画面中的位置。若额外知道深度，就能只挑出深度 2 的那枚。CT 用多个角度的测量重建断层，超声则利用回声返回的时间估计深度。</p>
+    <p>成像原理可参阅 RadiologyInfo（放射学科普网站）的<a href="https://www.radiologyinfo.org/en/info/chestrad">胸部 X 线</a>、<a href="https://www.radiologyinfo.org/en/info/bodyct">CT</a>、<a href="https://www.radiologyinfo.org/en/info/bodymr">MRI</a>和<a href="https://www.radiologyinfo.org/en/info/genus">超声</a>介绍。</p>
+  </details>
+</section>
+<section class="chapter" id="filter-intro">
+  <h2>图像处理 · 怎样减弱一个异常亮点？</h2>
+  <p>周围八个像素的灰度都在 50 附近，中间却突然出现一个亮点。只改中间的数，观察两种方法会把它替换成多少。</p>
+  <div class="primer pair">
+    <div id="noise-grid" aria-label="局部九个灰度值"></div>
+    <div>
+      <label for="spike">中心灰度 <output id="spike-value"></output></label>
+      <input type="range" id="spike" min="0" max="255" value="230">
+      <div id="method" class="ops"><button>均值</button><button>中值</button><button>重置</button></div>
+      <p id="filter-reading" role="status"></p>
+    </div>
+  </div>
+  <p>均值把九个数加起来再除以 9。中值先把它们排好序，取第 5 个。试着把中心灰度从 230 改成 255，哪种结果变化更小？</p>
+  <details><summary>核对结果与适用条件</summary><p>周围八格合计 400。均值从 70 变成约 72.8，中值两次都是 50。中值能压低这个孤立亮点。若亮点恰好是想保留的细节，滤波也会损失信息。判断效果时要看原图和具体任务。</p></details>
+  <p>把这个小窗口滑到下一处，每次只写回窗口中心的结果，就能逐步得到新的图像。<a href="#case-error">接着看像素错误怎样影响区域判断 →</a></p>
+</section>
+<dialog id="terms" aria-labelledby="terms-title">
+  <div class="map-head"><h2 id="terms-title">术语表</h2><button id="close-terms">关闭</button></div>
+  <input type="search" id="term-search" aria-label="搜索中英文术语" placeholder="搜索中英文术语，如 ROI">
+  <div id="definitions"></div>
+</dialog>

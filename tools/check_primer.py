@@ -13,7 +13,7 @@ def check(browser, book, width):
                             has_touch=width < 500, reduced_motion="reduce")
     page.set_default_timeout(3500)
     page.on("pageerror", lambda error: errors.append(str(error)))
-    page.goto(book.as_uri())
+    page.goto(book.as_uri() + ("#all" if academic else ""))
     page.add_style_tag(content="html{scroll-behavior:auto!important}")
     loc = page.locator
 

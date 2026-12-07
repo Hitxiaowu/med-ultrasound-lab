@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>医学超声图像实验室 · 交互手册 v0.13</title>
+<title>医学超声图像实验室 · 交互手册 v0.14</title>
 <meta name="description" content="从回声怎样变成亮点学起，在线体验读图、分割与五个交互实验，再用八章讲义运行医学影像 AI 课程代码。">
 <meta name="theme-color" id="metaThemeColor" content="#1e3a5f">
 <style>
@@ -219,7 +219,7 @@ pre code{font-family:inherit;background:none;border:none;padding:0;color:inherit
 .table-scroll{overflow:auto;margin:20px 0;border:1px solid var(--border);border-radius:var(--radius-sm);box-shadow:var(--shadow-sm)}
 table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--surface)}
 th,td{padding:10px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--border)}
-th{background:var(--primary);color:#fff;font-weight:600;font-size:13.5px;white-space:nowrap}
+th{background:var(--primary);color:var(--surface);font-weight:600;font-size:13.5px;white-space:nowrap}
 tbody tr:nth-child(even){background:var(--surface-2)}
 tbody tr{transition:background .15s ease}
 tbody tr:hover{background:rgba(37,99,235,.08)}
@@ -550,7 +550,7 @@ body.lb-lock{overflow:hidden}
 }
 .lab-results caption { text-align: left; margin: 0 0 4px; color: var(--muted); }
 .lab .lab-results th, .lab .lab-results td { padding: 5px; }
-.lab .lab-results tr[aria-current="true"] > * { background: var(--accent-soft); }
+.lab .lab-results tr[aria-current="true"] > * { background: var(--accent-soft); color: var(--ink); }
 @media (min-width: 650px) {
   .lab-network { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 }
@@ -745,6 +745,162 @@ body.lb-lock{overflow:hidden}
   .quick-start { display: grid; grid-template-columns: max-content max-content; gap: 2px 18px; }
   .quick-start a { text-align: center; }
 }
+:root {--sea:#07685f;--wash:#e6f5f1;--paper-card:var(--surface,var(--sheet));--divider:var(--border,var(--line))}
+[data-theme="dark"] {--sea:#76ded1;--wash:#183938}
+[hidden] {display:none!important}
+#map,.knowledge-check,#terms,.lab[id],main details[id] {scroll-margin-top:calc(var(--topbar-h,0px) + 18px)}
+.map-head,.unit-links,.course-actions,#paths,#lesson-tools,#lesson-footer,.course-links {display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.course-links {gap:24px;margin-right:20px}
+.course-links a,#lesson-tools a,#lesson-footer a {text-decoration:none;font-weight:600;font-size:15px}
+.course-links a:hover,#lesson-tools a:hover,#lesson-footer a:hover {text-decoration:underline}
+#course-home {max-width:none;padding:0}
+.home-mode .layout {max-width:1210px}
+@media(min-width:961px){
+  .home-mode .layout {display:block;max-width:1210px}
+  .home-mode .sidebar {display:none}
+  .layout:has(#lesson-tools:not([hidden])) main {max-width:845px}
+}
+.welcome {position:relative;display:grid;grid-template-columns:1.2fr 1fr;align-items:center;overflow:hidden;background:#0b2638;color:#f1f8fa;border-radius:18px;padding:clamp(24px,3.6vw,52px);gap:15px}
+.welcome h1 {font-family:inherit;font-weight:740;color:white;font-size:clamp(34px,4.4vw,62px);line-height:1.22;letter-spacing:-.035em;margin:15px 0}
+.welcome p {line-height:1.7;margin:0;color:#d5e4ec;max-width:28em}
+.welcome .mission {font-size:.92rem;color:#85ddcf}
+.welcome .quick-start {margin:22px 0 0;display:flex;gap:8px 18px}
+.welcome .quick-start a {text-align:left;color:#edf9fa;line-height:1.5;font-weight:500}
+.welcome .quick-start a:first-child {background:#95ecda;color:#092c30;font-weight:700;border-radius:7px;padding:12px 20px;text-decoration:none}
+.sonogram {position:relative;min-width:0}
+.sonogram canvas {display:block;width:100%;height:auto}
+.sonogram span {position:absolute;right:0;bottom:0;color:#abc7ce;font-size:12px}
+.map-head {justify-content:space-between}
+.map-head h2 {font-size:clamp(23px,2.1vw,30px);margin:0}
+#map {margin:30px 0 18px}
+#route-progress,#route-hint {color:var(--ink-2);font-size:15px}
+#paths {margin:16px 0 10px;gap:6px}
+#paths button,#lesson-tools button,#lesson-footer button,.course-actions button,.unit-goal button,#terms button {
+  font:inherit;font-size:15px;line-height:1.5;cursor:pointer;border:1px solid var(--divider);background:var(--paper-card);color:var(--ink);border-radius:7px;min-height:42px;padding:8px 16px}
+#paths button[aria-pressed="true"],#complete-unit,#favorite[aria-pressed="true"] {color:var(--paper-card);background:var(--sea);border-color:var(--sea)}
+#paths button:hover,.course-actions button:hover,#lesson-tools button:hover {border-color:var(--sea)}
+#stages {border-top:2px solid var(--sea)}
+.map-row {display:grid;grid-template-columns:40px 174px 1fr auto;gap:12px;align-items:baseline;border-bottom:1px solid var(--divider);padding:16px}
+.map-row.current-stage {background:var(--wash)}
+.stage-index,.map-row small {color:var(--sea);font-variant-numeric:tabular-nums;font-weight:650}
+.map-row small {white-space:nowrap;font-size:14px}
+.map-row b {font-size:17px}
+.unit-links {gap:6px 18px;min-width:0}
+.unit-links a {font-size:15px;padding:4px 0;text-decoration:none}
+.unit-links a:hover {text-decoration:underline}
+.unit-links .finished {color:var(--sea)}
+.unit-links details {border:0;background:none;box-shadow:none;margin:0;font-size:14px}
+.unit-links details a {display:inline-block;margin-right:14px}
+.unit-links details summary {padding:4px 0;background:none;font-size:14px;color:var(--ink-2)}
+.unit-links summary::after {margin-left:8px}
+#course-home .downloads {display:flex;gap:8px 18px;flex-wrap:wrap;font-size:14px}
+#lesson-tools,#lesson-footer {max-width:810px}
+#lesson-tools {padding:0 0 16px;border-bottom:1px solid var(--divider);gap:8px 14px}
+#unit-progress {margin-right:auto;font-size:14px;color:var(--muted)}
+#lesson-tools button {padding:6px 10px}
+#lesson-footer {justify-content:space-between;margin-top:24px;border-top:1px solid var(--divider);padding-top:20px}
+#lesson-footer a {max-width:31%}
+#lesson-footer #next-unit {text-align:right}
+body:not(.reading-all) #lesson-tools ~ section:is(.chapter,.guide),body:not(.reading-all) #learning {margin-top:0;border:0;padding-top:24px}
+body:not(.reading-all) #lesson-tools ~ section > .pathway,body:not(.reading-all) .chapter > .back {display:none}
+body:not(.reading-all) .chapter:has(~ #unit-end) {margin-top:0;padding-top:22px;border:0}
+#course-home h1:focus,main h2[tabindex="-1"]:focus {outline:none}
+.unit-goal {margin:14px 0 20px;background:var(--wash);border-left:3px solid var(--sea);padding:12px 15px;color:var(--ink)}
+.unit-goal b,.unit-goal button {color:var(--sea)}
+.unit-goal button {display:inline-block;border:0;padding:3px;background:none;text-decoration:underline;min-height:32px}
+#terms {width:min(460px,94vw);border:1px solid var(--divider);background:var(--paper-card);color:var(--ink);border-radius:14px;padding:20px;max-height:83vh;overflow:auto}
+#terms::backdrop {background:#061b308c}
+#terms a {color:var(--sea);font-weight:650}
+#term-search {width:100%;font:inherit;padding:8px 12px;margin:15px 0 0;border:1px solid var(--divider);background:var(--paper-card);color:var(--ink);border-radius:6px}
+#definitions p {line-height:1.65;padding-bottom:12px;border-bottom:1px solid var(--divider)}
+.knowledge-check h3 {margin:0;padding:0;border:0;font-size:19px;color:var(--sea)}
+.knowledge-check .advance {margin-top:8px}
+.knowledge-check [role="status"] {font-weight:550;color:var(--sea)}
+#projection {max-width:600px;margin-bottom:14px}
+#projection-mode {margin-bottom:12px}
+#noise-grid {display:grid;grid-template-columns:repeat(3,1fr);max-width:225px;margin:auto;gap:3px;width:100%}
+#noise-grid span {text-align:center;padding:9px 0;border-radius:4px}
+#noise-grid span:nth-child(5) {outline:3px solid #f0ae37;outline-offset:-3px}
+#lesson-tools + #storage-note {color:var(--sea)}
+body.reading-all #learning {display:none}
+body.reading-all #lesson-tools {margin-top:16px}
+@media(max-width:960px){
+  .course-links {gap:14px;margin-right:4px}
+  .welcome h1 {font-size:clamp(32px,5.3vw,44px)}
+  .map-row {grid-template-columns:30px 148px 1fr auto;padding:12px 8px}
+}
+@media(max-width:700px){
+  .layout:has(#course-home) {padding-top:16px}
+  .welcome {grid-template-columns:1fr;padding:24px;gap:6px}
+  .welcome h1 {font-size:clamp(29px,7.7vw,43px)}
+  .welcome .quick-start {margin-top:12px}
+  .sonogram canvas {max-width:300px;margin:auto}
+  .sonogram span {font-size:11px}
+  .course-links a:not(:last-child) {display:none}
+  .map-row {grid-template-columns:30px 1fr auto;gap:6px;padding:12px 8px}
+  .map-row .unit-links {grid-column:2/-1;grid-row:2}
+  .map-row b {font-size:16px}
+  .map-row small {grid-column:3;grid-row:1}
+  #paths {display:grid;grid-template-columns:1fr 1fr}
+  #paths button {min-height:44px;padding:8px 6px}
+  #lesson-footer {display:grid;grid-template-columns:1fr 1fr}
+  #lesson-footer button {grid-row:1;grid-column:1/-1}
+  #lesson-footer a {max-width:none}
+  #lesson-tools {gap:6px 10px}
+  #lesson-tools a,#lesson-tools button {font-size:14px}
+}
+@media(max-width:500px){
+  .topbar-inner {padding:0 10px;gap:8px}
+  .course-links {margin:0}
+  .course-links a {font-size:14px}
+  .brand b {font-size:14px}
+  .welcome {padding:20px 18px}
+  #map {margin-top:22px}
+  .sonogram canvas {max-width:212px}
+  .sonogram span {font-size:10px}
+  .welcome p {font-size:15px}
+  .welcome .mission {font-size:13px}
+  #route-hint {font-size:14px}
+  .stage-index {font-size:14px}
+  .map-row .unit-links {grid-column:1/-1;gap:4px 14px}
+  .map-row .unit-links a {min-height:38px}
+}
+@media(max-width:395px){
+  .brand-mark {display:none}
+  .welcome .quick-start a:first-child {padding:11px 13px}
+  .welcome .quick-start {gap:6px 12px}
+  .topbar-actions {gap:5px}
+  .brand b {font-size:13px}
+  .map-head h2 {font-size:21px}
+  #route-progress {font-size:13px}
+}
+@media print {
+  #lesson-tools,#unit-end,#learning,#paths,#map,.course-links,.sonogram {display:none!important}
+  main > section.chapter[hidden],main > section.guide[hidden]:not(#learning),article.lab[hidden] {display:block!important}
+}
+#guide-rail {display:none}
+@media screen and (min-width:1300px) {
+  body.has-unit .layout {max-width:1500px;grid-template-columns:235px minmax(0,1fr) 202px;gap:32px}
+  #guide-rail {display:block;position:sticky;align-self:start;top:96px;border-left:1px solid var(--divider);padding-left:20px;font-size:15px}
+  #guide-rail b {color:var(--sea);font-size:14px}
+  #guide-rail p {margin:5px 0 18px;line-height:1.7}
+  #guide-rail a,#guide-rail button {display:block;font:inherit;font-size:14px;color:var(--primary-2);background:none;border:none;cursor:pointer;text-align:left;padding:6px 0;text-decoration:underline}
+  .has-unit .unit-goal {display:none}
+}
+body.has-unit #lesson-tools {scroll-margin-top:calc(var(--topbar-h) + 12px)}
+#lesson-tools button, .unit-goal button {scroll-margin-top:calc(var(--topbar-h,0px) + 16px)}
+body.reading-all #lesson-tools {position:sticky;top:var(--topbar-h);background:var(--bg);z-index:4;padding:6px 0}
+body.reading-all #lesson-tools a {font-size:14px}
+body.reading-all main :is([id],.lab[id]) {scroll-margin-top:140px}
+
+
+.inline-term {font:inherit;display:inline;padding:0;border:0;background:transparent;color:var(--sea);cursor:help;text-decoration:underline dotted;text-underline-offset:4px}
+.inline-term:hover {text-decoration-style:solid}
+@media(max-width:700px) {
+  #terms {margin:auto 0 0;max-height:78vh;width:100%;max-width:none;border-radius:18px 18px 0 0}
+  #terms .map-head {position:sticky;top:-20px;background:var(--paper-card);padding-block:8px}
+}
+
 </style>
 </head>
 <body>
@@ -760,9 +916,10 @@ body.lb-lock{overflow:hidden}
       <span class="brand-mark" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M4 12h2l2-6 3 12 3-9 2 3h4"/></svg>
       </span>
-      <span><b>医学超声图像实验室</b><small>交互手册 · v0.13</small></span>
+      <span><b>医学超声图像实验室</b><small>课程手册 · v0.14</small></span>
     </a>
     <div class="topbar-actions">
+      <nav class="course-links" aria-label="学习导航"><a href="#map">课程地图</a><a href="#interactive-labs">实验室</a><a href="#learning">我的学习</a></nav>
       <button class="icon-btn" id="themeToggle" aria-label="切换到深色模式">
         <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
         <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4 1.4-1.4"/></svg>
@@ -774,17 +931,20 @@ body.lb-lock{overflow:hidden}
 <div class="layout">
   <aside class="sidebar" id="sidebar" aria-label="章节导航">
     <div class="sidebar-head">
-      <strong>课程使用手册</strong>
+      <strong>课程目录</strong>
       <button class="sidebar-close" id="sidebarClose" aria-label="关闭章节目录">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
       </button>
     </div>
     <nav>
-      <a href="#top" class="active"><span class="nav-num">·</span><span class="nav-text"><b>使用指南</b></span></a>
-      <a href="#basics"><span class="nav-num">A</span><span class="nav-text"><b>回声怎样成图</b><small>从一束声波到一幅切面</small></span></a>
-      <a href="#primer-b"><span class="nav-num">B</span><span class="nav-text"><b>像素与标注</b><small>读一个数，认一片区域</small></span></a>
+      <a href="#top" class="active"><span class="nav-num">·</span><span class="nav-text"><b>学习首页</b></span></a>
+      <a href="#learning"><span class="nav-num">☆</span><span class="nav-text"><b>我的学习</b></span></a>
+      <a href="#a01"><span class="nav-num">A01</span><span class="nav-text"><b>医学影像是什么</b><small>投影与断层</small></span></a>
+      <a href="#basics"><span class="nav-num">A02</span><span class="nav-text"><b>回声怎样成图</b><small>从一束声波到一幅切面</small></span></a>
+      <a href="#primer-b"><span class="nav-num">B01</span><span class="nav-text"><b>像素与标注</b><small>读一个数，认一片区域</small></span></a>
+      <a href="#filter-intro"><span class="nav-num">B02</span><span class="nav-text"><b>处理异常亮点</b></span></a>
       <a href="#case-error"><span class="nav-num">练</span><span class="nav-text"><b>找出漏画</b><small>在同一张图上核对预测</small></span></a>
-      <a href="#primer-c"><span class="nav-num">C</span><span class="nav-text"><b>电脑怎样学习</b><small>从一张错图读懂成绩单</small></span></a>
+      <a href="#primer-c"><span class="nav-num">C01</span><span class="nav-text"><b>电脑怎样学习</b><small>从一张错图读懂成绩单</small></span></a>
       <a href="#roi-quiz"><span class="nav-num">·</span><span class="nav-text"><b>读图挑战</b><small>三组纹理，选出变化更大的一张</small></span></a>
       <a href="#interactive-labs"><span class="nav-num">◇</span><span class="nav-text"><b>交互实验室</b><small>灰度、卷积、分割与数据划分</small></span></a>
       <a href="#ch00"><span class="nav-num">00</span><span class="nav-text"><b>快速开始</b><small>在 CPU 上跑出第一张结果图</small></span></a><a href="#ch01"><span class="nav-num">01</span><span class="nav-text"><b>图像与标注</b><small>叠加掩膜，检查坐标和前景</small></span></a><a href="#ch02"><span class="nav-num">02</span><span class="nav-text"><b>纹理分类</b><small>比较灰度统计与纹理特征</small></span></a><a href="#ch03"><span class="nav-num">03</span><span class="nav-text"><b>切面分类</b><small>训练 CNN，回看分错的样本</small></span></a><a href="#ch04"><span class="nav-num">04</span><span class="nav-text"><b>图像分割</b><small>用 Dice 和 IoU 读懂像素误差</small></span></a><a href="#ch05"><span class="nav-num">05</span><span class="nav-text"><b>目标检测</b><small>逐框区分命中、误检和漏检</small></span></a><a href="#ch06"><span class="nav-num">06</span><span class="nav-text"><b>视频处理</b><small>测量端到端速度和检测质量</small></span></a><a href="#ch07"><span class="nav-num">07</span><span class="nav-text"><b>结课项目</b><small>用逐图预测解释模型的改判</small></span></a>
@@ -795,25 +955,86 @@ body.lb-lock{overflow:hidden}
   <div class="backdrop" id="backdrop"></div>
 
   <main id="top">
-    <header class="intro">
-      <h1>医学超声图像实验室</h1>
-      <p>电脑把图里的暗区画偏了，你能找出它漏掉的地方吗？从一个亮点开始，跟着同一幅合成图学到核对预测。全程可在浏览器里练习，无需编程。</p>
-      <nav class="quick-start" aria-label="快速开始">
-        <a href="#basics">从回声开始 →</a>
-        <a href="#case-error">直接找错</a>
-        <a href="#interactive-labs">五个实验</a>
-        <a href="#ch00">运行代码</a>
-      </nav>
-      <p class="downloads">
-        <a id="save-handbook" hidden download="med-ultrasound-handbook.html">下载离线手册</a>
-        <a href="https://github.com/Hitxiaowu/med-ultrasound-lab/archive/refs/heads/main.zip">下载课程 ZIP</a>
-        <a href="#roi-quiz">读图挑战</a>
-        <a href="#feedback">反馈问题</a>
+    <div id="all"></div>
+<header class="intro" id="course-home">
+  <div class="welcome">
+    <div>
+      <p class="mission">因为淋过雨，所以我想给后人撑伞。</p>
+      <h1>从一束回声，<br>到医学影像 AI</h1>
+      <p>转动探头，圈出暗区，再教电脑辨认纹理。前四个阶段打开浏览器就能学。</p>
+      <div class="quick-start">
+        <a id="start-route" href="#a01">开始第一课 →</a>
         <a id="resume-reading" hidden></a>
-      </p>
-    </header>
+        <a href="#case-error">直接找错</a>
+      </div>
+    </div>
+    <div class="sonogram"><canvas id="home-scan" width="800" height="480" aria-label="扇形显示的合成暗椭圆，青线标出深度方向"></canvas><span>合成超声示意</span></div>
+  </div>
+  <section id="map" aria-labelledby="map-title">
+    <div class="map-head"><h2 id="map-title">我的学习地图</h2><span id="route-progress"></span></div>
+    <div id="paths" aria-label="选择学习路线" role="group">
+      <button>完全零基础</button><button>医学生</button><button>计算机学生</button><button>科研实践</button>
+    </div>
+    <p id="route-hint"></p>
+    <div id="stages"></div>
+  </section>
+  <nav class="downloads" aria-label="更多入口">
+    <a href="#all">完整阅读</a><a href="#tasks">实验准备</a><a href="#roi-quiz">读图挑战</a>
+    <a id="save-handbook" hidden download="med-ultrasound-handbook.html">下载离线手册</a>
+    <a href="https://github.com/Hitxiaowu/med-ultrasound-lab/archive/refs/heads/main.zip">下载课程 ZIP</a><a href="#feedback">反馈问题</a>
+  </nav>
+</header>
+<section id="learning" class="guide">
+  <h2>我的学习</h2>
+  <p id="learning-summary"></p>
+  <div id="learning-items"></div>
+  <h3>随堂练习</h3>
+  <p>首次答对率按每道题的第一次选择计算。重试后答对会记为已掌握。</p>
+  <div id="practice-scores"></div>
+  <h3>管理学习记录</h3>
+  <p>进度、收藏、随堂练习和部分滑块数值保存在当前浏览器。更换设备或打开另一份手册时，可用文件转移记录。</p>
+  <div class="course-actions">
+    <button id="export-record">导出记录</button><button id="import-record">导入记录</button>
+    <input id="record-file" type="file" accept=".json,application/json" hidden>
+    <button id="clear-record">重置记录</button>
+  </div>
+  <p id="record-message" role="status"></p>
+  <a href="#map">返回学习地图 →</a>
+</section>
+<div id="lesson-tools" hidden>
+  <a href="#map">← 学习地图</a><span id="unit-progress"></span>
+  <button id="favorite" aria-pressed="false">收藏本课</button>
+  <button id="open-terms">术语表</button>
+  <a href="#all" id="read-full">完整阅读</a>
+</div>
+<p id="storage-note" role="status" hidden>当前浏览器只在本次打开期间保留记录。可到「我的学习」导出进度。</p>
+<nav id="lesson-footer" aria-label="课程翻页" hidden>
+  <a id="prev-unit"></a><button id="complete-unit">标记完成</button><a id="next-unit"></a>
+</nav>
 
-    <section class="chapter" id="basics"><h2>A · 回声怎样变成一张图？</h2>
+    <section class="chapter" id="a01">
+<h2>A01 · 隔着表面，怎样看见里面？</h2><div class="unit-goal"><b>本课目标</b> 解释一张投影为什么可能把两个物体叠在一起。 <button data-term="投影">投影是什么意思？</button></div>
+<p>把两枚硬币分别贴在盒子的前壁和后壁，正好一前一后。用手电筒从正面照过去，墙上会有几个影子？凭影子能数清盒子里有几枚硬币吗？</p>
+<p>相机记录进入镜头的光。医学影像设备可以测量穿过身体的射线、返回的声波等信号，再把测量值放到图中对应的位置。先用两枚圆片试试不同的观察方法。</p>
+<div class="primer">
+<canvas aria-label="左侧为两枚圆片的侧向位置，右侧为正面投影或选定的一层" height="344" id="projection" role="img" width="760"></canvas>
+<div class="ops" id="projection-mode"><button>正面投影</button><button>只看前层</button><button>只看后层</button></div>
+<label for="disk-distance">后层圆片向右移动 <output id="distance-output"></output></label>
+<input id="disk-distance" max="100" min="0" type="range" value="0"/>
+<div class="ops"><button id="separate-disks">把两枚圆片错开</button><button id="reset-disks">恢复重叠</button></div>
+<p id="projection-reading" role="status"></p>
+</div>
+<p>让两枚圆片重叠，再轮流选前层与后层。一张<strong>投影</strong>把同一路径上的信息合到一起。分层观察则保留了前后位置。图中的颜色用来标记圆片，演示只解释空间关系。</p>
+<h3>常见的四种成像方式</h3>
+<div class="primer">
+<div class="ops" id="modality"><button>X 线</button><button>CT</button><button>MRI</button><button>超声</button></div>
+<p id="modality-reading" role="status"></p>
+</div>
+<details><summary>深入一步 · 为什么切换层面能分开它们？</summary>
+<p>设两枚圆片分别在深度 2 和 5。正面投影只告诉你它们在画面中的位置。若额外知道深度，就能只挑出深度 2 的那枚。CT 用多个角度的测量重建断层，超声则利用回声返回的时间估计深度。</p>
+<p>成像原理可参阅 RadiologyInfo（放射学科普网站）的<a href="https://www.radiologyinfo.org/en/info/chestrad">胸部 X 线</a>、<a href="https://www.radiologyinfo.org/en/info/bodyct">CT</a>、<a href="https://www.radiologyinfo.org/en/info/bodymr">MRI</a>和<a href="https://www.radiologyinfo.org/en/info/genus">超声</a>介绍。</p>
+</details>
+<div class="knowledge-check" id="check-a01"></div><p class="pathway"><a href="#basics">回声怎样确定深度 →</a></p></section><section class="chapter" id="basics"><h2>A · 回声怎样变成一张图？</h2>
 <p>超声探头发出一小段人耳听不到的高频声波。声波遇到组织边界和细小结构时，一部分返回探头。机器记录两件事——<strong>回声多久回来，回来时有多强。</strong></p>
 <p>这幅示意图的上方是探头。先看亮点旁的厘米刻度，灰度数值越大表示越亮。1 微秒是百万分之一秒。</p>
 <p><strong>先猜一猜。</strong> 往返时间从 26 微秒变成 52 微秒，亮点会向下移，还是变亮？再单独调大回声幅度，观察哪个读数变了。</p>
@@ -873,7 +1094,7 @@ body.lb-lock{overflow:hidden}
 </div>
 <p>调整观察方向，只会改变左图看圆柱的位置。转动探头才会改变切面的方向和屏幕轮廓。这个练习只演示几何切面。有限长圆柱的斜切靠近纵切时会碰到两端。</p>
 <p class="pathway"><a href="#primer-b">B　到这张图里找一个像素 →</a></p>
-</section><section class="chapter primer-section" id="primer-b"><h2 id="basics-b--图上的一个点在电脑里是什么">B · 图上的一个点，在电脑里是什么？</h2>
+</section><section class="chapter primer-section" id="primer-b"><h2 id="basics-b--图上的一个点在电脑里是什么">B01 · 图上的一个点，在电脑里是什么？</h2><div class="unit-goal"><b>本课目标</b> 从行列号找到一个像素，分清原图的亮度和掩膜里的 1。 <button data-term="像素">像素是什么意思？</button></div>
 <p>把刚才的切面铺成方格，每一格叫一个<strong>像素</strong>。这里用 0 表示黑、255 表示白，中间的数表示不同深浅的灰。把这些数字原样排成行和列，就得到<strong>矩阵</strong>。本图有 160 行、200 列，和程序一样从 0 开始编号。行号向下增大，列号向右增大。</p>
 <p><strong>找一个点。</strong> 先点暗区，再点周围。十字对准的格子在旁边用边框标出。试着从第 81 行、第 102 列往右走一格，哪个编号变了？</p>
 <div class="primer pair">
@@ -912,7 +1133,22 @@ body.lb-lock{overflow:hidden}
   </div>
 </div>
 </details>
-<p class="pathway"><a href="#case-error">试一试　找出电脑漏画的地方 →</a></p>
+<p class="pathway"><a href="#filter-intro">处理一个异常亮点 →</a><a href="#case-error">试一试　找出电脑漏画的地方 →</a></p>
+<div class="knowledge-check" id="check-primer-b"></div><p class="pathway"><a href="#filter-intro">用相邻像素处理一个亮点 →</a></p></section><section class="chapter" id="filter-intro">
+<h2>图像处理 · 怎样减弱一个异常亮点？</h2>
+<p>周围八个像素的灰度都在 50 附近，中间却突然出现一个亮点。只改中间的数，观察两种方法会把它替换成多少。</p>
+<div class="primer pair">
+<div aria-label="局部九个灰度值" id="noise-grid"></div>
+<div>
+<label for="spike">中心灰度 <output id="spike-value"></output></label>
+<input id="spike" max="255" min="0" type="range" value="230"/>
+<div class="ops" id="method"><button>均值</button><button>中值</button><button>重置</button></div>
+<p id="filter-reading" role="status"></p>
+</div>
+</div>
+<p>均值把九个数加起来再除以 9。中值先把它们排好序，取第 5 个。试着把中心灰度从 230 改成 255，哪种结果变化更小？</p>
+<details><summary>核对结果与适用条件</summary><p>周围八格合计 400。均值从 70 变成约 72.8，中值两次都是 50。中值能压低这个孤立亮点。若亮点恰好是想保留的细节，滤波也会损失信息。判断效果时要看原图和具体任务。</p></details>
+<p>把这个小窗口滑到下一处，每次只写回窗口中心的结果，就能逐步得到新的图像。<a href="#case-error">接着看像素错误怎样影响区域判断 →</a></p>
 </section><section class="chapter primer-section" id="case-error"><h2 id="basics-找错--电脑把暗区画偏了">找错 · 电脑把暗区画偏了</h2>
 <p>让电脑逐格判断是否属于目标，这个任务叫<strong>分割</strong>。参考掩膜是用来核对的答案，预测掩膜是电脑交出的结果。这幅合成图里的目标是中间的暗椭圆，参考边界来自生成它的公式。我们把整个区域向右挪 16 列，模拟一次画偏的预测。先找出参考圈内、预测圈外的一点，这就是漏画。再换个方向试试。</p>
 <div class="primer pair">
@@ -934,7 +1170,7 @@ body.lb-lock{overflow:hidden}
 <p>Dice（重叠系数）把重合部分数两次，再除以两边格数之和。IoU（交并比）用重合格数除以至少一边涂过的格数。参考与预测各有 4 格、重合 3 格时，Dice = 6/8 = 0.75，IoU = 3/5 = 0.60。只补漏格后，多画的那格还在，所以是 8/9 和 4/5。两项都只反映轮廓所围区域的吻合程度，不能判断疾病。</p>
 </details>
 <p class="pathway"><a href="#primer-c">C　电脑怎样自己找到判断规则？ →</a><a href="#lab-overlap">加练 · 拖动两块区域</a></p>
-</section><section class="chapter primer-section" id="primer-c"><h2 id="basics-c--电脑怎样从例子中学习">C · 电脑怎样从例子中学习？</h2>
+</section><section class="chapter primer-section" id="primer-c"><h2 id="basics-c--电脑怎样从例子中学习">C01 · 电脑怎样从例子中学习？</h2><div class="unit-goal"><b>本课目标</b> 用训练图选出规则，再把一张新图的误判记入正确的格子。 <button data-term="特征">特征是什么意思？</button></div>
 <p>刚才评的是一张图里哪些格子画对了。现在换成第 02 章的一组<strong>合成纹理图</strong>。每张只答一个问题，颗粒属于细类还是粗类？给整张图选一个类别就叫<strong>分类</strong>。人工智能（AI）有很多种方法，这里体验其中的机器学习。我们提供例子和答案，让电脑从中找出判断规则。挑选或调整规则的过程叫<strong>训练</strong>。</p>
 <p><strong>平均亮度一样，图案也一样吗？</strong> 把黑到白分成 0 到 255 共 256 级，下面两行的平均灰度都是 100。从左向右读，哪一行的明暗变化更频繁？</p>
 <div class="table-scroll"><table>
@@ -1058,7 +1294,11 @@ body.lb-lock{overflow:hidden}
 <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8429541/">软组织定量超声成像综述</a>用图示解释散射与散斑。</li>
 <li>RadiologyInfo 的成像原理介绍涵盖 <a href="https://www.radiologyinfo.org/en/info/chestrad">X 线</a>、<a href="https://www.radiologyinfo.org/en/info/bodyct">CT</a>、<a href="https://www.radiologyinfo.org/en/info/bodymr">MRI</a> 和 <a href="https://www.radiologyinfo.org/en/info/genus">超声</a>。</li>
 </ul>
-<p>想继续动手，可从<a href="#ch00">第 00 章生成第一张实验图</a>，再到<a href="#ch01">第 01 章核对标注</a>。</p></details></section>
+<p>想继续动手，可从<a href="#ch00">第 00 章生成第一张实验图</a>，再到<a href="#ch01">第 01 章核对标注</a>。</p></details><div class="knowledge-check" id="check-primer-c"></div><p class="pathway"><a href="#ch00">从两张测试图到五十张 →</a></p></section><dialog aria-labelledby="terms-title" id="terms">
+<div class="map-head"><h2 id="terms-title">术语表</h2><button id="close-terms">关闭</button></div>
+<input aria-label="搜索中英文术语" id="term-search" placeholder="搜索中英文术语，如 ROI" type="search"/>
+<div id="definitions"></div>
+</dialog>
 
 
     <section class="guide" id="roi-quiz" aria-labelledby="roi-title">
@@ -2459,7 +2699,7 @@ Invoke-Item outputs/project/real-7/report.html
     <section class="guide" id="feedback">
   <h2>哪一步让你停下来了？</h2>
   <p>遇到打不开、看不懂或运行报错，都可以<a href="https://github.com/Hitxiaowu/med-ultrasound-lab/issues/new?template=course-feedback.yml">在 GitHub 提交反馈</a>。公开留言需要登录。也可以直接把下面几行发给邀请你试用的人。</p>
-  <pre><code>手册版本：v0.13，在线 / 离线
+  <pre><code>手册版本：v0.14，在线 / 离线
 设备和浏览器：
 我在第几章或哪个实验：
 我刚才做了什么：
@@ -2468,7 +2708,14 @@ Invoke-Item outputs/project/real-7/report.html
   <p>如需截图，请用课程合成样例，并遮住个人信息。<a href="#top">回到首页 ↑</a></p>
 </section>
 
+    <div id="unit-end"></div>
   </main>
+  <aside id="guide-rail" aria-label="本课提示" hidden>
+    <b>本课目标</b><p id="rail-goal"></p>
+    <b>试一试</b><p id="rail-tip"></p>
+    <button id="rail-word"></button>
+    <a id="rail-link"></a>
+  </aside>
 </div>
 
 <button class="to-top" id="toTop" aria-label="返回顶部" hidden>
@@ -3599,35 +3846,6 @@ Invoke-Item outputs/project/real-7/report.html
   }
   var saved = null;
   var ls = storage();
-  // 只在本浏览器保存最近主动打开的学习位置，深链接始终由浏览器处理。
-  const resume = document.getElementById("resume-reading");
-  function readingTarget(hash) {
-    if (hash && hash.startsWith("#basics-")) {
-      const heading = document.getElementById(decodeURIComponent(hash.slice(1)));
-      return heading?.closest("section.chapter");
-    }
-    if (!/^#(ch0[0-7]|basics|primer-[bc]|case-error|roi-quiz|lab-[a-z-]+|interactive-labs)$/.test(hash)) return null;
-    return document.getElementById(hash.slice(1));
-  }
-  function rememberReading() {
-    if (!ls) return;
-    try {
-      const target = readingTarget(location.hash);
-      if (target) ls.setItem("handbook-last-section", "#" + target.id);
-    } catch (error) {}
-  }
-  if (ls) {
-    try {
-      const last = readingTarget(ls.getItem("handbook-last-section"));
-      if (last) {
-        resume.href = "#" + last.id;
-        resume.textContent = "继续上次阅读 · " + last.querySelector("h2,h3").textContent;
-        resume.hidden = false;
-      }
-    } catch (error) {}
-  }
-  rememberReading();
-  window.addEventListener("hashchange", rememberReading);
   if(ls){ try{ saved = ls.getItem("handbook-theme"); }catch(e){} }
   applyTheme(saved === "dark" ? "dark" : "light");
   themeToggle.addEventListener("click", function(){
@@ -3678,32 +3896,6 @@ Invoke-Item outputs/project/real-7/report.html
   document.addEventListener("keydown", function(e){
     if(e.key === "Escape" && document.body.classList.contains("nav-open")) openNav(false);
   });
-
-  /* ---------- Scrollspy ---------- */
-  var navLinks = Array.prototype.slice.call(document.querySelectorAll(".sidebar nav a"));
-  var spyTargets = navLinks.map(function(a){
-    var id = a.getAttribute("href").slice(1);
-    return document.getElementById(id);
-  }).filter(Boolean);
-  function setActive(id){
-    navLinks.forEach(function(a){
-      var match = a.getAttribute("href") === "#" + id;
-      a.classList.toggle("active", match);
-      if(match) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
-    });
-  }
-  // 用顶栏下方的阅读位置确定当前章节，长章节和窄屏也能稳定高亮。
-  function markSection(){
-    const line = Math.min(160, innerHeight * .3);
-    let current = "top";
-    for (const section of spyTargets) {
-      if (section.getBoundingClientRect().top <= line) current = section.id;
-    }
-    if (document.querySelector(".sidebar nav a.active")?.hash !== "#" + current) setActive(current);
-  }
-  window.addEventListener("scroll", markSection, {passive:true});
-  window.addEventListener("resize", markSection);
-  markSection();
 
   /* ---------- Code blocks: header + copy ---------- */
   var copyIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
@@ -3793,6 +3985,630 @@ Invoke-Item outputs/project/real-7/report.html
     if(e.key === "Escape" && !lightbox.hidden) closeLightbox();
   });
 })();
+</script>
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  function group(id, callback) {
+    const choices = [...byId(id).querySelectorAll("button")];
+    function select(index) {
+      choices.forEach((button, i) => button.setAttribute("aria-pressed", i === index));
+      callback(index);
+    }
+    choices.forEach((button,i) => button.onclick = () => select(i));
+    select(0);
+    return select;
+  }
+
+  // 圆片位于不同深度，投影保留横向位置和相互遮叠关系。
+  const distance = byId("disk-distance");
+  let layer = 0;
+  function project() {
+    const shift = Number(distance.value) * 1.4;
+    const ctx = byId("projection").getContext("2d");
+    ctx.fillStyle = "#0b2333";
+    ctx.fillRect(0,0,760,344);
+    ctx.textAlign = "center";
+    ctx.font = 'bold 30px "Microsoft YaHei",sans-serif';
+    ctx.fillStyle = "#d4e8ea";
+    ctx.fillText("侧面位置",190,48);
+    ctx.fillText(["正面投影","前层","后层"][layer],570,48);
+    ctx.fillStyle = "#335263";
+    ctx.fillRect(378,20,2,302);
+    ctx.font = '25px "Microsoft YaHei",sans-serif';
+    ctx.textAlign = "left";
+    for (let i=0;i<2;i++) {
+      const x = i ? 125 + shift : 125;
+      const y = i ? 248 : 136;
+      ctx.fillStyle = "#77969d";
+      ctx.fillText(i ? "后" : "前",22,y+8);
+      ctx.fillRect(61,y,282,2);
+      ctx.fillStyle = i ? "#ffca73" : "#4be4cd";
+      ctx.fillRect(x-54,y-8,108,16);
+      if (layer && layer !== i+1) continue;
+      ctx.beginPath();
+      ctx.arc(x+362,190,54,0,Math.PI*2);
+      ctx.strokeStyle = ctx.fillStyle;
+      ctx.lineWidth = 4;
+      ctx.globalAlpha = .43;
+      ctx.fill();
+      ctx.globalAlpha = 1;
+      ctx.stroke();
+    }
+    byId("distance-output").value = distance.value+" 格";
+    byId("projection-reading").textContent = layer ? "现在只显示"+(layer===1?"前层的青色":"后层的金色")+"圆片。切换另一层，比较它们的位置。" :
+      shift === 0 ? "正面只看见一个轮廓。试着把后层的圆片移开。" :
+      shift < 108 ? "两枚圆片还有一部分重叠。再向右移动后层圆片。" : "两个轮廓已经分开。深度没变，只改了它们的横向距离。";
+  }
+  const setLayer = group("projection-mode", i => { layer = i; project(); });
+  distance.oninput = project;
+  byId("separate-disks").onclick = () => { distance.value=90; setLayer(0); };
+  byId("reset-disks").onclick = () => { distance.value=0; setLayer(0); };
+  group("modality", i => {
+    byId("modality-reading").textContent = [
+      "X 线摄影记录穿过身体的射线。沿同一路径的结构会叠在一张图里，就像刚才重叠的圆片。",
+      "CT（计算机断层成像）从多个方向测量 X 射线的衰减，再用计算机重建一层层图像。",
+      "MRI（磁共振成像）在磁场中用射频脉冲激发氢核，接收信号并重建图像。采集方式不同，同一处的明暗也可能不同。",
+      "超声探头发出声波并接收回声。回声多久回来，能帮助估计反射位置的深度。下一课可以亲手试。"
+    ][i];
+  });
+
+  const spike = byId("spike");
+  let method = 0;
+  function filter() {
+    const values = [46,52,49,51,+spike.value,48,50,54,50];
+    byId("spike-value").value = spike.value;
+    byId("noise-grid").replaceChildren(...values.map(value => {
+      const cell = document.createElement("span");
+      cell.style.background = "rgb("+[value,value,value]+")";
+      cell.style.color = value > 116 ? "black" : "white";
+      cell.textContent = value;
+      return cell;
+    }));
+    const ordered = [...values].sort((a,b)=>a-b);
+    byId("filter-reading").textContent = method ?
+      "排序后为 "+ordered.join("、")+"。第 5 个数是 "+ordered[4]+"。" :
+      "九格之和为 "+(400+values[4])+"，除以 9，中心格变为 "+((400+values[4])/9).toFixed(1)+"。";
+  }
+  const setMethod = group("method", i => {
+    if (i===2) { spike.value=230; setMethod(0); return; }
+    method=i;
+    filter();
+  });
+  spike.oninput = filter;
+
+  const lexicon = [
+    ["投影","Projection","沿观察方向把多处信息合到同一平面，前后两个目标可能重叠。","a01"],
+    ["切面","Section","在三维物体中取一层。同一根圆柱的横切和纵切形状不同。","basics"],
+    ["回声","Echo","声波遇到边界或微小结构后，返回探头的部分。","basics"],
+    ["灰度","Grayscale","这里用 0 到 255 表示亮度，数值越大越亮。","primer-b"],
+    ["像素","Pixel","构成数字图像的小格子。用行、列定位，用数字记录亮度。","primer-b"],
+    ["感兴趣区域","ROI","图中希望单独观察或统计的范围，例如暗椭圆。","primer-b"],
+    ["掩膜","Mask","和图像对齐的标记图。本例用 1 标出目标，用 0 标出背景。","primer-b"],
+    ["中值","Median","按大小排序后位于中间的数。九个数的中值是第 5 个。","filter-intro"],
+    ["重叠系数","Dice","重合格数的两倍除以两边的格数之和。","case-error"],
+    ["交并比","IoU","两边都选中的格数除以至少一边选中的格数。","case-error"],
+    ["特征","Feature","用来描述样本的信息，例如相邻像素的明暗变化。","primer-c"],
+    ["标签","Label","给样本的参考答案，例如细颗粒。","primer-c"],
+    ["阈值","Threshold","把两类判断分开的数，本课达到阈值就预测为细颗粒。","primer-c"],
+    ["训练集","Training set","用于选择或调整模型参数的样本。","primer-c"],
+    ["测试集","Test set","留到规则固定以后才用来评价的样本。","primer-c"],
+    ["损失","Loss","衡量预测偏差的数。本课用猜错的比例。","primer-c"],
+    ["混淆矩阵","Confusion matrix","按真实类别和预测类别交叉计数的表。这里行是真实，列是预测。","ch00"],
+    ["虚拟环境","Virtual environment","给本课程单独放置 Python 解释器和依赖的目录。","ch00"],
+    ["卷积神经网络","CNN","通过一组可学习的小窗口逐层提取图像特征的网络。","ch03"],
+    ["数据泄漏","Data leakage","训练或选模型时用到了本应留给评估的信息，可能让成绩偏高。","ch03"]
+  ];
+  const dialog = byId("terms");
+  const search = byId("term-search");
+  function lookup() {
+    const box = byId("definitions");
+    box.replaceChildren();
+    for (const [term,en,definition,id] of lexicon) {
+      if (!(term+en).toLowerCase().includes(search.value.trim().toLowerCase())) continue;
+      const entry = document.createElement("p");
+      entry.innerHTML = '<a href="#'+id+'">'+term+' · '+en+'</a><br>'+definition;
+      entry.querySelector("a").onclick = () => dialog.close();
+      box.append(entry);
+    }
+    if (!box.children.length) box.textContent = "没有找到相关词条，试试更短的关键词。";
+  }
+  // 只在正文首次出现时提示查词，避免改变代码、标题和原有链接。
+  for (const section of document.querySelectorAll("main > section.chapter")) {
+    const seen=new Set();
+    for (const paragraph of section.querySelectorAll(":scope > p")) {
+      const walker=document.createTreeWalker(paragraph, NodeFilter.SHOW_TEXT);
+      const nodes=[];
+      while (walker.nextNode()) {
+        if (!walker.currentNode.parentElement.closest("a,code,button")) nodes.push(walker.currentNode);
+      }
+      for (const node of nodes) {
+        const match=lexicon.find(([term])=>!seen.has(term) && node.data.includes(term));
+        if (!match) continue;
+        const word=match[0];
+        const start=node.data.indexOf(word);
+        const button=document.createElement("button");
+        button.className="inline-term";
+        button.dataset.term=word;
+        button.textContent=word;
+        button.setAttribute("aria-label","查询术语 "+word);
+        const rest=node.splitText(start);
+        rest.deleteData(0,word.length);
+        rest.before(button);
+        seen.add(word);
+        if (seen.size===3) break;
+      }
+      if (seen.size===3) break;
+    }
+  }
+  search.oninput = lookup;
+  search.onkeydown = event => {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      dialog.close();
+    }
+  };
+  byId("close-terms").onclick = () => dialog.close();
+  document.addEventListener("click", event => {
+    const trigger=event.target.closest("[data-term],#open-terms");
+    if (!trigger) return;
+    search.value = trigger.dataset.term || "";
+    lookup();
+    dialog.showModal();
+    search.focus();
+    search.select();
+  });
+})();
+
+
+// 两道题分别检查刚学的概念和换例后的判断。重试保留第一次选择。
+(() => {
+  const questions = {
+    "a01": [
+      ["两枚圆片正好一前一后，投影只见一个轮廓。能确定只有一枚吗？",
+       ["能确定","还要看不同层面"],1,"投影可能把前后两枚圆片合在一起。","先恢复重叠，轮流点「只看前层」和「只看后层」。"],
+      ["换成三枚完全重叠的圆片，只有最后一枚向右移开。正面有几个不同的圆形轮廓？",
+       ["一个","两个","三个"],1,"前两枚仍在同一位置，合成一个轮廓，第三枚另占一个位置。","先把前两枚当作刚才的重叠例子，再数移出去的那一枚。"]
+    ],
+    "primer-b": [
+      ["十字从第 81 行、第 102 列向下移一格，停在哪里？",
+       ["82 行，102 列","81 行，103 列"],0,"向下时行号加一，列号不动。","先找上方的像素表，沿同一列向下看。"],
+      ["新图中某格灰度是 180，参考掩膜同一格是 0。它属于目标吗？",
+       ["属于","不属于"],1,"掩膜 0 标记背景。180 只说明这格在原图里比较亮。","核对目标归属时，看黑白掩膜中这一格的值。"]
+    ],
+    "primer-c": [
+      ["电脑用四张图选好阈值。第五张本来用来测试，现在又拿它改了阈值。怎样评价新规则？",
+       ["直接报第五张的成绩","另找没用过的图"],1,"第五张参与了选规则，需要新的留出样本。","哪张图的答案已经影响了阈值？"],
+      ["换一张真粗的图，水平对比度 2.4。阈值为 2，达到就猜细。错例记在哪一格？",
+       ["真细、猜粗","真粗、猜细","真粗、猜粗"],1,"2.4 达到阈值，电脑猜细。真粗这一行、猜细这一列交叉处就是左下角。","先用 2.4 和 2 比较决定预测列，再按给出的真粗找行。"]
+    ]
+  };
+  for (const [id, items] of Object.entries(questions)) {
+    const panel=document.getElementById("check-"+id);
+    panel.classList.add("primer");
+    panel.innerHTML='<h3>独立练习</h3><p class="prompt"></p><div class="ops"></div><p role="status"></p><button class="advance" hidden></button>';
+    const answers=panel.querySelector(".ops");
+    const note=panel.querySelector('[role="status"]');
+    const next=panel.querySelector(".advance");
+    let index=0;
+    function show() {
+      const [prompt, choices, expected, why, hint]=items[index];
+      panel.querySelector(".prompt").textContent=(index+1)+" / 2　"+prompt;
+      note.textContent="";
+      next.hidden=true;
+      answers.replaceChildren();
+      choices.forEach((label,i)=>{
+        const button=document.createElement("button");
+        button.textContent=label;
+        button.onclick=()=>{
+          const correct=i===expected;
+          panel.dispatchEvent(new CustomEvent("course-answer",{bubbles:true,detail:{id,index,correct}}));
+          note.textContent=correct ? "答对了。"+why : hint+" 再选一次。";
+          if (!correct) return;
+          for (const item of answers.children) item.disabled=true;
+          button.setAttribute("aria-pressed","true");
+          next.textContent=index ? "重新练习" : "换个例子 →";
+          next.hidden=false;
+        };
+        answers.append(button);
+      });
+    }
+    next.onclick=()=>{index=1-index;show();answers.firstChild.focus();};
+    show();
+  }
+})();
+(() => {
+  "use strict";
+  const el=id=>document.getElementById(id);
+  const main=el("top");
+  const stages=[
+    ["认识医学影像",["a01","basics"]],
+    ["理解数字图像",["primer-b","case-error"]],
+    ["学会图像处理",["filter-intro","lab-gray","lab-convolution","roi-quiz"]],
+    ["理解人工智能",["primer-c","lab-split","lab-overlap","lab-unet"]],
+    ["运行代码与实验",["ch00","ch01","ch02","ch03","ch04","ch05","ch06"]],
+    ["完成独立项目",["ch07"]]
+  ];
+  const names={
+    "a01":"A01 投影与断层", basics:"A02 回声与切面", "primer-b":"B01 像素与标注",
+    "case-error":"找出漏画", "filter-intro":"B02 处理异常亮点", "lab-gray":"灰度与直方图",
+    "lab-convolution":"卷积核滑动", "roi-quiz":"读图挑战", "primer-c":"C01 从例子中学习",
+    "lab-split":"数据泄漏", "lab-overlap":"分割评分", "lab-unet":"U-Net 尺寸变化",
+    ch00:"00 首次运行",ch01:"01 核对标注",ch02:"02 纹理分类",ch03:"03 切面分类",
+    ch04:"04 图像分割",ch05:"05 目标检测",ch06:"06 视频分析",ch07:"07 对照报告"
+  };
+  // 宽屏随课提示，移动端仍可从课前工具栏查询全部术语。
+  const guide={
+    a01:["分清投影和分层观察。","把两枚圆片错开，再分别查看前层、后层。","投影","basics"],
+    basics:["用回声时间解释深度。","固定幅度，把往返时间从 26 调到 52 微秒。","回声","a01"],
+    "primer-b":["由行列号找到像素。","向右移动一格，观察哪个编号变化。","像素","case-error"],
+    "case-error":["区分漏画和多画。","预测改向左偏，去哪一边找漏画？","掩膜","primer-b"],
+    "filter-intro":["比较两种平滑方法。","把中心值调到 255，再比较中值和均值。","中值","lab-convolution"],
+    "lab-gray":["解释直方图的变化。","增大亮度，观察最右侧一组计数。","灰度","primer-b"],
+    "lab-convolution":["看懂局部像素怎样产生输出。","选均值平滑，再前进一步。","中值","filter-intro"],
+    "roi-quiz":["比较两幅图的明暗跳变。","沿着一行读，比较相邻格子。","灰度","primer-c"],
+    "primer-c":["用新样本检验学到的规则。","先记下训练损失，再打开两张测试图。","阈值","ch00"],
+    "lab-split":["理解相邻图像泄漏。","改变划分方法，看哪些组跨越了两边。","数据泄漏","ch03"],
+    "lab-overlap":["判断区域重合程度。","让两个中心对齐，再改变区域大小。","Dice","case-error"],
+    "lab-unet":["追踪网络中的图像尺寸。","对比拼接前后的通道数。","CNN","ch04"],
+    ch00:["看懂第一张成绩单。","找出真细、猜粗的那一格。","混淆矩阵","primer-c"],
+    ch01:["复算前景占比。","检查轮廓和原图是否对齐。","ROI","primer-b"],
+    ch02:["比较两套特征。","哪一种误判减少得更多？","特征","roi-quiz"],
+    ch03:["从测试结果追查一张错图。","核对参考类别和模型预测。","CNN","lab-split"],
+    ch04:["理解分割指标。","查分数最低的一行，再核对叠图。","Dice","lab-overlap"],
+    ch05:["理解检测框的匹配规则。","同一个偏移为什么会增加两种错误？","IoU","case-error"],
+    ch06:["同时比较速度和检测质量。","确认两种设置处理了相同数量的帧。","阈值","ch05"],
+    ch07:["解释加入纹理后的改判。","从报告中找一张由对变错的图。","测试集","ch02"]
+  };
+  const all=stages.flatMap(([,ids])=>ids);
+  const routes=[
+    ["从成像原理开始，完成四个浏览器阶段后，再安装 Python 跑实验。",all],
+    ["从像素与标注学起，重点练习图像处理、分类和分割。",
+      ["primer-b","case-error","filter-intro","lab-gray","roi-quiz","primer-c","lab-overlap","ch00","ch01","ch02","ch04","ch07"]],
+    ["从成像和切面入手，重点练习按患者划分数据和解释像素误差。",
+      ["a01","basics","primer-b","case-error","lab-convolution","primer-c","lab-split","lab-unet","ch00","ch01","ch02","ch03","ch04","ch07"]],
+    ["先核对数据划分与评价方法，再运行两套模型，完成可复算的对照报告。",
+      ["lab-split","lab-overlap","ch00","ch01","ch02","ch07"]]
+  ];
+  const practiceIds=["a01","primer-b","primer-c"];
+  const params=["echo-time","echo-strength","slice-angle","slice-camera","disk-distance","spike"];
+  const storageKey="ultrasound-study-v1";
+  const empty=()=>({version:1, route:0, done:[], saved:[], last:"", answers:{}, sliders:{}});
+  function validate(record) {
+    if (!record || record.version!==1 || !Number.isInteger(record.route) || !routes[record.route]) throw Error();
+    const clean=empty();
+    clean.route=record.route;
+    for (const field of ["done","saved"]) {
+      if (!Array.isArray(record[field]) || !record[field].every(id=>all.includes(id))) throw Error();
+      clean[field]=[...new Set(record[field])];
+    }
+    if (record.last!=="" && !all.includes(record.last)) throw Error();
+    clean.last=record.last;
+    for (const field of ["answers","sliders"]) {
+      if (!record[field] || typeof record[field]!=="object" || Array.isArray(record[field])) throw Error();
+    }
+    for (const [key,answer] of Object.entries(record.answers)) {
+      if (!/^(a01|primer-b|primer-c)-[01]$/.test(key) ||
+          typeof answer.first!=="boolean" || typeof answer.passed!=="boolean" ||
+          (answer.first && !answer.passed)) throw Error();
+      clean.answers[key]={first:answer.first,passed:answer.passed};
+    }
+    for (const [id,value] of Object.entries(record.sliders)) {
+      if (!params.includes(id) || !Number.isInteger(value) || value<+el(id).min || value>+el(id).max) throw Error();
+      clean.sliders[id]=value;
+    }
+    return clean;
+  }
+
+  let state=empty();
+  try {
+    const previous=localStorage.getItem(storageKey);
+    if (previous) state=validate(JSON.parse(previous));
+    else {
+      const legacy=(localStorage.getItem("handbook-last-section")||"").slice(1);
+      if (all.includes(legacy)) state.last=legacy;
+    }
+  } catch { el("storage-note").hidden=false; }
+  function save() {
+    try {
+      localStorage.setItem(storageKey,JSON.stringify(state));
+      if (state.last) localStorage.setItem("handbook-last-section","#"+state.last);
+      else localStorage.removeItem("handbook-last-section");
+    } catch { el("storage-note").hidden=false; }
+  }
+  function restoreValues() {
+    for (const id of params) {
+      const control=el(id);
+      control.value=state.sliders[id] ?? control.defaultValue;
+      control.dispatchEvent(new Event("input"));
+    }
+  }
+  restoreValues();
+  function rememberValues() {
+    for (const id of params) state.sliders[id]=+el(id).value;
+    save();
+  }
+  params.forEach(id=>el(id).addEventListener("change",rememberValues));
+  for (const id of ["echo-double","echo-reset","slice-reset","angles","reset-disks","separate-disks","method"]) {
+    el(id).addEventListener("click",rememberValues);
+  }
+  main.addEventListener("course-answer",({detail})=>{
+    const key=detail.id+"-"+detail.index;
+    const answer=state.answers[key] ?? {first:detail.correct,passed:false};
+    answer.passed ||= detail.correct;
+    state.answers[key]=answer;
+    save();
+  });
+
+  function unitLink(id) {
+    const link=document.createElement("a");
+    link.href="#"+id;
+    link.textContent=(state.done.includes(id)?"✓ ":"")+names[id];
+    if (state.done.includes(id)) link.className="finished";
+    return link;
+  }
+  function renderMap() {
+    const [hint,order]=routes[state.route];
+    const finished=order.filter(id=>state.done.includes(id)).length;
+    el("route-progress").textContent="已完成 "+finished+" / "+order.length+" 课";
+    el("route-hint").textContent=hint;
+    [...el("paths").children].forEach((button,i)=>button.setAttribute("aria-pressed",i===state.route));
+    const start=order.find(id=>!state.done.includes(id));
+    el("start-route").href="#"+(start || order[0]);
+    el("start-route").textContent=!start ? "从头复习 →" : finished ? "继续路线 →" : "开始第一课 →";
+    const resume=el("resume-reading");
+    resume.hidden=!state.last;
+    if (state.last) {
+      resume.href="#"+state.last;
+      resume.textContent="上次学到 · "+names[state.last];
+    }
+    const list=el("stages");
+    list.replaceChildren();
+    stages.forEach(([title,ids],i)=>{
+      const included=ids.filter(id=>order.includes(id));
+      const more=ids.filter(id=>!order.includes(id));
+      const row=document.createElement("div");
+      row.className="map-row";
+      row.innerHTML='<span class="stage-index">0'+(i+1)+'</span><b>'+title+'</b>';
+      const links=document.createElement("div");
+      links.className="unit-links";
+      included.forEach(id=>links.append(unitLink(id)));
+      if (more.length) {
+        const details=document.createElement("details");
+        details.innerHTML="<summary>选修 "+more.length+" 课</summary>";
+        more.forEach(id=>details.append(unitLink(id)));
+        links.append(details);
+      }
+      const status=document.createElement("small");
+      if (included.length) {
+        const count=included.filter(id=>state.done.includes(id)).length;
+        status.textContent=count===included.length?"已完成":included.includes(start)?"下一步":count+" / "+included.length;
+      } else status.textContent="可跳过";
+      row.classList.toggle("current-stage",included.includes(start));
+      row.append(links,status);
+      list.append(row);
+    });
+  }
+  [...el("paths").children].forEach((button,i)=>button.onclick=()=>{
+    state.route=i;
+    save();
+    renderMap();
+  });
+  function renderLearning() {
+    el("learning-summary").textContent="全部课程已完成 "+state.done.length+" / "+all.length+" 课，收藏 "+state.saved.length+" 课。";
+    const list=el("learning-items");
+    list.replaceChildren();
+    for (const [label,ids] of [["最近学习",state.last?[state.last]:[]],["我的收藏",state.saved],["已完成",state.done]]) {
+      if (!ids.length) continue;
+      const heading=document.createElement("h3");
+      heading.textContent=label;
+      const links=document.createElement("div");
+      links.className="unit-links";
+      ids.forEach(id=>links.append(unitLink(id)));
+      list.append(heading,links);
+    }
+    const scores=el("practice-scores");
+    scores.replaceChildren();
+    practiceIds.forEach(id=>{
+      const answers=[0,1].map(i=>state.answers[id+"-"+i]).filter(Boolean);
+      const passed=answers.filter(a=>a.passed).length;
+      const rate=answers.length ? Math.round(100*answers.filter(a=>a.first).length/answers.length)+"%" : "待作答";
+      const row=document.createElement("p");
+      const link=unitLink(id);
+      link.href="#check-"+id;
+      row.append(link,"　首次答对率 "+rate+" · 已掌握 "+passed+" / 2");
+      scores.append(row);
+    });
+  }
+
+  el("export-record").onclick=()=>{
+    const link=document.createElement("a");
+    link.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:"application/json"}));
+    link.download="超声课程学习记录.json";
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href),3000);
+  };
+  function replaceRecord(record) {
+    state=record;
+    save();
+    restoreValues();
+    // 清掉内存中的答题界面，避免新旧记录混在一起。
+    if (el("storage-note").hidden) location.reload();
+    else { renderMap(); renderLearning(); }
+  }
+  el("import-record").onclick=()=>el("record-file").click();
+  el("record-file").onchange=async event=>{
+    const file=event.target.files[0];
+    event.target.value="";
+    if (!file) return;
+    try {
+      if (file.size>65536) throw Error();
+      const imported=validate(JSON.parse(await file.text()));
+      if (confirm("用文件中的学习记录替换本机记录？")) replaceRecord(imported);
+    } catch {
+      el("record-message").textContent="文件格式有误。请选择本课程导出的 JSON 学习记录。";
+    }
+  };
+  el("clear-record").onclick=()=>{
+    if (confirm("清空进度、收藏、练习记录和已保存的滑块数值？")) replaceRecord(empty());
+  };
+
+  const footer=el("lesson-footer");
+  el("unit-end").append(footer);
+  const sections=[...main.querySelectorAll(":scope > section")];
+  const labs=[...el("interactive-labs").querySelectorAll("article.lab")];
+  let current="", full=false;
+  let switchTarget="";
+  function updateTools() {
+    const [goal,tip,term,related]=guide[current];
+    el("rail-goal").textContent=goal;
+    el("rail-tip").textContent=tip;
+    el("rail-word").dataset.term=term;
+    el("rail-word").textContent="查术语 · "+term;
+    el("rail-link").href="#"+related;
+    el("rail-link").textContent="关联课 · "+names[related];
+    const sequence=routes[state.route][1];
+    const order=sequence.includes(current)?sequence:all;
+    const index=order.indexOf(current);
+    el("unit-progress").textContent=(order===all && state.route!==0?"全部课程":"本路线")+"　"+(index+1)+" / "+order.length;
+    const done=state.done.includes(current), saved=state.saved.includes(current);
+    el("favorite").textContent=saved?"★ 已收藏":"☆ 收藏";
+    el("favorite").setAttribute("aria-pressed",saved);
+    el("complete-unit").textContent=done?"✓ 已完成 · 撤销":"标记完成";
+    el("complete-unit").setAttribute("aria-pressed",done);
+    const prev=order[index-1], next=order[index+1];
+    el("prev-unit").href="#"+(prev||"map");
+    el("prev-unit").textContent=prev?"← "+names[prev]:"← 学习地图";
+    el("next-unit").href="#"+(next||"learning");
+    el("next-unit").textContent=next?names[next]+" →":"查看学习记录 →";
+  }
+  for (const [button,field] of [["favorite","saved"],["complete-unit","done"]]) {
+    el(button).onclick=()=>{
+      if (!current) return;
+      if (state[field].includes(current)) state[field]=state[field].filter(id=>id!==current);
+      else state[field].push(current);
+      save();
+      updateTools();
+      renderMap();
+    };
+  }
+
+  function navigate() {
+    let hash;
+    try {hash=decodeURIComponent(location.hash.slice(1));} catch {hash="top";}
+    if (hash==="all") full=true;
+    if (["","top","map","learning"].includes(hash)) full=false;
+    const target=el(hash);
+    const section=target?.closest("main > section");
+    const lab=target?.closest("article.lab");
+    const home=!full && !section;
+    current=lab?.id || (all.includes(section?.id)?section.id:"");
+    document.body.classList.toggle("home-mode",home);
+    document.body.classList.toggle("reading-all",full);
+    el("course-home").hidden=!home && !full;
+    sections.forEach(item=>{
+      item.hidden=full ? item.id==="learning" : item!==section;
+    });
+    labs.forEach(item=>item.hidden=!full && !!lab && item!==lab);
+    el("lesson-tools").hidden=home || section?.id==="learning";
+    footer.hidden=!current || full;
+    el("guide-rail").hidden=footer.hidden;
+    el("read-full").textContent=full?"按课阅读":"完整阅读";
+    el("read-full").href=full?"#"+(current || state.last || "a01"):"#all";
+    if (current) {
+      state.last=current;
+      save();
+      updateTools();
+    } else el("unit-progress").textContent="";
+    el("favorite").hidden=!current || full;
+    el("unit-progress").hidden=full;
+
+
+    if (section?.id==="learning") renderLearning();
+    renderMap();
+    for (const link of document.querySelectorAll(".sidebar nav a")) {
+      const active=link.hash==="#"+(section?.id||"top");
+      link.classList.toggle("active",active);
+      if (active) link.setAttribute("aria-current","location");
+      else link.removeAttribute("aria-current");
+    }
+    if (target && section) {
+      for (let node=target; node && node!==section; node=node.parentElement) {
+        if (node.tagName==="DETAILS") node.open=true;
+      }
+    }
+    document.body.classList.toggle("has-unit", !!current && !full);
+    let destination=null;
+    if (switchTarget) destination=el(switchTarget);
+    else if (hash==="map") destination=el("map");
+    else if (section && target!==section && !lab) destination=target;
+    else if (full && target && section) destination=target;
+    switchTarget="";
+    const heading=(section||el("course-home")).querySelector("h1,h2");
+    heading.tabIndex=-1;
+    heading.focus({preventScroll:true});
+    if (destination) destination.scrollIntoView({behavior:"instant",block:"start"});
+    else window.scrollTo({top:0,behavior:"instant"});
+  }
+  el("read-full").onclick=event=>{
+    if (!full) {
+      switchTarget=current;
+      return;
+    }
+    full=false;
+    if (event.currentTarget.hash===location.hash) {
+      event.preventDefault();
+      navigate();
+    }
+  };
+  // 直接加载旧链接时，浏览器的默认锚点滚动可能盖住课前工具栏。
+  window.addEventListener("load",()=>{
+    if (current && location.hash==="#"+current && !full) window.scrollTo({top:0,behavior:"instant"});
+  });
+  window.addEventListener("hashchange", navigate);
+  navigate();
+})();
+
+// 把第 01 章的合成样本按扇形排布，首页只做示意。
+(() => {
+  const canvas=document.getElementById("home-scan");
+  const context=canvas.getContext("2d");
+  const source=atob(document.getElementById("gray-source").dataset.pixels);
+  const frame=context.createImageData(canvas.width,canvas.height);
+  for (let y=0;y<480;y++) {
+    for (let x=0;x<800;x++) {
+      const dx=x-400, dy=y+44;
+      const angle=Math.atan2(dx,dy), radius=Math.hypot(dx,dy);
+      if (Math.abs(angle)>.85 || radius<85 || radius>=478) continue;
+      const column=Math.floor((angle+.85)*200/1.7);
+      const row=Math.floor((radius-85)*160/393);
+      const value=Math.max(0,(source.charCodeAt(row*200+column)-39)*1.55);
+      const i=(y*800+x)*4;
+      frame.data[i]=value*.87;
+      frame.data[i+1]=value*1.04;
+      frame.data[i+2]=value*1.09;
+      frame.data[i+3]=255;
+    }
+  }
+  context.putImageData(frame,0,0);
+  context.strokeStyle="#65e2d6";
+  context.lineWidth=2;
+  context.setLineDash([5,8]);
+  context.beginPath();
+  context.moveTo(400,38);
+  context.lineTo(400,437);
+  context.stroke();
+  context.setLineDash([]);
+  for (const x of [328,494]) {
+    context.beginPath();
+    context.moveTo(x-11,248);
+    context.lineTo(x+11,248);
+    context.moveTo(x,237);
+    context.lineTo(x,259);
+    context.stroke();
+  }
+})();
+
 </script>
 </body>
 </html>

@@ -1,0 +1,56 @@
+<div id="all"></div>
+<header class="intro" id="course-home">
+  <div class="welcome">
+    <div>
+      <p class="mission">因为淋过雨，所以我想给后人撑伞。</p>
+      <h1>从一束回声，<br>到医学影像 AI</h1>
+      <p>转动探头，圈出暗区，再教电脑辨认纹理。前四个阶段打开浏览器就能学。</p>
+      <div class="quick-start">
+        <a id="start-route" href="#a01">开始第一课 →</a>
+        <a id="resume-reading" hidden></a>
+        <a href="#case-error">直接找错</a>
+      </div>
+    </div>
+    <div class="sonogram"><canvas id="home-scan" width="800" height="480" aria-label="扇形显示的合成暗椭圆，青线标出深度方向"></canvas><span>合成超声示意</span></div>
+  </div>
+  <section id="map" aria-labelledby="map-title">
+    <div class="map-head"><h2 id="map-title">我的学习地图</h2><span id="route-progress"></span></div>
+    <div id="paths" aria-label="选择学习路线" role="group">
+      <button>完全零基础</button><button>医学生</button><button>计算机学生</button><button>科研实践</button>
+    </div>
+    <p id="route-hint"></p>
+    <div id="stages"></div>
+  </section>
+  <nav class="downloads" aria-label="更多入口">
+    <a href="#all">完整阅读</a><a href="#tasks">实验准备</a><a href="#roi-quiz">读图挑战</a>
+    <a id="save-handbook" hidden download="med-ultrasound-handbook.html">下载离线手册</a>
+    <a href="https://github.com/Hitxiaowu/med-ultrasound-lab/archive/refs/heads/main.zip">下载课程 ZIP</a><a href="#feedback">反馈问题</a>
+  </nav>
+</header>
+<section id="learning" class="guide">
+  <h2>我的学习</h2>
+  <p id="learning-summary"></p>
+  <div id="learning-items"></div>
+  <h3>随堂练习</h3>
+  <p>首次答对率按每道题的第一次选择计算。重试后答对会记为已掌握。</p>
+  <div id="practice-scores"></div>
+  <h3>管理学习记录</h3>
+  <p>进度、收藏、随堂练习和部分滑块数值保存在当前浏览器。更换设备或打开另一份手册时，可用文件转移记录。</p>
+  <div class="course-actions">
+    <button id="export-record">导出记录</button><button id="import-record">导入记录</button>
+    <input id="record-file" type="file" accept=".json,application/json" hidden>
+    <button id="clear-record">重置记录</button>
+  </div>
+  <p id="record-message" role="status"></p>
+  <a href="#map">返回学习地图 →</a>
+</section>
+<div id="lesson-tools" hidden>
+  <a href="#map">← 学习地图</a><span id="unit-progress"></span>
+  <button id="favorite" aria-pressed="false">收藏本课</button>
+  <button id="open-terms">术语表</button>
+  <a href="#all" id="read-full">完整阅读</a>
+</div>
+<p id="storage-note" role="status" hidden>当前浏览器只在本次打开期间保留记录。可到「我的学习」导出进度。</p>
+<nav id="lesson-footer" aria-label="课程翻页" hidden>
+  <a id="prev-unit"></a><button id="complete-unit">标记完成</button><a id="next-unit"></a>
+</nav>
